@@ -217,11 +217,11 @@
   };
 
   const DOOM_CLUES = [
-    { unit: 1, finder: 'Sam Wilson', title: 'Clue #1: Emerald Sparks', text: 'Whoever jammed the vault left crackling EMERALD GREEN sparks — Reed recognizes that energy signature!' },
-    { unit: 2, finder: 'Human Torch', title: 'Clue #2: The Green Cloak', text: 'Flame-on alert! I spotted a heavy DARK GREEN CLOAK vanishing outside the Flame Slicer Lab!' },
-    { unit: 3, finder: 'Loki', title: 'Clue #3: Latverian Magic', text: 'My TVA Logic Loom traced this sorcery and tech straight to a kingdom called LATVERIA!' },
-    { unit: 4, finder: 'Cyclops', title: 'Clue #4: The Iron Mask', text: 'Optic visor locked on a shiny brushed-steel METAL FACEPLATE watching the Final Exam gates!' },
-    { unit: 5, finder: 'Shuri', title: 'Clue #5: Reed’s Old Rival', text: 'Green cloak, Latverian magic, steel mask… Reed, it is your old college rival waiting in the Final Exam!' },
+    { unit: 1, finder: 'Sam Wilson', title: 'Clue #1: Earth-828 Emerald Plasma', text: 'When the sky tore open over Earth-828, whoever tampered with Reed’s Incursion vault left crackling EMERALD PLASMA sparks!' },
+    { unit: 2, finder: 'Human Torch', title: 'Clue #2: The Cloaked Rift-Crosser', text: 'Flame-on alert! As our ship crossed from Earth-828 to Earth-616, I saw a heavy DARK GREEN CLOAK slip out of the bridge!' },
+    { unit: 3, finder: 'Loki', title: 'Clue #3: Latverian Attack on the TVA', text: 'From my World Tree throne, I traced the timeline breach straight to sorcery and science from LATVERIA!' },
+    { unit: 4, finder: 'Cyclops', title: 'Clue #4: The Iron Faceplate at Earth-10005', text: 'Earth-10005 is colliding with Earth-616 — and my visor locked onto a brushed-steel METAL FACEPLATE directing the rift!' },
+    { unit: 5, finder: 'Shuri', title: 'Clue #5: Reed’s Latverian Colleague', text: 'Green cloak, Latverian science, steel faceplate, targeting the TVA… Reed, your old Earth-828 colleague is trying to stitch a new world behind the Final Exam doors!' },
   ];
 
   const SQUAD_ORDER = [

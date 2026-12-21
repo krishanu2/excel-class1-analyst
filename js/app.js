@@ -10,18 +10,18 @@
   const STORAGE_KEY = 'excelclass1_gamified_v2';
 
   const CHAPTER_META = {
-    1: { name: 'Baxter & Avengers Vault', stone: 'Lock Stone',   short: 'LOCK',  blurb: 'Train with Sam Wilson, Reed Richards, Yelena, Bucky & Sue to lock prices and scrub messy files!' },
-    2: { name: 'Flame Slicer Lab',        stone: 'Slicer Stone', short: 'SLICE', blurb: 'Slice secret codes & hop dates with Human Torch, Thor & Sam Wilson!' },
-    3: { name: 'TVA Logic Loom',          stone: 'Logic Stone',  short: 'LOGIC', blurb: 'Keep timelines balanced with Loki, Thor, Sue Storm & The Thing!' },
-    4: { name: 'X-Mansion Radar',         stone: 'Seeker Stone', short: 'SEEK',  blurb: 'Track hidden clues left or right with Cyclops, Yelena, Shuri & Reed Richards!' },
-    5: { name: 'Wakanda Command',         stone: 'Pivot Stone',  short: 'PIVOT', blurb: 'Command 10,000 mission logs with Shuri, Magneto, The Thing & Loki!' },
+    1: { realm: 'EARTH-828',     name: 'Earth-828: Baxter Vault',      stone: 'Lock Stone',   short: 'LOCK',  blurb: 'Skies tear open over Earth-828! Train with Sam Wilson, Reed Richards, Yelena, Bucky & Sue to seal the Incursion Vault!' },
+    2: { realm: 'RIFT 828→616',  name: 'Multiverse Rift: 828 → 616',   stone: 'Slicer Stone', short: 'SLICE', blurb: 'Cross the dimensional rift to Earth-616 with Human Torch, Thor & Sam Wilson!' },
+    3: { realm: 'TVA NEXUS',     name: 'TVA Logic Loom & World Tree',  stone: 'Logic Stone',  short: 'LOGIC', blurb: 'Defend God Loki’s Yggdrasil timelines with Loki, Thor, Sue Storm & The Thing!' },
+    4: { realm: 'EARTH-10005',   name: 'Earth-10005: X-Mansion Radar', stone: 'Seeker Stone', short: 'SEEK',  blurb: 'Stop the Earth-10005 collision using Cyclops, Yelena, Shuri & Reed Richards!' },
+    5: { realm: 'WAKANDA / BW',  name: 'Wakanda & Battleworld',        stone: 'Pivot Stone',  short: 'PIVOT', blurb: 'Unite the Grand Coalition with Shuri, Magneto, The Thing & Loki!' },
   };
 
   const BEEP_QUOTES = [
-    'Welcome! I am Reed Richards. Someone in a green cloak scrambled the multiverse spreadsheets!',
-    'I united the Fantastic Four, Avengers, X-Men & Thunderbolts to coach every mission — collect all 5 clues!',
-    'Every scary Excel formula is just a 3-step hero gadget. Tap any HQ island to launch!',
-    'No boring color-coding chores here — only real Business Analyst superpowers for the Final Exam!',
+    'Red alert across Earth-828, Earth-616 & Earth-10005! An Incursion scrambled every mission spreadsheet!',
+    'I united the Fantastic Four, Avengers, X-Men & Thunderbolts — follow all 5 movie clues to unmask our rival!',
+    'Every scary Excel formula is just a 3-step hero gadget. Tap any Multiverse Realm below to launch!',
+    'Zero boring color-coding chores — only real Business Analyst superpowers for the Battleworld Final Exam!',
   ];
 
   const state = {
@@ -290,7 +290,7 @@
       return `
         <button class="map-island room-${u.number} ${isSel ? 'selected' : ''} ${cleared ? 'cleared' : ''}" onclick="App.selectChapter(${u.number})">
           <div class="island-top">
-            <span class="island-ch-pill">${meta.stone}</span>
+            <span class="island-realm-pill">${meta.realm}</span>
             <span class="island-stars" aria-label="${uDone} of 4 done">${u.lessons.map((l) => state.completedLessons[l.id] ? '&#9733;' : '&#9734;').join('')}</span>
           </div>
           <div class="island-hero-stage">
@@ -363,7 +363,7 @@
         <div class="chapter-spotlight room-${unit.number}">
           <div class="spotlight-head">
             <div class="spotlight-head-text">
-              <span class="room-tag">Chapter ${unit.number} &bull; ${meta.stone} &bull; ${doneInUnit}/4 Done</span>
+              <span class="room-tag">${meta.realm} &bull; Chapter ${unit.number} &bull; ${meta.stone} &bull; ${doneInUnit}/4 Done</span>
               <h2>${meta.name}</h2>
               <p><strong>${lead.name}:</strong> "${lead.quote}"</p>
               <button class="btn btn-soft btn-sm" style="margin-top:8px;" onclick="StoryMode.playChapterIntro(${unit.number})">Watch Chapter Story &rarr;</button>
@@ -414,18 +414,22 @@
 
     return `
       <div class="world-wrap">
-        <!-- ZONE A: Comic Issue Cover Hero + Trophy Sticker Panel -->
-        <section class="comic-hero">
+        <!-- ZONE A: Multiverse Incursion Comic Issue Cover Hero + Trophy Panel -->
+        <div class="incursion-alert-bar">
+          <span class="incursion-dot" aria-hidden="true"></span>
+          <span><strong>MULTIVERSE INCURSION ACTIVE:</strong> EARTH-828 &harr; EARTH-616 &harr; TVA NEXUS &harr; EARTH-10005</span>
+        </div>
+        <section class="comic-hero incursion-cover">
           <div class="comic-hero-main">
             <div class="hero-cover-head">
               <div class="issue-corner-box" aria-hidden="true">
-                <div class="icb-top">INIT #01</div>
+                <div class="icb-top">ISSUE #01</div>
                 <div class="icb-mid">2 DAYS</div>
                 <div class="icb-bot">100 PTS</div>
               </div>
               <div>
-                <span class="comic-kicker">STORY-MODE ACADEMY &bull; ORCHESTRATED BY REED RICHARDS</span>
-                <h1 class="comic-hero-title" style="margin-top:6px;">Save Avengers HQ with <span class="serif">Excel</span>!</h1>
+                <span class="comic-kicker">MULTIVERSE STORY-MODE &bull; ORCHESTRATED BY REED RICHARDS</span>
+                <h1 class="comic-hero-title" style="margin-top:6px;">Stop the Incursion with <span class="serif">Excel</span>!</h1>
               </div>
             </div>
             <div class="beep-row">

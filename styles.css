@@ -2497,3 +2497,96 @@ button, input, select { font-family: inherit; }
   line-height: 1.45;
   color: var(--ink);
 }
+
+/* =========================================================
+   MULTIVERSE INCURSION GRAPHIC-NOVEL POLISH
+   ========================================================= */
+.incursion-alert-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 9px 16px;
+  margin-bottom: 14px;
+  background: #0D1110;
+  color: #FFFFFF;
+  border: 2.5px solid #00B86B;
+  border-radius: 14px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 0 #0D1110;
+}
+.incursion-alert-bar strong { color: #00B86B; }
+.incursion-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #00B86B;
+  box-shadow: 0 0 0 3px rgba(0, 184, 107, 0.35);
+  animation: incursionPulse 1.4s ease-in-out infinite;
+}
+@keyframes incursionPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.65; }
+}
+
+.comic-hero.incursion-cover .comic-hero-main {
+  background: #0D1110;
+  color: #FFFFFF;
+  border: 3px solid #00B86B;
+  box-shadow: 6px 6px 0 #0D1110;
+}
+.comic-hero.incursion-cover .comic-hero-title {
+  color: #FFFFFF;
+}
+.comic-hero.incursion-cover .comic-hero-title .serif {
+  color: #00B86B;
+}
+.comic-hero.incursion-cover .comic-kicker {
+  background: #00B86B;
+  color: #0D1110;
+  border-color: #FFFFFF;
+}
+.comic-hero.incursion-cover .comic-bubble {
+  background: #FFFFFF;
+  color: #0D1110;
+  border-color: #00B86B;
+}
+.comic-hero.incursion-cover .beep-avatar-btn span {
+  background: #F7B917;
+  color: #0D1110;
+}
+.comic-hero.incursion-cover .squad-strip {
+  background: #161E1B;
+  border-color: #00B86B;
+}
+.comic-hero.incursion-cover .squad-chip {
+  background: #0D1110;
+  color: #FFFFFF;
+  border-color: #2A3A33;
+}
+.comic-hero.incursion-cover .squad-chip.active {
+  background: #00B86B;
+  color: #0D1110;
+  border-color: #FFFFFF;
+}
+
+.island-realm-pill {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #0D1110;
+  color: #00B86B;
+  border: 1.5px solid #00B86B;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.map-island.selected {
+  border-color: #00B86B;
+  box-shadow: 0 6px 0 #0D1110, 0 0 0 3px #00B86B;
+  transform: translateY(-3px);
+}
