@@ -9,14 +9,6 @@
 
   const STORAGE_KEY = 'excelclass1_gamified_v2';
 
-  const UNIT_ICONS = {
-    1: '&#128274;', // Padlock & Clean Grid
-    2: '&#9986;&#65039;', // Text Surgery
-    3: '&#129302;', // Robot Decisions
-    4: '&#129517;', // XLOOKUP Map
-    5: '&#129699;', // Pivot Buckets
-  };
-
   const state = {
     view: 'map', // map | quest | lab | exam | roadmap
     selectedUnitNum: null,
@@ -237,66 +229,88 @@
       <section class="quest-map-shell">
         <div class="quest-map-top">
           <div>
-            <span class="badge badge-emerald">2-Day Zero-Fluff Excel Quest &bull; Class-1 Simple</span>
-            <h1 style="font-family:var(--font-play);font-size:1.7rem;margin-top:6px;">Your Stepping-Stone Adventure Path</h1>
+            <span class="badge badge-emerald">2-Day Excel Quest &bull; Class-1 Simple</span>
+            <h1 class="map-headline">Master analyst Excel, one calm step at a time.</h1>
+            <p class="map-sub">Zero color-coding fluff &bull; 5 visual units &bull; 100-mark mastery exam</p>
           </div>
 
           <div class="day-pill-bar">
             <strong style="font-size:0.82rem;color:var(--ink);">${doneCount >= 12 ? 'Day 2 of 2' : 'Day 1 of 2'}</strong>
             <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-            <span style="font-size:0.8rem;font-weight:800;color:var(--emerald);">${pct}% (${doneCount}/${all.length})</span>
+            <span style="font-size:0.8rem;font-weight:700;color:var(--emerald);">${pct}% (${doneCount}/${all.length})</span>
           </div>
         </div>
 
-        <div class="map-stage">
-          <!-- 6 Stepping-Stone Island Nodes -->
-          <div class="island-trail">
-            ${CurriculumData.UNITS.map((u) => {
-              const uDone = u.lessons.filter((l) => state.completedLessons[l.id]).length;
-              const isComplete = uDone === u.lessons.length;
-              const isActive = u.number === activeUnitNum && doneCount < all.length;
-              const nodeCls = isComplete ? 'done-node' : (isActive ? 'active-node' : '');
-              return `
-                <div class="island-node ${nodeCls}" onclick="App.selectMapUnit(${u.number})">
-                  ${isActive ? `<div class="mascot-anchor">${QuestVisuals.getRobotMascotSVG()}</div>` : ''}
-                  <div class="island-disc">${isComplete ? '&#10003;' : UNIT_ICONS[u.number]}</div>
-                  <span class="badge ${u.number <= 3 ? 'badge-emerald' : 'badge-sky'}" style="font-size:0.66rem;">Unit ${u.number} &bull; ${u.day.split(' — ')[0]}</span>
-                  <h3>${u.title.split('&')[0].trim()}</h3>
-                  <p>${uDone}/${u.lessons.length} quests cleared</p>
-                  ${isActive ? `
-                    <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); App.startQuest('${nextLesson.id}')">
-                      Start Quest (+50 XP)
-                    </button>
-                  ` : `
-                    <span style="font-size:0.76rem;font-weight:800;color:var(--emerald);">Tap to view 4 quests &darr;</span>
-                  `}
-                </div>
-              `;
-            }).join('')}
+        <div class="map-layout">
+          <div class="island-trail-wrap">
+            <!-- Flowing dashed stepping-stone path -->
+            <svg class="trail-connector-svg" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M135,105 C265,65 335,65 405,95 C495,125 585,95 665,110 C705,180 685,255 645,295 C565,335 465,280 395,295 C305,315 215,315 145,305"
+                fill="none" stroke="rgba(11,110,102,0.22)" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round"/>
+            </svg>
 
-            <!-- Final Golden Crown Boss Node -->
-            <div class="island-node boss-node" onclick="App.navigate('exam')">
-              <div class="island-disc" style="background:#FEF3C7;border-color:#F59E0B;">&#128081;</div>
-              <span class="badge badge-amber" style="font-size:0.66rem;">Day 2 Final</span>
-              <h3>100-Mark Boss Exam</h3>
-              <p>${state.bestExamScore !== null ? `Best Score: ${state.bestExamScore}/100` : '25 MCQs + 10 Live Grids'}</p>
-              <button class="btn btn-amber btn-sm" onclick="event.stopPropagation(); App.navigate('exam')">
-                ${state.bestExamScore !== null ? 'Retake Boss Exam' : 'Enter Boss Arena'}
-              </button>
+            <div class="island-trail">
+              ${CurriculumData.UNITS.map((u) => {
+                const uDone = u.lessons.filter((l) => state.completedLessons[l.id]).length;
+                const isComplete = uDone === u.lessons.length;
+                const isActive = u.number === activeUnitNum && doneCount < all.length;
+                const nodeCls = isComplete ? 'done-node' : (isActive ? 'active-node' : '');
+                return `
+                  <div class="island-node ${nodeCls}" onclick="App.selectMapUnit(${u.number})">
+                    ${isActive ? `<div class="mascot-bubble">${QuestVisuals.getRobotMascotHTML()}</div>` : ''}
+                    ${isComplete ? `<div class="node-done-ribbon">${QuestVisuals.ICONS.check}</div>` : ''}
+                    <div class="node-art-frame">
+                      <img src="${QuestVisuals.getUnitArtPath(u.number)}" alt="Unit ${u.number}" class="node-art-img" />
+                    </div>
+                    <span class="badge ${u.number <= 3 ? 'badge-emerald' : 'badge-sky'}" style="font-size:0.65rem;">Unit ${u.number} &bull; ${u.day.split(' — ')[0]}</span>
+                    <h3>${u.title.split('&')[0].trim()}</h3>
+                    <p>${uDone}/${u.lessons.length} quests cleared</p>
+                    ${isActive ? `
+                      <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); App.startQuest('${nextLesson.id}')">
+                        Start Quest ${QuestVisuals.ICONS.arrowRight}
+                      </button>
+                    ` : `
+                      <span style="font-size:0.75rem;font-weight:700;color:var(--emerald);">Explore 4 quests</span>
+                    `}
+                  </div>
+                `;
+              }).join('')}
+
+              <!-- Golden Boss Exam Crown Island -->
+              <div class="island-node boss-node" onclick="App.navigate('exam')">
+                <div class="node-art-frame" style="background:transparent;">
+                  <img src="assets/boss-crown.jpg" alt="Mastery Crown" class="node-art-img" />
+                </div>
+                <span class="badge badge-amber" style="font-size:0.65rem;">Day 2 Final</span>
+                <h3>100-Mark Boss Exam</h3>
+                <p>${state.bestExamScore !== null ? `Best Score: ${state.bestExamScore}/100` : '25 MCQs + 10 Live Grids'}</p>
+                <button class="btn btn-amber btn-sm" onclick="event.stopPropagation(); App.navigate('exam')">
+                  ${state.bestExamScore !== null ? 'Retake Exam' : 'Enter Arena'} ${QuestVisuals.ICONS.arrowRight}
+                </button>
+              </div>
             </div>
           </div>
 
-          <!-- Calm Tidy Coming Soon Box -->
+          <!-- Frosted Next Worlds Card -->
           <aside class="coming-soon-widget">
-            <div style="font-size:0.8rem;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:6px;">
-              &#127757; Next Worlds &bull; Coming Soon
+            <div style="font-family:var(--font-display);font-size:0.95rem;font-weight:700;color:var(--ink);">
+              Next Worlds &bull; Coming Soon
             </div>
-            <p style="font-size:0.76rem;color:var(--ink-muted);margin-top:3px;">Master Excel in 2 days first — your 3-month BA worlds unlock next:</p>
-            <div class="coming-soon-pill cs-sql" onclick="App.navigate('roadmap')"><span>&#128274; SQL</span><span style="font-size:0.7rem;">Soon</span></div>
-            <div class="coming-soon-pill cs-powerbi" onclick="App.navigate('roadmap')"><span>&#128274; Power BI</span><span style="font-size:0.7rem;">Soon</span></div>
-            <div class="coming-soon-pill cs-tableau" onclick="App.navigate('roadmap')"><span>&#128274; Tableau</span><span style="font-size:0.7rem;">Soon</span></div>
-            <button class="btn btn-outline btn-sm" style="width:100%;margin-top:12px;" onclick="App.navigate('lab')">
-              Play Pivot &amp; ETL Lab &rarr;
+            <p style="font-size:0.78rem;color:var(--ink-muted);margin-top:4px;line-height:1.45;">Finish your 2-day Excel quest first. Your 3-month BA stack unlocks next:</p>
+            <div class="coming-soon-pill cs-sql" onclick="App.navigate('roadmap')">
+              <span class="cs-label">${QuestVisuals.ICONS.database} SQL</span>
+              <span style="font-size:0.68rem;display:inline-flex;align-items:center;gap:4px;">${QuestVisuals.ICONS.lock} Soon</span>
+            </div>
+            <div class="coming-soon-pill cs-powerbi" onclick="App.navigate('roadmap')">
+              <span class="cs-label">${QuestVisuals.ICONS.chart} Power BI</span>
+              <span style="font-size:0.68rem;display:inline-flex;align-items:center;gap:4px;">${QuestVisuals.ICONS.lock} Soon</span>
+            </div>
+            <div class="coming-soon-pill cs-tableau" onclick="App.navigate('roadmap')">
+              <span class="cs-label">${QuestVisuals.ICONS.grid} Tableau</span>
+              <span style="font-size:0.68rem;display:inline-flex;align-items:center;gap:4px;">${QuestVisuals.ICONS.lock} Soon</span>
+            </div>
+            <button class="btn btn-outline btn-sm" style="width:100%;margin-top:14px;" onclick="App.navigate('lab')">
+              Open Pivot &amp; ETL Lab ${QuestVisuals.ICONS.arrowRight}
             </button>
           </aside>
         </div>
@@ -391,7 +405,7 @@
       const pill = document.getElementById('audio-pill-btn');
       if (pill) {
         pill.classList.toggle('playing', info.playing);
-        pill.innerHTML = info.playing ? '&#9632; Stop Audio' : '&#127911; Listen (20s)';
+        pill.innerHTML = info.playing ? `${QuestVisuals.ICONS.stop} Stop Audio` : `${QuestVisuals.ICONS.headphones} Listen (20s)`;
       }
       if (strip) {
         if (info.playing && info.line) {
@@ -730,9 +744,9 @@
           <span style="font-size:0.78rem;font-weight:800;color:var(--ink-muted);white-space:nowrap;">Step ${state.questStep} of 4</span>
         </div>
         <button class="audio-mini-pill ${AudioTutor.isPlaying() ? 'playing' : ''}" id="audio-pill-btn" onclick="App.toggleQuestAudio()">
-          ${AudioTutor.isPlaying() ? '&#9632; Stop Audio' : '&#127911; Listen (20s)'}
+          ${AudioTutor.isPlaying() ? `${QuestVisuals.ICONS.stop} Stop Audio` : `${QuestVisuals.ICONS.headphones} Listen (20s)`}
         </button>
-        <span class="hud-pill hud-pill-xp" style="padding:5px 11px;">&#9889; +50 XP</span>
+        <span class="hud-pill hud-pill-xp" style="padding:5px 11px;">${QuestVisuals.ICONS.spark} +50 XP</span>
       </div>
 
       <!-- Compact Live Audio Caption Strip (Hidden until clicked!) -->
@@ -939,7 +953,7 @@
     if (!state.examStarted) {
       return `
         <article class="focus-card" style="text-align:center;">
-          <div style="font-size:2.8rem;margin-bottom:6px;">&#128081;</div>
+          <img src="assets/boss-crown.jpg" alt="Mastery Crown" class="boss-crown-hero" />
           <span class="badge badge-amber">Day-2 Calm Boss Battle &bull; 100 Marks</span>
           <h1 style="margin-top:8px;">Business Analyst Excel Mastery Exam</h1>
           <p style="color:var(--ink-muted);max-width:540px;margin:0 auto 20px;font-size:0.94rem;">
@@ -987,7 +1001,7 @@
         <div class="card" style="max-width:860px;margin:0 auto;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:18px;">
             <div>
-              <span class="badge ${passed ? 'badge-emerald' : 'badge-amber'}">${passed ? '&#127942; ANALYST READY CERTIFIED' : 'ALMOST THERE — TARGETED RE-DRILL'}</span>
+              <span class="badge ${passed ? 'badge-emerald' : 'badge-amber'}">${passed ? `${QuestVisuals.ICONS.trophy} ANALYST READY CERTIFIED` : 'ALMOST THERE — TARGETED RE-DRILL'}</span>
               <h1 style="font-family:var(--font-play);font-size:2.1rem;margin-top:6px;">Score: ${res.total} / 100</h1>
               <p style="font-size:0.9rem;color:var(--ink-muted);">Section A (MCQs): <strong>${res.mcqScore}/50</strong> &bull; Section B (Live Grids): <strong>${res.probScore}/50</strong></p>
             </div>
@@ -1127,7 +1141,7 @@
           <div class="focus-progress-bar"><div class="focus-progress-fill" style="width:${qPct}%"></div></div>
           <span style="font-size:0.78rem;font-weight:800;color:var(--ink-muted);white-space:nowrap;">${state.examIndex + 1} / ${totalQ}</span>
         </div>
-        ${state.examTimed ? `<span class="hud-pill hud-pill-xp">&#9201; <span id="boss-timer">${formatTime(state.examSecondsLeft)}</span></span>` : '<span class="badge badge-emerald">Untimed</span>'}
+        ${state.examTimed ? `<span class="hud-pill hud-pill-xp">${QuestVisuals.ICONS.clock} <span id="boss-timer">${formatTime(state.examSecondsLeft)}</span></span>` : '<span class="badge badge-emerald">Untimed</span>'}
         <button class="btn btn-amber btn-sm" onclick="App.submitExam()">Finish &amp; Grade</button>
       </div>
 
@@ -1181,7 +1195,7 @@
           return `
             <div class="card" style="${live ? 'border:2.5px solid #10B981;background:linear-gradient(180deg,#FFFFFF 0%,#F2FBF7 100%);' : 'background:rgba(255,255,255,0.85);'}">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                <span class="badge ${live ? 'badge-emerald' : 'badge-amber'}">${live ? '&#9679; LIVE NOW — 2 DAYS' : '&#128274; COMING SOON'}</span>
+                <span class="badge ${live ? 'badge-emerald' : 'badge-amber'}">${live ? `${QuestVisuals.ICONS.check} LIVE NOW — 2 DAYS` : `${QuestVisuals.ICONS.lock} COMING SOON`}</span>
                 <span style="font-size:0.76rem;font-weight:700;color:var(--ink-subtle);">${mod.phase}</span>
               </div>
               <h3 style="font-family:var(--font-play);font-size:1.2rem;margin-bottom:6px;">${mod.title}</h3>

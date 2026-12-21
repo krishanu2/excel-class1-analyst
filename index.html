@@ -3,31 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ExcelClass1 — Calm Gamified 2-Day Excel Quest</title>
+  <title>ExcelClass1 — Master Analyst Excel in 2 Days</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,500&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div id="app-shell">
-    <!-- Minimal Calm Gamified Top Bar -->
+    <!-- Minimal Editorial Top HUD -->
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand" onclick="App.navigate('map')" role="button" tabindex="0">
-          <div aria-hidden="true">
-            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
-              <rect x="2" y="2" width="32" height="32" rx="11" fill="#0F766E"/>
-              <circle cx="13" cy="15" r="3.2" fill="#FEF3C7"/>
-              <circle cx="23" cy="15" r="3.2" fill="#FEF3C7"/>
-              <circle cx="13" cy="15" r="1.4" fill="#0F766E"/>
-              <circle cx="23" cy="15" r="1.4" fill="#0F766E"/>
-              <path d="M15 22 Q18 25 21 22" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round"/>
-            </svg>
+          <div class="brand-mark" aria-hidden="true">
+            <img src="assets/mascot-robot.jpg" alt="" class="brand-avatar" />
           </div>
           <div>
             <span class="brand-title">ExcelClass1</span>
-            <span class="brand-sub">2-Day Excel Quest</span>
+            <span class="brand-sub">2-Day Analyst Quest</span>
           </div>
         </div>
 
@@ -35,13 +28,22 @@
           <button class="nav-btn active" data-view="map" onclick="App.navigate('map')">Quest Map</button>
           <button class="nav-btn" data-view="lab" onclick="App.navigate('lab')">Pivot &amp; ETL Lab</button>
           <button class="nav-btn" data-view="exam" onclick="App.navigate('exam')">Boss Exam</button>
-          <button class="nav-btn" data-view="roadmap" onclick="App.navigate('roadmap')">3-Month Roadmap</button>
+          <button class="nav-btn" data-view="roadmap" onclick="App.navigate('roadmap')">3-Month Path</button>
         </nav>
 
         <div class="hud-pills">
-          <div class="hud-pill hud-pill-streak" title="Current Sprint Day">&#128293; <span id="hdr-streak">Day 1/2</span></div>
-          <div class="hud-pill hud-pill-xp" title="Total Analyst XP">&#9889; <span id="hdr-xp">0 XP</span></div>
-          <div class="hud-pill hud-pill-heart" title="Focus Hearts">&#10084;&#65039; <span id="hdr-hearts">5</span></div>
+          <div class="hud-pill hud-pill-day" title="Current Sprint Day">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            <span id="hdr-streak">Day 1/2</span>
+          </div>
+          <div class="hud-pill hud-pill-xp" title="Total Analyst XP">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span id="hdr-xp">0 XP</span>
+          </div>
+          <div class="hud-pill hud-pill-heart" title="Focus Hearts">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            <span id="hdr-hearts">5</span>
+          </div>
         </div>
       </div>
     </header>
