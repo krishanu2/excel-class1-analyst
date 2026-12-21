@@ -2,7 +2,7 @@
    AVENGERS: EXCEL INITIATIVE — Story-Mode Academy
    Obsidian Steel + Latverian Emerald + Bold Comic Ink
    Walking, Talking Full-Body Marvel Patrol Deck
-   Strict 2-Font Pair: Bangers + Helvetica Neue
+   Strict 2-Font Pair: Bebas Neue + Helvetica Neue
    ========================================================= */
 
 :root {
@@ -55,7 +55,7 @@
   --signal: #E62429;
 
   --font-sans: 'Helvetica Neue', Helvetica, Arial, -apple-system, sans-serif;
-  --font-serif: 'Bangers', Impact, sans-serif;
+  --font-serif: 'Bebas Neue', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -64,17 +64,18 @@ html, body {
   background: var(--sky);
   color: var(--ink);
   font-family: var(--font-sans);
-  line-height: 1.5;
+  line-height: 1.52;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
-  padding-bottom: 195px;
+  padding-bottom: 110px;
 }
 
 h1, h2, h3 {
   font-family: var(--font-serif);
   font-weight: 400;
-  letter-spacing: 0.045em;
-  line-height: 1.08;
+  letter-spacing: 0.04em;
+  line-height: 1.04;
   color: var(--ink);
 }
 
@@ -3495,4 +3496,41 @@ body {
 }
 @media (max-width: 600px) {
   .story-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* =========================================================
+   TYPOGRAPHY REFINEMENT — BEBAS NEUE + HELVETICA NEUE ONLY
+   ========================================================= */
+code, pre, .excel-formula-input, .recipe-code {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+.lp-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 4.4vw, 3.4rem);
+  letter-spacing: 0.035em;
+  line-height: 0.98;
+}
+.story-rail-head h2,
+.ep-sheet-title,
+.story-modal-title,
+.theater-banner h1 {
+  font-family: var(--font-serif);
+  letter-spacing: 0.035em;
+  line-height: 1.02;
+}
+.brand-title {
+  font-family: var(--font-serif);
+  letter-spacing: 0.05em;
+  font-size: 1.38rem;
+}
+.ep-name,
+.ep-m-info strong,
+.clarity-box strong,
+.how-3-card strong,
+.btn,
+.play-nav-btn {
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
 }
