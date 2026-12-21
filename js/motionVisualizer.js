@@ -171,7 +171,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
           <div>
             <span class="badge badge-emerald">Interactive Live Pivot Table Builder</span>
-            <h3 style="margin-top:6px;font-family:var(--font-sans);font-size:1.25rem;">Toy-Bucket Sorter: Slice 10 Sales Rows Instantly</h3>
+            <h3 style="margin-top:6px;font-family:var(--font-serif);font-size:1.3rem;">Toy-Bucket Sorter: Slice 10 Sales Rows Instantly</h3>
           </div>
           <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.84rem;font-weight:700;cursor:pointer;">
             <input type="checkbox" ${pivotCfg.showPct ? 'checked' : ''} onchange="MotionViz.updatePivot('${containerId}','showPct',this.checked)" />
@@ -236,16 +236,16 @@
                   <tr>
                     <td class="hdr-cell">${rk}</td>
                     ${colKeys.map((ck) => `<td>${fmt(matrix[rk][ck])}</td>`).join('')}
-                    ${pivotCfg.colField !== 'None' ? `<td style="font-weight:800;background:#F0FDFA;">${fmt(rowTotals[rk])}</td>` : ''}
+                    ${pivotCfg.colField !== 'None' ? `<td style="font-weight:800;background:var(--lavender);">${fmt(rowTotals[rk])}</td>` : ''}
                   </tr>
                 `).join('')}
                 <tr>
-                  <td class="hdr-cell" style="background:#ECFDF5;">Grand Total</td>
+                  <td class="hdr-cell" style="background:var(--mint);">Grand Total</td>
                   ${colKeys.map((ck) => {
                     const colRows = pivotCfg.colField === 'None' ? filtered : filtered.filter((r) => r[pivotCfg.colField] === ck);
-                    return `<td style="font-weight:800;background:#ECFDF5;">${fmt(calcMetric(colRows))}</td>`;
+                    return `<td style="font-weight:800;background:var(--mint);">${fmt(calcMetric(colRows))}</td>`;
                   }).join('')}
-                  ${pivotCfg.colField !== 'None' ? `<td style="font-weight:800;background:#D1FAE5;">${fmt(grandTotal)}</td>` : ''}
+                  ${pivotCfg.colField !== 'None' ? `<td style="font-weight:800;background:var(--lavender);">${fmt(grandTotal)}</td>` : ''}
                 </tr>
               </tbody>
             </table>
@@ -331,7 +331,7 @@
     el.innerHTML = `
       <div class="card">
         <span class="badge badge-cobalt">Power Query ETL Robot</span>
-        <h3 style="margin:6px 0 4px;font-family:var(--font-sans);font-size:1.25rem;">Clean Messy Data Once &rarr; Click Refresh Forever</h3>
+        <h3 style="margin:6px 0 4px;font-family:var(--font-serif);font-size:1.3rem;">Clean Messy Data Once &rarr; Click Refresh Forever</h3>
         <p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:14px;">
           Class-1 Analogy: Imagine a LEGO washing machine. You drop dirty bricks in, set 3 buttons once, and next month you just press <strong>Refresh</strong>!
         </p>
@@ -350,7 +350,7 @@
           <table class="excel-table">
             <thead><tr>${s.headers.map((h) => `<th>${h}</th>`).join('')}</tr></thead>
             <tbody>
-              ${s.rows.map((r) => `<tr>${r.map((c) => `<td>${c === '' ? '<em style="color:#DC2626;">(blank)</em>' : c}</td>`).join('')}</tr>`).join('')}
+              ${s.rows.map((r) => `<tr>${r.map((c) => `<td>${c === '' ? '<em style="color:var(--pink);">(blank)</em>' : c}</td>`).join('')}</tr>`).join('')}
             </tbody>
           </table>
         </div>
@@ -377,7 +377,7 @@
     el.innerHTML = `
       <div class="card">
         <span class="badge badge-amber">What-If Analysis: Goal Seek</span>
-        <h3 style="margin:6px 0 4px;font-family:var(--font-sans);font-size:1.25rem;">The Reverse Calculator (Boss Asks: "How Many Units to Hit Profit?")</h3>
+        <h3 style="margin:6px 0 4px;font-family:var(--font-serif);font-size:1.3rem;">The Reverse Calculator (Boss Asks: "How Many Units to Hit Profit?")</h3>
         <p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:14px;">
           Price = <strong>$50</strong> | Cost per Toy = <strong>$30</strong> | Shop Rent = <strong>$2,000</strong>. Slide your boss's profit goal and watch Goal Seek solve backward!
         </p>

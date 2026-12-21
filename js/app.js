@@ -400,7 +400,7 @@
       if (bar) {
         bar.style.display = info.playing && info.line ? 'flex' : 'none';
         if (info.playing && info.line) {
-          bar.innerHTML = `<span><strong style="color:#FDE68A;">${info.line.speaker === 'Leo' ? 'Beep' : 'Ms. Maya'}:</strong> ${esc(info.line.text)}</span>`;
+          bar.innerHTML = `<span><strong style="color:#FFE135;">${info.line.speaker === 'Leo' ? 'Beep' : 'Ms. Maya'}:</strong> ${esc(info.line.text)}</span>`;
         }
       }
     });
@@ -550,9 +550,9 @@
         </div>
 
         <div style="background:var(--ink);color:#fff;border-radius:18px;padding:16px 20px;text-align:center;margin:14px 0;">
-          <div style="font-size:0.74rem;text-transform:uppercase;color:#B8B2A6;font-weight:700;margin-bottom:4px;">Beep's Secret Recipe</div>
-          <code style="font-size:1.08rem;font-weight:800;color:#8CE0B5;">${esc(lesson.formula)}</code>
-          <div style="font-size:0.82rem;color:#E7DFCE;margin-top:6px;">${lesson.analystWhy}</div>
+          <div style="font-size:0.74rem;text-transform:uppercase;color:#FFE135;font-weight:700;margin-bottom:4px;">Beep's Secret Recipe</div>
+          <code style="font-size:1.08rem;font-weight:800;color:#00C48C;">${esc(lesson.formula)}</code>
+          <div style="font-size:0.82rem;color:#FAF9F5;margin-top:6px;">${lesson.analystWhy}</div>
         </div>
 
         <div style="text-align:center;margin-bottom:10px;">
@@ -941,7 +941,7 @@
       const q = ExamData.MCQS[state.examIndex];
       const chosen = state.examMcqAnswers[q.id];
       body = `
-        <span class="room-tag" style="--room-color:var(--cobalt);--room-tint:#EEF3FF;">Detective Quiz ${state.examIndex + 1} of 25 &bull; 2 Marks</span>
+        <span class="room-tag" style="--room-color:var(--cobalt);--room-tint:var(--lavender);">Detective Quiz ${state.examIndex + 1} of 25 &bull; 2 Marks</span>
         <h2 style="font-size:1.32rem;line-height:1.38;">${esc(q.q)}</h2>
         <div class="mcq-options">
           ${q.options.map((opt, oIdx) => `
@@ -1032,7 +1032,7 @@
             const live = mod.status === 'LIVE';
             const saved = !!state.roadmapNotify[mod.id];
             return `
-              <div class="card" style="${live ? 'border-color:var(--teal);background:linear-gradient(180deg,#FFFFFF 0%,#F0FDF8 100%);' : ''}">
+              <div class="card" style="${live ? 'border-color:var(--ink);background:var(--mint);' : ''}">
                 <span class="room-tag" style="--room-color:${live ? 'var(--teal-dark)' : 'var(--orange-dark)'};--room-tint:${live ? 'var(--mint)' : 'var(--peach)'};">
                   ${live ? 'PLAYING NOW — 2 DAYS' : 'COMING SOON'}
                 </span>
