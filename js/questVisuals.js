@@ -74,7 +74,7 @@
 
   function launchConfetti() {
     if (typeof document === 'undefined') return;
-    const colors = ['#00A8E8', '#FF3B6B', '#FFE135', '#00C48C', '#111111'];
+    const colors = ['#E62429', '#1B6CE5', '#F7B917', '#12A858', '#111111'];
     const wrap = document.createElement('div');
     wrap.className = 'confetti-layer';
     for (let i = 0; i < 42; i++) {

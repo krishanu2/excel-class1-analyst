@@ -10,18 +10,18 @@
   const STORAGE_KEY = 'excelclass1_gamified_v2';
 
   const CHAPTER_META = {
-    1: { name: 'The Padlock Vault',         blurb: 'Lock prices tight & clean up messy toy lists!' },
-    2: { name: 'Word-Scissors Workshop',    blurb: 'Snip secret toy codes, add totals & count days!' },
-    3: { name: 'Robot Decision Factory',    blurb: 'Teach Beep to sort coins, decide bonuses & catch errors!' },
-    4: { name: 'Treasure Map Tower',        blurb: 'Hunt for hidden toys left and right in 1 second!' },
-    5: { name: 'Magic Bucket Castle',       blurb: 'Sort 10,000 toys with Pivot Buckets & Power Query!' },
+    1: { name: 'Titanium Vault HQ',     stone: 'Lock Stone',   short: 'LOCK',  blurb: 'Lock prices tight like an Iron Suit & scrub messy villain files!' },
+    2: { name: 'Laser Slicer Lab',      stone: 'Slicer Stone', short: 'SLICE', blurb: 'Snip secret hero codes, fuse strings & count mission days!' },
+    3: { name: 'Jarvis Logic Core',     stone: 'Logic Stone',  short: 'LOGIC', blurb: 'Program hero decisions, smart totals & crash shields!' },
+    4: { name: 'Quantum Radar Tower',   stone: 'Seeker Stone', short: 'SEEK',  blurb: 'Track hidden clues left & right with XLOOKUP super-vision!' },
+    5: { name: 'Helicarrier Command',   stone: 'Pivot Stone',  short: 'PIVOT', blurb: 'Command 10,000 logs with Pivot Buckets & Power Query!' },
   };
 
   const BEEP_QUOTES = [
-    'Hi friend! I am Beep! Help me run my Candy & Toy Shop and you will master Analyst Excel in 2 days!',
-    'Every scary Excel formula is just a tiny 3-step robot recipe. Tap any Chapter Room to play!',
-    'Collect all 5 shiny 3D Chapter Stickers, then win the Golden Crown in the 100-Mark Championship!',
-    'Psst! No boring color-coding homework here — only real magic tricks that Business Analysts use!',
+    'Welcome, recruit! I am Captain Beep! Collect all 5 Infinity Data Stones and master Analyst Excel in 2 days!',
+    'Every tricky Excel formula is just a 3-step hero gadget. Tap any HQ Island on the map to launch!',
+    'Suit up! Collect every Stone, then face the 100-Mark Endgame Championship to claim your Crown!',
+    'Hero promise: Zero boring color-coding chores — only real Business Analyst superpowers!',
   ];
 
   const state = {
@@ -226,14 +226,14 @@
         <div class="play-bar-inner">
           <div class="play-brand" onclick="App.navigate('world')">
             <img src="assets/mascot-robot.jpg" alt="" />
-            <span class="play-brand-title">Beep's <span class="serif">Excel</span> World</span>
+            <span class="marvel-logo">EXCEL HEROES</span>
           </div>
 
           <nav class="play-nav">
-            <button class="play-nav-btn ${state.view === 'world' ? 'active' : ''}" onclick="App.navigate('world')">Adventure Map</button>
-            <button class="play-nav-btn ${state.view === 'arcade' ? 'active' : ''}" onclick="App.navigate('arcade')">Toy Arcade</button>
-            <button class="play-nav-btn ${state.view === 'exam' ? 'active' : ''}" onclick="App.navigate('exam')">Crown Exam</button>
-            <button class="play-nav-btn ${state.view === 'soon' ? 'active' : ''}" onclick="App.navigate('soon')">Next Worlds</button>
+            <button class="play-nav-btn ${state.view === 'world' ? 'active' : ''}" onclick="App.navigate('world')">Hero Map</button>
+            <button class="play-nav-btn ${state.view === 'arcade' ? 'active' : ''}" onclick="App.navigate('arcade')">Gadget Lab</button>
+            <button class="play-nav-btn ${state.view === 'exam' ? 'active' : ''}" onclick="App.navigate('exam')">Endgame Exam</button>
+            <button class="play-nav-btn ${state.view === 'soon' ? 'active' : ''}" onclick="App.navigate('soon')">Phase 2</button>
           </nav>
 
           <div class="coin-hud">
@@ -270,14 +270,14 @@
       return `
         <button class="map-island room-${u.number} ${isSel ? 'selected' : ''} ${cleared ? 'cleared' : ''}" onclick="App.selectChapter(${u.number})">
           <div class="island-top">
-            <span class="island-ch-pill">CH ${u.number}</span>
+            <span class="island-ch-pill">${meta.stone}</span>
             <span class="island-stars" aria-label="${uDone} of 4 done">${u.lessons.map((l) => state.completedLessons[l.id] ? '&#9733;' : '&#9734;').join('')}</span>
           </div>
           <div class="island-art">
             <img src="${QuestVisuals.getUnitArtPath(u.number)}" alt="" />
           </div>
           <div class="island-name">${meta.name}</div>
-          <div class="island-sub">${cleared ? 'Sticker Won!' : `${uDone}/4 cleared`}</div>
+          <div class="island-sub">${cleared ? 'Stone Secured!' : `${uDone}/4 missions`}</div>
         </button>
       `;
     }
@@ -288,9 +288,9 @@
         <div class="chapter-spotlight room-boss">
           <div class="spotlight-head">
             <div class="spotlight-head-text">
-              <span class="room-tag">Day 2 Grand Finale &bull; 100 Marks</span>
-              <h2>Golden Crown Championship</h2>
-              <p>25 Detective Quizzes (50 marks) + 10 Live Toy-Box Grids (50 marks). Score 80+ to win your Golden Crown Certificate!</p>
+              <span class="room-tag">Day 2 Endgame Finale &bull; 100 Marks</span>
+              <h2>The 100-Mark Endgame Championship</h2>
+              <p>25 Hero Detective Quizzes (50 marks) + 10 Live HQ Spreadsheets (50 marks). Score 80+ to earn your Supreme Data Hero Certificate!</p>
             </div>
             <div class="spotlight-art">
               <img src="assets/boss-crown.jpg" alt="" />
@@ -298,10 +298,10 @@
           </div>
           <div class="spotlight-boss-bar">
             <div>
-              <strong style="font-size:1rem;">${state.bestExamScore !== null ? `Your Best Score: ${state.bestExamScore}/100` : 'Ready when you are!'}</strong>
-              <div style="font-size:0.84rem;color:var(--ink-2);">${crownWon ? 'Crown unlocked! Play again to beat your score.' : 'Finish Chapters 1–5 or jump right in to practice.'}</div>
+              <strong style="font-size:1rem;">${state.bestExamScore !== null ? `Your Best Score: ${state.bestExamScore}/100` : 'Ready, hero?'}</strong>
+              <div style="font-size:0.84rem;color:var(--ink-2);">${crownWon ? 'Endgame beaten! Replay to set a new high score.' : 'Secure all 5 Data Stones or jump in to train.'}</div>
             </div>
-            <button class="btn btn-gold" onclick="App.navigate('exam')">Enter Championship &rarr;</button>
+            <button class="btn btn-gold" onclick="App.navigate('exam')">Enter Endgame &rarr;</button>
           </div>
         </div>
       `;
@@ -313,7 +313,7 @@
         <div class="chapter-spotlight room-${unit.number}">
           <div class="spotlight-head">
             <div class="spotlight-head-text">
-              <span class="room-tag">Chapter ${unit.number} &bull; ${unit.day.split(' — ')[0]} &bull; ${doneInUnit}/4 Done</span>
+              <span class="room-tag">Chapter ${unit.number} &bull; ${meta.stone} &bull; ${doneInUnit}/4 Done</span>
               <h2>${meta.name}</h2>
               <p>${meta.blurb}</p>
             </div>
@@ -350,43 +350,52 @@
         <!-- ZONE A: Comic Issue Cover Hero + Trophy Sticker Panel -->
         <section class="comic-hero">
           <div class="comic-hero-main">
-            <span class="comic-kicker">ISSUE #01 &bull; 2-DAY EXCEL QUEST</span>
-            <h1 class="comic-hero-title">Master Excel with <span class="serif">Beep!</span></h1>
+            <div class="hero-cover-head">
+              <div class="issue-corner-box" aria-hidden="true">
+                <div class="icb-top">ISSUE #01</div>
+                <div class="icb-mid">2 DAYS</div>
+                <div class="icb-bot">100 PTS</div>
+              </div>
+              <div>
+                <span class="comic-kicker">EXCEL HEROES ACADEMY &bull; 2-DAY ORIGIN STORY</span>
+                <h1 class="comic-hero-title" style="margin-top:6px;">Assemble Your <span class="serif">Excel</span> Superpowers!</h1>
+              </div>
+            </div>
             <div class="beep-row">
-              <button class="beep-avatar-btn" onclick="App.pokeBeep()" title="Tap Beep for a tip!">
-                <img src="assets/mascot-robot.jpg" alt="Beep the Robot" />
+              <button class="beep-avatar-btn" onclick="App.pokeBeep()" title="Tap Captain Beep for a tip!">
+                <img src="assets/mascot-robot.jpg" alt="Captain Beep" />
                 <span>Tap Beep!</span>
               </button>
               <div class="comic-bubble">"${BEEP_QUOTES[state.beepQuoteIdx]}"</div>
             </div>
             <div class="comic-cta-row">
               <button class="btn btn-orange" onclick="App.playMission('${nextL.id}')">
-                ${doneCount > 0 ? `Continue: ${nextL.title.split(':')[0]}` : 'Start Chapter 1'} &rarr;
+                ${doneCount > 0 ? `Continue: ${nextL.title.split(':')[0]}` : 'Launch Mission 1'} &rarr;
               </button>
-              <button class="btn btn-soft btn-sm" onclick="App.navigate('arcade')">Open Toy Arcade</button>
+              <button class="btn btn-soft btn-sm" onclick="App.navigate('arcade')">Open Gadget Lab</button>
             </div>
           </div>
 
           <aside class="trophy-panel">
             <div class="trophy-head">
-              <h3>3D Sticker Book</h3>
+              <h3>Infinity Data Stones</h3>
               <span class="tabular trophy-pct">${doneCount}/${all.length}</span>
             </div>
             <div class="progress-rail" aria-label="Mission progress">
               <div class="progress-fill" style="width:${Math.max(4, pctDone)}%;"></div>
             </div>
-            <div class="trophy-sub">${doneCount === 0 ? 'Clear any chapter to unlock its 3D sticker!' : `${pctDone}% of your 2-day Excel quest complete`}</div>
+            <div class="trophy-sub">${doneCount === 0 ? 'Clear any HQ to secure its Infinity Data Stone!' : `${pctDone}% of your hero training complete`}</div>
             <div class="sticker-grid-6">
               ${CurriculumData.UNITS.map((u) => {
                 const cleared = u.lessons.every((l) => state.completedLessons[l.id]);
                 return `
                   <button class="sticker-slot ${cleared ? 'unlocked' : ''}" onclick="App.selectChapter(${u.number})" title="Chapter ${u.number}: ${CHAPTER_META[u.number].name}">
                     <img src="${QuestVisuals.getUnitArtPath(u.number)}" alt="" />
-                    <span>${cleared ? 'CH ' + u.number : 'CH ' + u.number}</span>
+                    <span>${CHAPTER_META[u.number].short}</span>
                   </button>
                 `;
               }).join('')}
-              <button class="sticker-slot ${crownWon ? 'unlocked' : ''}" onclick="App.selectChapter('boss')" title="Golden Crown (80+/100 Exam)">
+              <button class="sticker-slot ${crownWon ? 'unlocked' : ''}" onclick="App.selectChapter('boss')" title="Endgame Boss (80+/100 Exam)">
                 <img src="assets/boss-crown.jpg" alt="" />
                 <span>CROWN</span>
               </button>
@@ -397,30 +406,30 @@
         <!-- ZONE B: Winding Comic Board-Game Adventure Map -->
         <section class="adventure-board">
           <div class="map-banner-art">
-            <img src="assets/map-bg.jpg" alt="Beep's Toy-Shop Adventure Map" />
+            <img src="assets/map-bg.jpg" alt="Excel Heroes HQ Map" />
             <div class="map-banner-overlay">
-              <span class="comic-kicker" style="background:var(--yellow);">WORLD MAP &bull; 5 CHAPTERS + CROWN</span>
-              <strong>Tap an island below to open its 4 missions!</strong>
+              <span class="comic-kicker" style="background:var(--hero-gold);">HERO HQ WORLD MAP &bull; COLLECT ALL 5 DATA STONES</span>
+              <strong>Tap any HQ island below to launch its 4 missions!</strong>
             </div>
           </div>
 
-          <div class="day-divider"><span>DAY 1 &bull; TOY-SHOP FOUNDATIONS</span></div>
+          <div class="day-divider"><span>DAY 1 &bull; HERO ORIGIN TRAINING</span></div>
           <div class="map-trail-row">
             ${day1Units.map(renderIsland).join('')}
           </div>
 
-          <div class="day-divider" style="margin-top:24px;"><span>DAY 2 &bull; MASTER ANALYST &amp; CROWN</span></div>
+          <div class="day-divider" style="margin-top:24px;"><span>DAY 2 &bull; MASTER AVENGER &amp; ENDGAME</span></div>
           <div class="map-trail-row">
             ${day2Units.map(renderIsland).join('')}
             <button class="map-island room-boss ${selCh === 'boss' ? 'selected' : ''} ${crownWon ? 'cleared' : ''}" onclick="App.selectChapter('boss')">
               <div class="island-top">
-                <span class="island-ch-pill">FINALE</span>
+                <span class="island-ch-pill">ENDGAME</span>
                 <span class="island-stars">${crownWon ? '&#9733;&#9733;&#9733;' : '100M'}</span>
               </div>
               <div class="island-art">
                 <img src="assets/boss-crown.jpg" alt="" />
               </div>
-              <div class="island-name">Golden Crown</div>
+              <div class="island-name">Endgame Boss</div>
               <div class="island-sub">${state.bestExamScore !== null ? `Best: ${state.bestExamScore}/100` : '100-Mark Exam'}</div>
             </button>
           </div>
@@ -622,7 +631,7 @@
     const bannerHtml = `
       <div class="theater-banner room-${lesson.unitNumber}">
         <div>
-          <span class="room-tag" style="margin-bottom:6px;">Chapter ${lesson.unitNumber} &bull; Mission ${idx + 1} of ${all.length}</span>
+          <span class="room-tag" style="margin-bottom:6px;">Chapter ${lesson.unitNumber} &bull; ${CHAPTER_META[lesson.unitNumber].stone} &bull; Mission ${idx + 1} of ${all.length}</span>
           <h1>${lesson.title}</h1>
         </div>
         <div class="theater-banner-art">
@@ -654,7 +663,7 @@
       body = `
         ${bannerHtml}
         <div class="recipe-banner">
-          <div class="recipe-label">Beep's Secret Excel Recipe</div>
+          <div class="recipe-label">SECRET HERO FORMULA</div>
           <code class="recipe-code">${esc(lesson.formula)}</code>
           <div class="recipe-why">${lesson.analystWhy}</div>
         </div>
@@ -701,7 +710,7 @@
         ${bannerHtml}
         <div class="excel-console">
           <div class="excel-console-bar">
-            <span>TOY-BOX EXCEL CONSOLE &bull; Target: ${lesson.drill.targetCell}</span>
+            <span>HERO HQ EXCEL CONSOLE &bull; Target: ${lesson.drill.targetCell}</span>
             <span class="console-reward">+50 Coins</span>
           </div>
           <p class="console-prompt">${esc(lesson.drill.prompt)}</p>
@@ -762,7 +771,7 @@
       `;
     }
 
-    const stepLabels = ['1. Play Toy', '2. Snap Recipe', '3. Real Excel'];
+    const stepLabels = ['1. Hero Gadget', '2. Power Formula', '3. HQ Console'];
     return `
       <div class="stage-shell">
         <div class="stage-top">
@@ -815,9 +824,9 @@
       <div class="world-wrap">
         <div class="view-banner" style="--room-tint:var(--lavender);">
           <div>
-            <span class="comic-kicker" style="background:var(--cyan);">TOY ARCADE &bull; 4 INTERACTIVE LABS</span>
-            <h1 style="font-size:2rem;margin-top:4px;">Beep's <span class="serif">Interactive</span> Toy Arcade</h1>
-            <p style="font-size:0.94rem;color:var(--ink-2);margin-top:4px;">Play with Pivot Buckets, the Power Query Washing Machine, Goal Seek Slider, and a Live Sandbox Grid!</p>
+            <span class="comic-kicker" style="background:var(--hero-blue);color:#FFFFFF;">GADGET LAB &bull; 4 INTERACTIVE SIMULATORS</span>
+            <h1 style="font-size:2.1rem;margin-top:4px;">Captain Beep's <span class="serif">Gadget</span> Lab</h1>
+            <p style="font-size:0.94rem;color:var(--ink-2);margin-top:4px;">Train with Pivot Buckets, the Power Query Washing Machine, Goal Seek Slider, and a Live Sandbox Grid!</p>
           </div>
           <div class="view-banner-art">
             <img src="assets/unit-5-pivot.jpg" alt="" />
@@ -972,8 +981,8 @@
         <div class="stage-shell">
           <article class="story-theater" style="text-align:center;">
             <img src="assets/boss-crown.jpg" alt="" class="theater-hero-art" style="width:155px;height:155px;" />
-            <span class="room-tag" style="--room-color:var(--gold-dark);--room-tint:var(--butter);">Day 2 Finale &bull; 100 Marks</span>
-            <h1 style="font-size:2.1rem;margin-bottom:8px;">Golden Crown <span class="serif">Championship</span></h1>
+            <span class="room-tag" style="--room-color:var(--marvel-red);--room-tint:var(--hero-gold);">Day 2 Endgame Finale &bull; 100 Marks</span>
+            <h1 style="font-size:2.25rem;margin-bottom:8px;">The 100-Mark <span class="serif">Endgame</span> Championship</h1>
             <p style="font-size:1rem;color:var(--ink-2);max-width:500px;margin:0 auto 22px;">
               One fun question at a time! 25 Detective Quizzes (50 marks) + 10 Live Toy-Box Grids (50 marks). Score <strong>80+</strong> to unlock your Golden Crown Certificate!
             </p>
@@ -1030,7 +1039,7 @@
             ${passed ? `
               <div class="certificate-card">
                 <img src="assets/boss-crown.jpg" alt="" style="width:88px;height:88px;object-fit:contain;mix-blend-mode:multiply;margin-bottom:8px;" />
-                <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:var(--gold-dark);">Official Business Analyst Excel Champion</div>
+                <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:var(--gold-dark);">Supreme Data Hero Certificate</div>
                 <h2 class="serif" style="font-size:2.8rem;margin:10px 0 6px;">${esc(state.studentName)}</h2>
                 <p style="color:var(--ink-2);max-width:480px;margin:0 auto 16px;">Completed Beep's 2-Day Excel Adventure with a verified score of <strong>${res.total} / 100</strong>!</p>
                 <button class="btn btn-ink btn-sm" onclick="window.print()">Print / Save Certificate PDF</button>
@@ -1148,9 +1157,9 @@
       <div class="world-wrap">
         <div class="view-banner" style="--room-tint:var(--butter);">
           <div>
-            <span class="comic-kicker" style="background:var(--yellow);">3-MONTH ANALYST ROADMAP</span>
-            <h1 style="font-size:2rem;margin-top:4px;">Next Worlds &mdash; <span class="serif">Coming Soon!</span></h1>
-            <p style="font-size:0.94rem;color:var(--ink-2);margin-top:4px;">Conquer Excel in 2 days first — then unlock SQL, Power BI, Tableau &amp; BA Storytelling!</p>
+            <span class="comic-kicker" style="background:var(--hero-gold);">PHASE 2 MULTIVERSE &bull; 3-MONTH ROADMAP</span>
+            <h1 style="font-size:2.1rem;margin-top:4px;">Phase 2 Multiverse &mdash; <span class="serif">Coming Soon!</span></h1>
+            <p style="font-size:0.94rem;color:var(--ink-2);margin-top:4px;">Master Excel in 2 days first — then unlock SQL, Power BI, Tableau &amp; BA Storytelling!</p>
           </div>
           <div class="view-banner-art map-thumb">
             <img src="assets/map-bg.jpg" alt="" />
