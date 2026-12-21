@@ -422,9 +422,9 @@
                 ${HeroCast.renderAvatar('sam', { size: 96, mood: doneCount > 0 ? 'cheer' : 'idle' })}
               </div>
               <div class="lp-copy">
-                <span class="lp-pill-3d">2-DAY EXCEL ACADEMY &bull; REED RICHARDS &amp; AVENGERS</span>
+                <span class="lp-pill-3d">3-MONTH JOB-READY BUSINESS ANALYST SAGA &bull; ACT I: EXCEL (2 DAYS)</span>
                 <h1 class="lp-title">Master Excel in <span class="serif">3 Easy Steps</span></h1>
-                <p class="lp-sub">Stop the Multiverse Incursion across 5 realms — zero boring charts, 100% real analyst skills made super simple.</p>
+                <p class="lp-sub">From the First Incursion (Logan, Deadpool &amp; OG Spider-Man) to Loki, Steve’s Family &amp; the Stark Solution — master Excel in 2 days, then unlock SQL, Power BI, Tableau &amp; land your BA job in 3 months!</p>
               </div>
             </div>
 

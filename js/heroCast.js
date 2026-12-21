@@ -142,6 +142,50 @@
         'Zero double-counts on my watch.',
       ],
     },
+    logan: {
+      id: 'logan', name: 'Logan (Wolverine)', short: 'LOGAN', role: 'Incursion Survivor • Earth-10005',
+      unit: 4, accent: '#EAB308', depth: '#713F12', glow: '#FDE047',
+      crest: 'W', img: null,
+      voice: { pitch: 0.68, rate: 0.92 },
+      quote: 'We survived the first Incursion on Earth-10005 — now help us build the Stark Solution!',
+      lines: [
+        'Bub, I watched two worlds collide. Clean data is how we stop it from happening again.',
+        'Master Excel in 2 days, then SQL & Power BI — you will be job-ready in 3 months!',
+      ],
+    },
+    deadpool: {
+      id: 'deadpool', name: 'Deadpool', short: 'POOL', role: 'Rift Scout • Earth-10005',
+      unit: 4, accent: '#DC2626', depth: '#7F1D1D', glow: '#F87171',
+      crest: 'DP', img: null,
+      voice: { pitch: 1.18, rate: 1.1 },
+      quote: 'Maximum effort! Learn Excel in 2 days and land that Business Analyst job in 3 months!',
+      lines: [
+        'Hey kid! Even I know VLOOKUP needs FALSE at the end — maximum effort!',
+        'We need the Stark Solution to rescue OG Spidey and break out of Battleworld!',
+      ],
+    },
+    spidey_og: {
+      id: 'spidey_og', name: 'OG Spider-Man', short: 'SPIDEY', role: 'Earth-96283 Defender',
+      unit: 2, accent: '#DC2626', depth: '#1E3A8A', glow: '#60A5FA',
+      crest: 'S', img: null,
+      voice: { pitch: 1.12, rate: 1.04 },
+      quote: 'With great data comes great responsibility — protect every Earth without hurting anyone!',
+      lines: [
+        'I stood alone against the first Incursion on Earth-96283 — the Stark Solution can save every world!',
+        'Every formula you master brings us closer to restoring all realities.',
+      ],
+    },
+    steve: {
+      id: 'steve', name: 'Steve Rogers', short: 'STEVE', role: 'Earth-828 Protector • Family',
+      unit: 1, accent: '#1D4ED8', depth: '#1E3A8A', glow: '#93C5FD',
+      crest: '★', img: null,
+      voice: { pitch: 0.88, rate: 0.98 },
+      quote: 'Loki hid Peggy, James, and me on Earth-828 — now we stand together to finish the Stark Solution!',
+      lines: [
+        'I picked up the shield again to protect my family and every Earth in the Multiverse.',
+        'Stay disciplined for 3 months — Excel, SQL, Power BI, Tableau, BA Cases — and you will earn that analyst job!',
+      ],
+    },
     shadow: {
       id: 'shadow', name: 'Mystery Boss ???', short: '???', role: 'Classified Final Exam Boss',
       unit: 'boss', accent: '#00B86B', depth: '#064E3B', glow: '#34D399',
@@ -177,14 +221,14 @@
   };
 
   const DOOM_CLUES = [
-    { unit: 1, finder: 'Sam Wilson', title: 'Clue #1: Earth-828 Emerald Plasma', text: 'Whoever tampered with Reed’s Earth-828 Incursion vault left crackling EMERALD PLASMA sparks!' },
-    { unit: 2, finder: 'Human Torch', title: 'Clue #2: The Cloaked Rift-Crosser', text: 'As our ship crossed from Earth-828 to Earth-616, a heavy DARK GREEN CLOAK slipped off the bridge!' },
-    { unit: 3, finder: 'Loki', title: 'Clue #3: Latverian Attack on the TVA', text: 'From my World Tree throne, I traced the timeline breach to sorcery and science from LATVERIA!' },
-    { unit: 4, finder: 'Cyclops', title: 'Clue #4: The Iron Faceplate at Earth-10005', text: 'My visor locked onto a brushed-steel METAL FACEPLATE directing the Earth-10005 rift!' },
-    { unit: 5, finder: 'Shuri', title: 'Clue #5: Reed’s Latverian Colleague', text: 'Green cloak, Latverian science, steel faceplate, targeting the TVA… Reed’s Earth-828 rival awaits in the Final Exam!' },
+    { unit: 1, finder: 'Steve Rogers & Sam', title: 'Clue #1: Earth-828 Family Disruption', text: 'When Loki hid Steve, Peggy & their son James on Earth-828, a Latverian scientist’s experiment cracked with EMERALD PLASMA sparks!' },
+    { unit: 2, finder: 'OG Spider-Man & Torch', title: 'Clue #2: The Cloaked Rift-Crosser', text: 'After the Earth-96283 Incursion with Logan & Deadpool, a heavy DARK GREEN CLOAK slipped across the rift toward Earth-616!' },
+    { unit: 3, finder: 'God Loki', title: 'Clue #3: Latverian Siege on the TVA', text: 'Someone using LATVERIAN sorcery and science is hunting my World Tree to seize control of all time!' },
+    { unit: 4, finder: 'Logan, Deadpool & Cyclops', title: 'Clue #4: The Iron Faceplate & Stark Solution', text: 'Our rival wears a brushed-steel IRON FACEPLATE — and he is trying to steal the Stark Solution before we stabilize every Earth!' },
+    { unit: 5, finder: 'Shuri & Reed Richards', title: 'Clue #5: Battleworld Mastermind Revealed', text: 'He wants to forge a single Battleworld out of dying realities! Master Excel in Days 1–2, defeat him in the 100-Mark Final Exam, and launch the 3-Month Stark Solution!' },
   ];
 
-  const SQUAD_ORDER = ['reed', 'sam', 'sue', 'torch', 'thing', 'thor', 'loki', 'shuri', 'cyclops', 'magneto', 'yelena', 'bucky'];
+  const SQUAD_ORDER = ['reed', 'sam', 'steve', 'logan', 'deadpool', 'spidey_og', 'sue', 'torch', 'thing', 'thor', 'loki', 'shuri', 'cyclops', 'magneto', 'yelena', 'bucky'];
 
   function esc(s) {
     return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
