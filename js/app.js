@@ -10,18 +10,18 @@
   const STORAGE_KEY = 'excelclass1_gamified_v2';
 
   const CHAPTER_META = {
-    1: { name: 'Titanium Vault HQ',     stone: 'Lock Stone',   short: 'LOCK',  blurb: 'Lock prices tight like an Iron Suit & scrub messy villain files!' },
-    2: { name: 'Laser Slicer Lab',      stone: 'Slicer Stone', short: 'SLICE', blurb: 'Snip secret hero codes, fuse strings & count mission days!' },
-    3: { name: 'Jarvis Logic Core',     stone: 'Logic Stone',  short: 'LOGIC', blurb: 'Program hero decisions, smart totals & crash shields!' },
-    4: { name: 'Quantum Radar Tower',   stone: 'Seeker Stone', short: 'SEEK',  blurb: 'Track hidden clues left & right with XLOOKUP super-vision!' },
-    5: { name: 'Helicarrier Command',   stone: 'Pivot Stone',  short: 'PIVOT', blurb: 'Command 10,000 logs with Pivot Buckets & Power Query!' },
+    1: { name: 'Stark Tower Vault',     stone: 'Lock Stone',   short: 'LOCK',  blurb: 'Train with Iron Man, Black Widow, Cap & Hulk to lock prices and scrub villain files!' },
+    2: { name: 'Queens Slicer Lab',     stone: 'Slicer Stone', short: 'SLICE', blurb: 'Web-slice secret codes with Spider-Man, Thor & Cap!' },
+    3: { name: 'Sanctum Logic Core',    stone: 'Logic Stone',  short: 'LOGIC', blurb: 'Master mystic IF/SUMIFS & crash shields with Doctor Strange, Thor, Black Panther & Hulk!' },
+    4: { name: 'Avengers Radar Tower',  stone: 'Seeker Stone', short: 'SEEK',  blurb: 'Track any clue left or right with Hawkeye, Black Widow, Black Panther & Iron Man!' },
+    5: { name: 'Helicarrier Command',   stone: 'Pivot Stone',  short: 'PIVOT', blurb: 'Command 10,000 mission logs with Captain America, Iron Man, Hulk & Doctor Strange!' },
   };
 
   const BEEP_QUOTES = [
-    'Welcome, recruit! I am Captain Beep! Collect all 5 Infinity Data Stones and master Analyst Excel in 2 days!',
-    'Every tricky Excel formula is just a 3-step hero gadget. Tap any HQ Island on the map to launch!',
-    'Suit up! Collect every Stone, then face the 100-Mark Endgame Championship to claim your Crown!',
-    'Hero promise: Zero boring color-coding chores — only real Business Analyst superpowers!',
+    'Welcome to the Initiative, recruit! I am Director Nick Fury. Collect all 5 Infinity Data Stones in 2 days!',
+    'I assembled Iron Man, Spider-Man, Cap, Strange, Hulk, Thor, Widow, Hawkeye & Panther to coach every mission!',
+    'Every scary Excel formula is just a 3-step hero gadget. Tap any HQ island on the map to deploy!',
+    'No boring color-coding chores here — only real Business Analyst superpowers to defeat Thanos!',
   ];
 
   const state = {
@@ -225,8 +225,8 @@
       <header class="play-bar">
         <div class="play-bar-inner">
           <div class="play-brand" onclick="App.navigate('world')">
-            <img src="assets/mascot-robot.jpg" alt="" />
-            <span class="marvel-logo">EXCEL HEROES</span>
+            ${HeroCast.renderAvatar('fury', { size: 42 })}
+            <span class="marvel-logo">AVENGERS EXCEL</span>
           </div>
 
           <nav class="play-nav">
@@ -267,15 +267,20 @@
       const uDone = u.lessons.filter((l) => state.completedLessons[l.id]).length;
       const isSel = selCh === u.number;
       const cleared = uDone === u.lessons.length;
+      const lead = HeroCast.getHeroForUnit(u.number);
       return `
         <button class="map-island room-${u.number} ${isSel ? 'selected' : ''} ${cleared ? 'cleared' : ''}" onclick="App.selectChapter(${u.number})">
           <div class="island-top">
             <span class="island-ch-pill">${meta.stone}</span>
             <span class="island-stars" aria-label="${uDone} of 4 done">${u.lessons.map((l) => state.completedLessons[l.id] ? '&#9733;' : '&#9734;').join('')}</span>
           </div>
-          <div class="island-art">
-            <img src="${QuestVisuals.getUnitArtPath(u.number)}" alt="" />
+          <div class="island-hero-stage">
+            ${HeroCast.renderAvatar(lead.id, { size: 78, mood: cleared ? 'cheer' : 'idle' })}
+            <div class="island-relic-mini" title="${meta.stone}">
+              <img src="${QuestVisuals.getUnitArtPath(u.number)}" alt="" />
+            </div>
           </div>
+          <div class="island-hero-tag">${lead.name}</div>
           <div class="island-name">${meta.name}</div>
           <div class="island-sub">${cleared ? 'Stone Secured!' : `${uDone}/4 missions`}</div>
         </button>
@@ -286,11 +291,22 @@
     if (selCh === 'boss') {
       spotlightHtml = `
         <div class="chapter-spotlight room-boss">
-          <div class="spotlight-head">
+          <div class="vs-faceoff">
+            <div class="vs-fighter">
+              ${HeroCast.renderAvatar('fury', { size: 84, mood: crownWon ? 'cheer' : 'idle' })}
+              <strong>Nick Fury</strong>
+            </div>
+            <div class="vs-badge">VS</div>
+            <div class="vs-fighter">
+              ${HeroCast.renderAvatar('thanos', { size: 84, mood: crownWon ? 'think' : 'idle' })}
+              <strong>Thanos</strong>
+            </div>
+          </div>
+          <div class="spotlight-head" style="margin-top:12px;">
             <div class="spotlight-head-text">
               <span class="room-tag">Day 2 Endgame Finale &bull; 100 Marks</span>
-              <h2>The 100-Mark Endgame Championship</h2>
-              <p>25 Hero Detective Quizzes (50 marks) + 10 Live HQ Spreadsheets (50 marks). Score 80+ to earn your Supreme Data Hero Certificate!</p>
+              <h2>Beat Thanos! The 100-Mark Endgame Championship</h2>
+              <p>25 Hero Detective Quizzes (50 marks) + 10 Live HQ Spreadsheets (50 marks). Score 80+ to earn your Official Avenger Data Analyst Certificate!</p>
             </div>
             <div class="spotlight-art">
               <img src="assets/boss-crown.jpg" alt="" />
@@ -298,8 +314,8 @@
           </div>
           <div class="spotlight-boss-bar">
             <div>
-              <strong style="font-size:1rem;">${state.bestExamScore !== null ? `Your Best Score: ${state.bestExamScore}/100` : 'Ready, hero?'}</strong>
-              <div style="font-size:0.84rem;color:var(--ink-2);">${crownWon ? 'Endgame beaten! Replay to set a new high score.' : 'Secure all 5 Data Stones or jump in to train.'}</div>
+              <strong style="font-size:1rem;">${state.bestExamScore !== null ? `Your Best Score: ${state.bestExamScore}/100` : 'Ready, Avenger?'}</strong>
+              <div style="font-size:0.84rem;color:var(--ink-2);">${crownWon ? 'Thanos defeated! Replay to set a new high score.' : 'Secure all 5 Data Stones or jump straight in to train.'}</div>
             </div>
             <button class="btn btn-gold" onclick="App.navigate('exam')">Enter Endgame &rarr;</button>
           </div>
@@ -308,6 +324,7 @@
     } else {
       const unit = CurriculumData.UNITS.find((u) => u.number === Number(selCh)) || CurriculumData.UNITS[0];
       const meta = CHAPTER_META[unit.number];
+      const lead = HeroCast.getHeroForUnit(unit.number);
       const doneInUnit = unit.lessons.filter((l) => state.completedLessons[l.id]).length;
       spotlightHtml = `
         <div class="chapter-spotlight room-${unit.number}">
@@ -315,15 +332,19 @@
             <div class="spotlight-head-text">
               <span class="room-tag">Chapter ${unit.number} &bull; ${meta.stone} &bull; ${doneInUnit}/4 Done</span>
               <h2>${meta.name}</h2>
-              <p>${meta.blurb}</p>
+              <p><strong>${lead.name}:</strong> "${lead.quote}"</p>
             </div>
-            <div class="spotlight-art">
-              <img src="${QuestVisuals.getUnitArtPath(unit.number)}" alt="" />
+            <div class="spotlight-dual-art">
+              ${HeroCast.renderAvatar(lead.id, { size: 84, mood: doneInUnit === 4 ? 'cheer' : 'idle' })}
+              <div class="spotlight-art" style="width:76px;height:76px;border-radius:18px;">
+                <img src="${QuestVisuals.getUnitArtPath(unit.number)}" alt="" style="width:62px;height:62px;" />
+              </div>
             </div>
           </div>
           <div class="spotlight-missions">
             ${unit.lessons.map((l, idx) => {
               const done = !!state.completedLessons[l.id];
+              const lHero = HeroCast.getHeroForLesson(l.id);
               const parts = l.title.split(':');
               const shortLabel = parts[0];
               const fullName = parts.slice(1).join(':').trim() || shortLabel;
@@ -331,8 +352,11 @@
               return `
                 <button class="spotlight-card ${done ? 'done' : ''}" onclick="App.playMission('${l.id}')">
                   <div class="sc-top">
-                    <span class="sc-num">${done ? '&#10003;' : idx + 1}</span>
-                    <span class="sc-status">${done ? 'DONE' : 'PLAY &rarr;'}</span>
+                    <div class="sc-hero-row">
+                      ${HeroCast.renderAvatar(lHero.id, { size: 40, mood: done ? 'cheer' : 'idle' })}
+                      <span class="sc-hero-name">${lHero.name}</span>
+                    </div>
+                    <span class="sc-status">${done ? '&#10003; DONE' : 'PLAY &rarr;'}</span>
                   </div>
                   <div class="sc-title">${esc(shortLabel)}</div>
                   <div class="sc-desc">${esc(fullName)}</div>
@@ -357,16 +381,16 @@
                 <div class="icb-bot">100 PTS</div>
               </div>
               <div>
-                <span class="comic-kicker">EXCEL HEROES ACADEMY &bull; 2-DAY ORIGIN STORY</span>
-                <h1 class="comic-hero-title" style="margin-top:6px;">Assemble Your <span class="serif">Excel</span> Superpowers!</h1>
+                <span class="comic-kicker">GUIDED BY DIRECTOR NICK FURY &bull; 2-DAY ORIGIN STORY</span>
+                <h1 class="comic-hero-title" style="margin-top:6px;">Avengers <span class="serif">Excel</span> Academy!</h1>
               </div>
             </div>
             <div class="beep-row">
-              <button class="beep-avatar-btn" onclick="App.pokeBeep()" title="Tap Captain Beep for a tip!">
-                <img src="assets/mascot-robot.jpg" alt="Captain Beep" />
-                <span>Tap Beep!</span>
+              <button class="beep-avatar-btn" onclick="App.pokeBeep()" title="Tap Director Nick Fury for a briefing!">
+                ${HeroCast.renderAvatar('fury', { size: 84, mood: doneCount > 0 ? 'cheer' : 'idle' })}
+                <span>Tap Fury!</span>
               </button>
-              <div class="comic-bubble">"${BEEP_QUOTES[state.beepQuoteIdx]}"</div>
+              <div class="comic-bubble"><strong>Director Nick Fury:</strong> "${BEEP_QUOTES[state.beepQuoteIdx]}"</div>
             </div>
             <div class="comic-cta-row">
               <button class="btn btn-orange" onclick="App.playMission('${nextL.id}')">
@@ -374,6 +398,7 @@
               </button>
               <button class="btn btn-soft btn-sm" onclick="App.navigate('arcade')">Open Gadget Lab</button>
             </div>
+            ${HeroCast.renderSquadStrip(selCh === 'boss' ? null : HeroCast.UNIT_HERO[selCh])}
           </div>
 
           <aside class="trophy-panel">
@@ -426,10 +451,14 @@
                 <span class="island-ch-pill">ENDGAME</span>
                 <span class="island-stars">${crownWon ? '&#9733;&#9733;&#9733;' : '100M'}</span>
               </div>
-              <div class="island-art">
-                <img src="assets/boss-crown.jpg" alt="" />
+              <div class="island-hero-stage">
+                ${HeroCast.renderAvatar('thanos', { size: 78, mood: crownWon ? 'think' : 'idle' })}
+                <div class="island-relic-mini" title="Endgame Crown">
+                  <img src="assets/boss-crown.jpg" alt="" />
+                </div>
               </div>
-              <div class="island-name">Endgame Boss</div>
+              <div class="island-hero-tag">Thanos</div>
+              <div class="island-name">Beat Thanos!</div>
               <div class="island-sub">${state.bestExamScore !== null ? `Best: ${state.bestExamScore}/100` : '100-Mark Exam'}</div>
             </button>
           </div>
@@ -500,15 +529,16 @@
   function toggleVoice() {
     const lesson = CurriculumData.getAllLessons().find((l) => l.id === state.activeLessonId);
     if (!lesson) return;
+    const hero = HeroCast.getHeroForLesson(lesson.id);
     AudioTutor.toggleCompact(lesson.audio, (info) => {
       state.audioCaption = info.playing ? info.line : null;
       const bar = document.getElementById('stage-audio-bar');
       const btn = document.getElementById('stage-audio-btn');
-      if (btn) btn.textContent = info.playing ? 'Stop Voice' : 'Hear Beep & Ms. Maya';
+      if (btn) btn.textContent = info.playing ? 'Stop Voice' : `Hear Nick Fury & ${hero.name}`;
       if (bar) {
         bar.style.display = info.playing && info.line ? 'flex' : 'none';
         if (info.playing && info.line) {
-          bar.innerHTML = `<span><strong style="color:#FFE135;">${info.line.speaker === 'Leo' ? 'Beep' : 'Ms. Maya'}:</strong> ${esc(info.line.text)}</span>`;
+          bar.innerHTML = `<span><strong style="color:#F7B917;">${info.line.speaker === 'Leo' ? hero.name : 'Director Fury'}:</strong> ${esc(info.line.text)}</span>`;
         }
       }
     });
@@ -627,15 +657,19 @@
     const lesson = all[idx] || all[0];
     const nextL = all[idx + 1] || null;
     const pz = QuestVisuals.QUEST_PUZZLES[lesson.id];
+    const hero = HeroCast.getHeroForLesson(lesson.id);
 
     const bannerHtml = `
       <div class="theater-banner room-${lesson.unitNumber}">
         <div>
-          <span class="room-tag" style="margin-bottom:6px;">Chapter ${lesson.unitNumber} &bull; ${CHAPTER_META[lesson.unitNumber].stone} &bull; Mission ${idx + 1} of ${all.length}</span>
+          <span class="room-tag" style="margin-bottom:6px;">${hero.name} &bull; ${CHAPTER_META[lesson.unitNumber].stone} &bull; Mission ${idx + 1} of ${all.length}</span>
           <h1>${lesson.title}</h1>
         </div>
-        <div class="theater-banner-art">
-          <img src="${QuestVisuals.getUnitArtPath(lesson.unitNumber)}" alt="" />
+        <div class="spotlight-dual-art">
+          ${HeroCast.renderAvatar(hero.id, { size: 74, mood: state.lessonWon ? 'cheer' : 'idle' })}
+          <div class="theater-banner-art">
+            <img src="${QuestVisuals.getUnitArtPath(lesson.unitNumber)}" alt="" />
+          </div>
         </div>
       </div>
     `;
@@ -646,20 +680,24 @@
       body = `
         ${bannerHtml}
         <div class="beep-dialogue" style="margin:14px 0;">
-          <img src="assets/mascot-robot.jpg" alt="Beep" />
-          <p>"${lesson.analogy}"</p>
+          ${HeroCast.renderAvatar('fury', { size: 68, mood: cpaDone ? 'cheer' : 'idle' })}
+          <p><strong>Director Nick Fury:</strong> "${cpaDone ? `BAM! ${hero.name} says: Gadget mastered — now grab the Secret Hero Formula!` : lesson.analogy}"</p>
         </div>
         ${global.CPAGames ? CPAGames.renderGame(lesson.id) : ''}
         <div class="stage-footer">
-          <button class="btn btn-soft btn-sm" onclick="App.navigate('world')">&larr; Adventure Map</button>
+          <button class="btn btn-soft btn-sm" onclick="App.navigate('world')">&larr; Hero Map</button>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            ${!cpaDone ? `<button class="btn btn-soft btn-sm" onclick="App.setStep(2)">Skip to Recipe &rarr;</button>` : ''}
-            <button class="btn ${cpaDone ? 'btn-teal' : 'btn-orange'}" onclick="App.setStep(2)">Aha! See the Excel Recipe &rarr;</button>
+            ${!cpaDone ? `<button class="btn btn-soft btn-sm" onclick="App.setStep(2)">Skip to Formula &rarr;</button>` : ''}
+            <button class="btn ${cpaDone ? 'btn-teal' : 'btn-orange'}" onclick="App.setStep(2)">See ${hero.name}'s Formula &rarr;</button>
           </div>
         </div>
       `;
     } else if (state.step === 2) {
       const snappedIds = new Set(state.puzzleSnapped.map((s) => s.id));
+      const pMood = state.puzzlePassed ? 'cheer' : (state.puzzleMsg ? 'think' : 'idle');
+      const pCoach = state.puzzlePassed
+        ? `AWESOME! You locked in my power formula!`
+        : (state.puzzleMsg ? `Almost, hero! Pop a magnet back out and try again.` : `Tap the magnets in order to build my formula (+10 Coins)!`);
       body = `
         ${bannerHtml}
         <div class="recipe-banner">
@@ -675,9 +713,16 @@
         </div>
         ${state.showMotion ? MotionViz.renderMotionLesson(lesson.id, lesson.motion) : ''}
 
-        <div style="text-align:center;margin-top:16px;">
+        <div class="hero-coach-strip">
+          ${HeroCast.renderAvatar(hero.id, { size: 62, mood: pMood })}
+          <div>
+            <strong>${hero.name}</strong>
+            <p>${pCoach}</p>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:8px;">
           <h3 style="font-size:1.2rem;">${pz.title}</h3>
-          <p style="font-size:0.9rem;color:var(--ink-2);margin-top:2px;">Tap the magnets in order to build Beep's formula (+10 Coins)!</p>
         </div>
 
         <div class="magnet-board ${state.puzzlePassed ? 'pass' : ''}">
@@ -694,11 +739,11 @@
 
         <div class="stage-footer">
           <div style="display:flex;gap:8px;">
-            <button class="btn btn-soft btn-sm" onclick="App.setStep(1)">&larr; Play Toy Again</button>
+            <button class="btn btn-soft btn-sm" onclick="App.setStep(1)">&larr; Play Gadget Again</button>
             <button class="btn btn-soft btn-sm" onclick="App.resetMagnets()">Clear Magnets</button>
           </div>
           ${state.puzzlePassed
-            ? `<button class="btn btn-teal" onclick="App.setStep(3)">Play Live Toy-Box Excel &rarr;</button>`
+            ? `<button class="btn btn-teal" onclick="App.setStep(3)">Launch HQ Console &rarr;</button>`
             : `<button class="btn btn-orange" onclick="App.checkMagnets()">Check Magnets &#10003;</button>`}
         </div>
       `;
@@ -706,6 +751,10 @@
       const ev = ExcelEngine.evaluateSheet(state.lessonGrid);
       const sel = state.lessonSelectedCell || lesson.drill.targetCell;
       const raw = state.lessonGrid[sel] !== undefined ? String(state.lessonGrid[sel]) : '';
+      const cMood = state.lessonWon ? 'cheer' : (state.lessonFeedback && !state.lessonFeedback.ok ? 'think' : 'idle');
+      const cLine = state.lessonWon
+        ? `MISSION ACCOMPLISHED! You proved you're ready for the Endgame!`
+        : (state.lessonFeedback && !state.lessonFeedback.ok ? `Check my clue below and fire again!` : lesson.drill.prompt);
       body = `
         ${bannerHtml}
         <div class="excel-console">
@@ -713,7 +762,13 @@
             <span>HERO HQ EXCEL CONSOLE &bull; Target: ${lesson.drill.targetCell}</span>
             <span class="console-reward">+50 Coins</span>
           </div>
-          <p class="console-prompt">${esc(lesson.drill.prompt)}</p>
+          <div class="hero-coach-strip" style="background:#FFFFFF;margin-bottom:10px;">
+            ${HeroCast.renderAvatar(hero.id, { size: 62, mood: cMood })}
+            <div>
+              <strong>${hero.name}</strong>
+              <p>${esc(cLine)}</p>
+            </div>
+          </div>
 
           <div class="toy-formula-bar">
             <span class="toy-cell-badge">${sel}</span>
@@ -751,21 +806,21 @@
           </div>
         </div>
 
-        ${state.lessonShowHint ? `<div class="cheer-banner warn"><strong>Beep's Clue:</strong> ${esc(lesson.drill.hint)}</div>` : ''}
+        ${state.lessonShowHint ? `<div class="cheer-banner warn"><strong>${hero.name}'s Clue:</strong> ${esc(lesson.drill.hint)}</div>` : ''}
         ${state.lessonFeedback ? `<div class="cheer-banner ${state.lessonFeedback.ok ? 'ok' : 'warn'}">${esc(state.lessonFeedback.msg)}</div>` : ''}
 
         <div class="stage-footer">
           <div style="display:flex;gap:8px;">
-            <button class="btn btn-soft btn-sm" onclick="App.setStep(2)">&larr; Recipe</button>
+            <button class="btn btn-soft btn-sm" onclick="App.setStep(2)">&larr; Formula</button>
             <button class="btn btn-soft btn-sm" onclick="App.toggleHint()">${state.lessonShowHint ? 'Hide Clue' : 'Need a Clue?'}</button>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             ${!state.lessonWon
-              ? `<button class="btn btn-teal" onclick="App.checkToyGrid()">Run Magic Formula! &#10003;</button>`
+              ? `<button class="btn btn-teal" onclick="App.checkToyGrid()">Run Hero Formula! &#10003;</button>`
               : (nextL
-                ? `<button class="btn btn-soft btn-sm" onclick="App.navigate('world')">Adventure Map</button>
-                   <button class="btn btn-orange" onclick="App.playMission('${nextL.id}')">Next Adventure &rarr;</button>`
-                : `<button class="btn btn-gold" onclick="App.navigate('exam')">All 20 Done! Win the Crown &rarr;</button>`)}
+                ? `<button class="btn btn-soft btn-sm" onclick="App.navigate('world')">Hero Map</button>
+                   <button class="btn btn-orange" onclick="App.playMission('${nextL.id}')">Next Mission &rarr;</button>`
+                : `<button class="btn btn-gold" onclick="App.navigate('exam')">All 20 Done! Face Thanos &rarr;</button>`)}
           </div>
         </div>
       `;
@@ -784,7 +839,7 @@
             }).join('')}
           </div>
           <button class="btn btn-ink btn-sm" id="stage-audio-btn" onclick="App.toggleVoice()">
-            ${AudioTutor.isPlaying() ? 'Stop Voice' : 'Hear Beep &amp; Ms. Maya'}
+            ${AudioTutor.isPlaying() ? 'Stop Voice' : `Hear Nick Fury &amp; ${hero.name}`}
           </button>
         </div>
 
@@ -820,16 +875,27 @@
     const ev = ExcelEngine.evaluateSheet(state.freeGrid);
     const sel = state.freeSelectedCell;
     const raw = state.freeGrid[sel] !== undefined ? String(state.freeGrid[sel]) : '';
+    const labHosts = { pivot: 'cap', pq: 'hulk', goalseek: 'strange', free: 'ironman' };
+    const labTips = {
+      pivot: 'Slice 10 mission rows into neat squad buckets in 1 click!',
+      pq: 'HULK SMASH blank rows and messy text with Power Query!',
+      goalseek: 'Bend time backward with the Reverse Profit Calculator!',
+      free: 'Test any Stark-level formula right here on the live grid!',
+    };
+    const host = HeroCast.HEROES[labHosts[state.arcadeTab] || 'cap'];
     return `
       <div class="world-wrap">
         <div class="view-banner" style="--room-tint:var(--lavender);">
           <div>
-            <span class="comic-kicker" style="background:var(--hero-blue);color:#FFFFFF;">GADGET LAB &bull; 4 INTERACTIVE SIMULATORS</span>
-            <h1 style="font-size:2.1rem;margin-top:4px;">Captain Beep's <span class="serif">Gadget</span> Lab</h1>
-            <p style="font-size:0.94rem;color:var(--ink-2);margin-top:4px;">Train with Pivot Buckets, the Power Query Washing Machine, Goal Seek Slider, and a Live Sandbox Grid!</p>
+            <span class="comic-kicker" style="background:var(--hero-blue);color:#FFFFFF;">GADGET LAB &bull; HOSTED BY ${host.name.toUpperCase()}</span>
+            <h1 style="font-size:2.1rem;margin-top:4px;">Avengers <span class="serif">Gadget</span> Lab</h1>
+            <p style="font-size:0.94rem;color:var(--ink-2);margin-top:4px;"><strong>${host.name}:</strong> "${labTips[state.arcadeTab]}"</p>
           </div>
-          <div class="view-banner-art">
-            <img src="assets/unit-5-pivot.jpg" alt="" />
+          <div class="spotlight-dual-art">
+            ${HeroCast.renderAvatar(host.id, { size: 84, mood: 'cheer' })}
+            <div class="view-banner-art" style="width:76px;height:76px;">
+              <img src="assets/unit-5-pivot.jpg" alt="" style="width:62px;height:62px;" />
+            </div>
           </div>
         </div>
         <div class="tab-pills">
@@ -980,11 +1046,22 @@
       return `
         <div class="stage-shell">
           <article class="story-theater" style="text-align:center;">
-            <img src="assets/boss-crown.jpg" alt="" class="theater-hero-art" style="width:155px;height:155px;" />
+            <div class="vs-faceoff" style="margin-bottom:14px;">
+              <div class="vs-fighter">
+                ${HeroCast.renderAvatar('fury', { size: 92, mood: 'cheer' })}
+                <strong>Nick Fury</strong>
+              </div>
+              <div class="vs-badge">VS</div>
+              <div class="vs-fighter">
+                ${HeroCast.renderAvatar('thanos', { size: 92, mood: 'idle' })}
+                <strong>Thanos</strong>
+              </div>
+            </div>
+            <img src="assets/boss-crown.jpg" alt="" class="theater-hero-art" style="width:96px;height:96px;margin-bottom:8px;" />
             <span class="room-tag" style="--room-color:var(--marvel-red);--room-tint:var(--hero-gold);">Day 2 Endgame Finale &bull; 100 Marks</span>
             <h1 style="font-size:2.25rem;margin-bottom:8px;">The 100-Mark <span class="serif">Endgame</span> Championship</h1>
             <p style="font-size:1rem;color:var(--ink-2);max-width:500px;margin:0 auto 22px;">
-              One fun question at a time! 25 Detective Quizzes (50 marks) + 10 Live Toy-Box Grids (50 marks). Score <strong>80+</strong> to unlock your Golden Crown Certificate!
+              One mission at a time! 25 Hero Detective Quizzes (50 marks) + 10 Live HQ Grids (50 marks). Score <strong>80+</strong> to earn your Official Avenger Data Analyst Certificate!
             </p>
             <div style="max-width:340px;margin:0 auto 22px;text-align:left;">
               <label style="display:block;font-size:0.82rem;font-weight:800;margin-bottom:6px;">Your Champion Name:</label>
@@ -1028,10 +1105,14 @@
             }).join('')}
 
             ${weak.length ? `
-              <div class="cheer-banner warn" style="margin-top:16px;">
-                Beep says: Replay Chapter${weak.length > 1 ? 's' : ''} ${weak.join(', ')} to turn every bar green!
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-                  ${weak.map((u) => `<button class="btn btn-teal btn-sm" onclick="App.playMission('${CurriculumData.UNITS[u - 1].lessons[0].id}')">Replay Chapter ${u}</button>`).join('')}
+              <div class="hero-coach-strip" style="margin-top:16px;background:var(--peach);">
+                ${HeroCast.renderAvatar('fury', { size: 62, mood: 'think' })}
+                <div>
+                  <strong>Director Nick Fury</strong>
+                  <p>Train in Chapter${weak.length > 1 ? 's' : ''} ${weak.join(', ')} to turn every bar green and defeat Thanos!</p>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+                    ${weak.map((u) => `<button class="btn btn-teal btn-sm" onclick="App.playMission('${CurriculumData.UNITS[u - 1].lessons[0].id}')">Train Chapter ${u}</button>`).join('')}
+                  </div>
                 </div>
               </div>
             ` : ''}
@@ -1039,10 +1120,13 @@
             ${passed ? `
               <div class="certificate-card">
                 <img src="assets/boss-crown.jpg" alt="" style="width:88px;height:88px;object-fit:contain;mix-blend-mode:multiply;margin-bottom:8px;" />
-                <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:var(--gold-dark);">Supreme Data Hero Certificate</div>
+                <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:var(--gold-dark);">Official Avenger Data Analyst Certificate</div>
                 <h2 class="serif" style="font-size:2.8rem;margin:10px 0 6px;">${esc(state.studentName)}</h2>
-                <p style="color:var(--ink-2);max-width:480px;margin:0 auto 16px;">Completed Beep's 2-Day Excel Adventure with a verified score of <strong>${res.total} / 100</strong>!</p>
-                <button class="btn btn-ink btn-sm" onclick="window.print()">Print / Save Certificate PDF</button>
+                <p style="color:var(--ink-2);max-width:480px;margin:0 auto 14px;">Cleared Director Nick Fury's 2-Day Avengers Excel Academy and defeated Thanos with <strong>${res.total} / 100</strong>!</p>
+                ${HeroCast.renderSquadStrip(null)}
+                <div style="margin-top:16px;">
+                  <button class="btn btn-ink btn-sm" onclick="window.print()">Print / Save Certificate PDF</button>
+                </div>
               </div>
             ` : ''}
 
@@ -1069,8 +1153,16 @@
     let body = '';
     if (isMcq) {
       const q = ExamData.MCQS[state.examIndex];
+      const qHero = HeroCast.getHeroForUnit(q.unit);
       const chosen = state.examMcqAnswers[q.id];
       body = `
+        <div class="exam-hero-bar">
+          ${HeroCast.renderAvatar(qHero.id, { size: 58, mood: chosen !== undefined ? 'cheer' : 'idle' })}
+          <div>
+            <strong>${qHero.name} &bull; Chapter ${q.unit} Quiz</strong>
+            <p>${chosen !== undefined ? 'Locked in! Ready for the next round.' : 'Pick the best analyst answer below!'}</p>
+          </div>
+        </div>
         <span class="room-tag" style="--room-color:var(--cobalt);--room-tint:var(--lavender);">Detective Quiz ${state.examIndex + 1} of 25 &bull; 2 Marks</span>
         <h2 style="font-size:1.32rem;line-height:1.38;">${esc(q.q)}</h2>
         <div class="mcq-options">
@@ -1085,10 +1177,18 @@
     } else {
       const pIdx = state.examIndex - ExamData.MCQS.length;
       const p = ExamData.PROBLEMS[pIdx];
+      const pHero = HeroCast.getHeroForUnit(p.unit);
       const cur = state.examProbFormulas[p.id] || '';
       const ev = ExcelEngine.evaluateSheet({ ...p.grid, [p.targetCell]: cur });
       body = `
-        <span class="room-tag" style="--room-color:var(--orange);--room-tint:var(--peach);">Live Toy-Box Grid ${pIdx + 1} of 10 &bull; 5 Marks</span>
+        <div class="exam-hero-bar">
+          ${HeroCast.renderAvatar(pHero.id, { size: 58, mood: cur.startsWith('=') ? 'cheer' : 'idle' })}
+          <div>
+            <strong>${pHero.name} &bull; Chapter ${p.unit} Live Grid</strong>
+            <p>Write your formula in cell <strong>${p.targetCell}</strong> to score +5 marks!</p>
+          </div>
+        </div>
+        <span class="room-tag" style="--room-color:var(--orange);--room-tint:var(--peach);">Live HQ Grid ${pIdx + 1} of 10 &bull; 5 Marks</span>
         <h2 style="font-size:1.22rem;line-height:1.38;margin-bottom:8px;">${esc(p.prompt)}</h2>
         <div class="toy-formula-bar">
           <span class="toy-cell-badge">${p.targetCell}</span>
@@ -1153,31 +1253,50 @@
   }
 
   function renderSoon() {
+    const modHero = {
+      'ba-excel': 'fury',
+      'ba-stats': 'strange',
+      'ba-sql': 'panther',
+      'ba-powerbi': 'ironman',
+      'ba-tableau': 'spiderman',
+      'ba-core': 'widow',
+    };
     return `
       <div class="world-wrap">
         <div class="view-banner" style="--room-tint:var(--butter);">
           <div>
             <span class="comic-kicker" style="background:var(--hero-gold);">PHASE 2 MULTIVERSE &bull; 3-MONTH ROADMAP</span>
             <h1 style="font-size:2.1rem;margin-top:4px;">Phase 2 Multiverse &mdash; <span class="serif">Coming Soon!</span></h1>
-            <p style="font-size:0.94rem;color:var(--ink-2);margin-top:4px;">Master Excel in 2 days first — then unlock SQL, Power BI, Tableau &amp; BA Storytelling!</p>
+            <p style="font-size:0.94rem;color:var(--ink-2);margin-top:4px;"><strong>Director Nick Fury:</strong> "Master Excel in 2 days first — then unlock SQL, Power BI, Tableau &amp; BA Storytelling!"</p>
           </div>
-          <div class="view-banner-art map-thumb">
-            <img src="assets/map-bg.jpg" alt="" />
+          <div class="spotlight-dual-art">
+            ${HeroCast.renderAvatar('fury', { size: 84, mood: 'idle' })}
+            <div class="view-banner-art map-thumb" style="width:76px;height:76px;">
+              <img src="assets/map-bg.jpg" alt="" />
+            </div>
           </div>
         </div>
         <div class="grid-2">
           ${RoadmapData.ROADMAP_MODULES.map((mod) => {
             const live = mod.status === 'LIVE';
             const saved = !!state.roadmapNotify[mod.id];
+            const hId = modHero[mod.id] || 'fury';
+            const h = HeroCast.HEROES[hId];
             return `
               <div class="card" style="${live ? 'border-color:var(--ink);background:var(--mint);' : ''}">
-                <span class="room-tag" style="--room-color:${live ? 'var(--teal-dark)' : 'var(--orange-dark)'};--room-tint:${live ? 'var(--mint)' : 'var(--peach)'};">
-                  ${live ? 'PLAYING NOW — 2 DAYS' : 'COMING SOON'}
-                </span>
-                <h2 style="font-size:1.3rem;margin-bottom:6px;">${mod.title}</h2>
-                <p style="font-size:0.9rem;color:var(--ink-2);margin-bottom:14px;">${mod.analogy}</p>
+                <div class="roadmap-card-head">
+                  ${HeroCast.renderAvatar(hId, { size: 62, mood: live ? 'cheer' : 'idle' })}
+                  <div>
+                    <span class="room-tag" style="--room-color:${live ? 'var(--teal-dark)' : 'var(--orange-dark)'};--room-tint:${live ? 'var(--mint)' : 'var(--peach)'};margin-bottom:4px;">
+                      ${live ? 'PLAYING NOW — 2 DAYS' : 'COMING SOON'}
+                    </span>
+                    <h2 style="font-size:1.3rem;">${mod.title}</h2>
+                    <div style="font-size:0.74rem;font-weight:800;color:var(--ink-3);">Lead Hero: ${h.name}</div>
+                  </div>
+                </div>
+                <p style="font-size:0.9rem;color:var(--ink-2);margin:10px 0 14px;">${mod.analogy}</p>
                 ${live
-                  ? `<button class="btn btn-teal btn-sm" onclick="App.navigate('world')">Play Excel Adventure &rarr;</button>`
+                  ? `<button class="btn btn-teal btn-sm" onclick="App.navigate('world')">Play Excel Academy &rarr;</button>`
                   : `<button class="btn btn-sm ${saved ? 'btn-ink' : 'btn-soft'}" onclick="App.toggleNotify('${mod.id}')">${saved ? 'Saved!' : 'Notify Me When Open'}</button>`}
               </div>
             `;

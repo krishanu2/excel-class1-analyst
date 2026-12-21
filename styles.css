@@ -1648,11 +1648,218 @@ button, input, select { font-family: inherit; }
   color: var(--ink);
 }
 
+/* =========================================================
+   MARVEL HERO CAST — COMIC PORTRAITS, SQUAD STRIP & FACE-OFF
+   ========================================================= */
+.hero-avatar-wrap {
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.hero-avatar-wrap svg { width: 100%; height: 100%; display: block; }
+.hero-mood-cheer { border-color: var(--ink); box-shadow: 3px 3px 0 var(--hero-gold-dark); }
+
+.beep-avatar-btn {
+  flex-shrink: 0;
+  width: 106px;
+  background: var(--sky);
+  border: 2.5px solid var(--ink);
+  border-radius: 20px;
+  padding: 8px 6px 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.beep-avatar-btn:hover { transform: scale(1.05) rotate(-2deg); }
+.beep-avatar-btn span {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.squad-section {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--line-soft);
+}
+.squad-lbl {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+  margin-bottom: 8px;
+}
+.squad-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.squad-chip {
+  background: var(--sky);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 5px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+.squad-chip:hover { transform: translateY(-2px); background: var(--cream); }
+.squad-chip.active { background: var(--hero-gold); }
+.squad-chip span {
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: 0.03em;
+}
+
+.island-hero-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px 4px 4px;
+}
+.island-relic-mini {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.island-relic-mini img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.island-hero-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  background: var(--room-tint);
+  border: 1.5px solid var(--ink);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.map-island.selected .island-hero-tag { background: #FFFFFF; }
+
+.spotlight-dual-art {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.sc-hero-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sc-hero-name {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.hero-coach-strip,
+.exam-hero-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  padding: 10px 14px;
+  margin: 12px 0;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.hero-coach-strip strong,
+.exam-hero-bar strong {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+.hero-coach-strip p,
+.exam-hero-bar p {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+
+.vs-faceoff {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.vs-fighter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.vs-fighter strong {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+.vs-badge {
+  background: var(--marvel-red);
+  color: #FFFFFF;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  letter-spacing: 0.06em;
+  padding: 6px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: rotate(-6deg);
+}
+
+.roadmap-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 880px) {
   .comic-hero { grid-template-columns: 1fr; }
   .beep-row { flex-direction: column; text-align: center; }
   .comic-bubble::before, .comic-bubble::after { display: none; }
+  .hero-cover-head { flex-direction: column; align-items: center; text-align: center; }
+  .spotlight-dual-art { justify-content: center; }
   .map-trail-row { grid-template-columns: 1fr; }
   .map-trail-row::before { display: none; }
   .spotlight-head, .view-banner, .theater-banner { flex-direction: column; text-align: center; }
@@ -1662,7 +1869,7 @@ button, input, select { font-family: inherit; }
   .cpa-cal { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .mission-pills { grid-template-columns: 1fr; }
   .story-theater { padding: 20px 16px; }
-  .beep-dialogue { flex-direction: column; text-align: center; }
+  .beep-dialogue, .hero-coach-strip, .exam-hero-bar, .roadmap-card-head { flex-direction: column; text-align: center; }
   .cpa-stepper { order: 3; width: 100%; }
 }
 
