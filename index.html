@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExcelClass1 — Calm Gamified 2-Day Excel Quest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Minimal Calm Gamified Top Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" onclick="App.navigate('map')" role="button" tabindex="0">
+          <div aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+              <rect x="2" y="2" width="32" height="32" rx="11" fill="#0F766E"/>
+              <circle cx="13" cy="15" r="3.2" fill="#FEF3C7"/>
+              <circle cx="23" cy="15" r="3.2" fill="#FEF3C7"/>
+              <circle cx="13" cy="15" r="1.4" fill="#0F766E"/>
+              <circle cx="23" cy="15" r="1.4" fill="#0F766E"/>
+              <path d="M15 22 Q18 25 21 22" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-title">ExcelClass1</span>
+            <span class="brand-sub">2-Day Excel Quest</span>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <button class="nav-btn active" data-view="map" onclick="App.navigate('map')">Quest Map</button>
+          <button class="nav-btn" data-view="lab" onclick="App.navigate('lab')">Pivot &amp; ETL Lab</button>
+          <button class="nav-btn" data-view="exam" onclick="App.navigate('exam')">Boss Exam</button>
+          <button class="nav-btn" data-view="roadmap" onclick="App.navigate('roadmap')">3-Month Roadmap</button>
+        </nav>
+
+        <div class="hud-pills">
+          <div class="hud-pill hud-pill-streak" title="Current Sprint Day">&#128293; <span id="hdr-streak">Day 1/2</span></div>
+          <div class="hud-pill hud-pill-xp" title="Total Analyst XP">&#9889; <span id="hdr-xp">0 XP</span></div>
+          <div class="hud-pill hud-pill-heart" title="Focus Hearts">&#10084;&#65039; <span id="hdr-hearts">5</span></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-container"></main>
+  </div>
+
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="js/excelEngine.js"></script>
+  <script src="js/audioTutor.js"></script>
+  <script src="js/motionVisualizer.js"></script>
+  <script src="js/questVisuals.js"></script>
+  <script src="js/curriculumData.js"></script>
+  <script src="js/examData.js"></script>
+  <script src="js/roadmapData.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
