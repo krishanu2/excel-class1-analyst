@@ -43,7 +43,11 @@
     const def = GAMES[id];
     if (!def) return;
     const st = getGameState(id);
+    const wasDone = !!st.done;
     def.act(st, action, arg);
+    if (!wasDone && st.done && global.HeroWalker && typeof HeroWalker.react === 'function') {
+      HeroWalker.react(null, 'cheer', 'BAM! Hero gadget mastered! Ready for the secret formula!', true);
+    }
     if (global.App && typeof App.rerenderStage === 'function') App.rerenderStage();
   }
 

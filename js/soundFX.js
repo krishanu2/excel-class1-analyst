@@ -65,6 +65,15 @@
     tone(210, 0.18, 'sine', 0.09, 0.09);
   }
 
+  function step() {
+    tone(190, 0.04, 'triangle', 0.05, 0);
+  }
+
+  function doomZap() {
+    tone(160, 0.12, 'sawtooth', 0.08, 0);
+    tone(115, 0.18, 'sawtooth', 0.07, 0.08);
+  }
+
   function toggleMute() {
     muted = !muted;
     return muted;
@@ -72,5 +81,5 @@
 
   function isMuted() { return muted; }
 
-  global.SoundFX = { pop, snap, coin, fanfare, boop, toggleMute, isMuted };
+  global.SoundFX = { pop, snap, coin, fanfare, boop, step, doomZap, toggleMute, isMuted };
 })(typeof window !== 'undefined' ? window : globalThis);

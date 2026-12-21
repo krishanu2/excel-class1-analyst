@@ -21,7 +21,7 @@
     'Welcome to the Initiative, recruit! I am Director Nick Fury. Collect all 5 Infinity Data Stones in 2 days!',
     'I assembled Iron Man, Spider-Man, Cap, Strange, Hulk, Thor, Widow, Hawkeye & Panther to coach every mission!',
     'Every scary Excel formula is just a 3-step hero gadget. Tap any HQ island on the map to deploy!',
-    'No boring color-coding chores here — only real Business Analyst superpowers to defeat Thanos!',
+    'No boring color-coding chores here — only real Business Analyst superpowers to defeat Doctor Doom!',
   ];
 
   const state = {
@@ -156,6 +156,12 @@
     AudioTutor.stop();
     state.audioCaption = null;
     state.view = view;
+    if (global.HeroWalker) {
+      if (view === 'exam') HeroWalker.setScene('exam', 'doom');
+      else if (view === 'arcade') HeroWalker.setScene('arcade', 'cap');
+      else if (view === 'soon') HeroWalker.setScene('soon', 'fury');
+      else HeroWalker.setScene('world', HeroCast.UNIT_HERO[state.selectedChapter] || 'ironman');
+    }
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -163,6 +169,7 @@
   function pokeBeep() {
     if (global.SoundFX) SoundFX.coin();
     state.beepQuoteIdx = (state.beepQuoteIdx + 1) % BEEP_QUOTES.length;
+    if (global.HeroWalker) HeroWalker.tapHero('fury');
     render();
   }
 
@@ -178,6 +185,9 @@
   function selectChapter(ch) {
     if (global.SoundFX) SoundFX.pop();
     state.selectedChapter = ch;
+    if (global.HeroWalker) {
+      HeroWalker.setScene('world', ch === 'boss' ? 'doom' : (HeroCast.UNIT_HERO[ch] || 'ironman'));
+    }
     render();
     if (typeof document !== 'undefined') {
       const el = document.querySelector('.chapter-spotlight');
@@ -195,6 +205,9 @@
     const lesson = all.find((l) => l.id === lessonId) || all[0];
     state.activeLessonId = lesson.id;
     state.selectedChapter = lesson.unitNumber;
+    if (global.HeroWalker && global.HeroCast) {
+      HeroWalker.setScene('mission', HeroCast.getHeroForLesson(lesson.id).id);
+    }
     state.step = 1;
     state.showMotion = false;
     if (global.CPAGames) CPAGames.resetGame(lesson.id);
@@ -226,7 +239,7 @@
         <div class="play-bar-inner">
           <div class="play-brand" onclick="App.navigate('world')">
             ${HeroCast.renderAvatar('fury', { size: 42 })}
-            <span class="marvel-logo">AVENGERS EXCEL</span>
+            <span class="marvel-logo">AVENGERS: DOOMSDAY</span>
           </div>
 
           <nav class="play-nav">
@@ -298,15 +311,15 @@
             </div>
             <div class="vs-badge">VS</div>
             <div class="vs-fighter">
-              ${HeroCast.renderAvatar('thanos', { size: 84, mood: crownWon ? 'think' : 'idle' })}
-              <strong>Thanos</strong>
+              ${HeroCast.renderAvatar('doom', { size: 84, mood: crownWon ? 'think' : 'idle' })}
+              <strong>Doctor Doom</strong>
             </div>
           </div>
           <div class="spotlight-head" style="margin-top:12px;">
             <div class="spotlight-head-text">
-              <span class="room-tag">Day 2 Endgame Finale &bull; 100 Marks</span>
-              <h2>Beat Thanos! The 100-Mark Endgame Championship</h2>
-              <p>25 Hero Detective Quizzes (50 marks) + 10 Live HQ Spreadsheets (50 marks). Score 80+ to earn your Official Avenger Data Analyst Certificate!</p>
+              <span class="room-tag">Doomsday Finale &bull; 100 Marks</span>
+              <h2>Beat Doctor Doom! The 100-Mark Doomsday Exam</h2>
+              <p>25 Hero Detective Quizzes (50 marks) + 10 Live HQ Spreadsheets (50 marks). Score 80+ to stop Doctor Doom and earn your Official Avenger Data Analyst Certificate!</p>
             </div>
             <div class="spotlight-art">
               <img src="assets/boss-crown.jpg" alt="" />
@@ -315,9 +328,9 @@
           <div class="spotlight-boss-bar">
             <div>
               <strong style="font-size:1rem;">${state.bestExamScore !== null ? `Your Best Score: ${state.bestExamScore}/100` : 'Ready, Avenger?'}</strong>
-              <div style="font-size:0.84rem;color:var(--ink-2);">${crownWon ? 'Thanos defeated! Replay to set a new high score.' : 'Secure all 5 Data Stones or jump straight in to train.'}</div>
+              <div style="font-size:0.84rem;color:var(--ink-2);">${crownWon ? 'Doctor Doom defeated! Replay to set a new high score.' : 'Secure all 5 Data Stones or jump straight in to train.'}</div>
             </div>
-            <button class="btn btn-gold" onclick="App.navigate('exam')">Enter Endgame &rarr;</button>
+            <button class="btn btn-gold" onclick="App.navigate('exam')">Enter Doomsday &rarr;</button>
           </div>
         </div>
       `;
@@ -376,17 +389,17 @@
           <div class="comic-hero-main">
             <div class="hero-cover-head">
               <div class="issue-corner-box" aria-hidden="true">
-                <div class="icb-top">ISSUE #01</div>
+                <div class="icb-top">DOOM #01</div>
                 <div class="icb-mid">2 DAYS</div>
                 <div class="icb-bot">100 PTS</div>
               </div>
               <div>
-                <span class="comic-kicker">GUIDED BY DIRECTOR NICK FURY &bull; 2-DAY ORIGIN STORY</span>
-                <h1 class="comic-hero-title" style="margin-top:6px;">Avengers <span class="serif">Excel</span> Academy!</h1>
+                <span class="comic-kicker">AVENGERS: DOOMSDAY &bull; GUIDED BY DIRECTOR NICK FURY</span>
+                <h1 class="comic-hero-title" style="margin-top:6px;">Stop <span class="serif">Doctor Doom</span> with Excel!</h1>
               </div>
             </div>
             <div class="beep-row">
-              <button class="beep-avatar-btn" onclick="App.pokeBeep()" title="Tap Director Nick Fury for a briefing!">
+              <button class="beep-avatar-btn" onclick="App.pokeBeep()" title="Tap Director Nick Fury to talk!">
                 ${HeroCast.renderAvatar('fury', { size: 84, mood: doneCount > 0 ? 'cheer' : 'idle' })}
                 <span>Tap Fury!</span>
               </button>
@@ -448,17 +461,17 @@
             ${day2Units.map(renderIsland).join('')}
             <button class="map-island room-boss ${selCh === 'boss' ? 'selected' : ''} ${crownWon ? 'cleared' : ''}" onclick="App.selectChapter('boss')">
               <div class="island-top">
-                <span class="island-ch-pill">ENDGAME</span>
+                <span class="island-ch-pill">DOOMSDAY</span>
                 <span class="island-stars">${crownWon ? '&#9733;&#9733;&#9733;' : '100M'}</span>
               </div>
               <div class="island-hero-stage">
-                ${HeroCast.renderAvatar('thanos', { size: 78, mood: crownWon ? 'think' : 'idle' })}
-                <div class="island-relic-mini" title="Endgame Crown">
+                ${HeroCast.renderAvatar('doom', { size: 78, mood: crownWon ? 'think' : 'idle' })}
+                <div class="island-relic-mini" title="Doomsday Crown">
                   <img src="assets/boss-crown.jpg" alt="" />
                 </div>
               </div>
-              <div class="island-hero-tag">Thanos</div>
-              <div class="island-name">Beat Thanos!</div>
+              <div class="island-hero-tag">Doctor Doom</div>
+              <div class="island-name">Beat Doctor Doom!</div>
               <div class="island-sub">${state.bestExamScore !== null ? `Best: ${state.bestExamScore}/100` : '100-Mark Exam'}</div>
             </button>
           </div>
@@ -573,15 +586,18 @@
   function checkMagnets() {
     const pz = QuestVisuals.QUEST_PUZZLES[state.activeLessonId];
     if (!pz) return;
+    const h = global.HeroCast ? HeroCast.getHeroForLesson(state.activeLessonId) : null;
     if (state.puzzleSnapped.map((t) => t.text).join('') === pz.correct.join('')) {
       if (global.SoundFX) SoundFX.coin();
       state.puzzlePassed = true;
       state.puzzleMsg = 'YAY! You snapped the magnets in exact order! +10 Bonus Coins!';
       state.xp += 10;
+      if (global.HeroWalker && h) HeroWalker.react(h.id, 'cheer', 'Formula magnets locked in! +10 Coins!', true);
       saveState();
     } else {
       if (global.SoundFX) SoundFX.boop();
       state.puzzleMsg = 'Oops! Tap any magnet in the box to pop it back out and try a new order!';
+      if (global.HeroWalker && h) HeroWalker.react(h.id, 'think', 'Almost! Pop a magnet out and try a new order!', false);
     }
     render();
   }
@@ -639,6 +655,10 @@
         ok: true,
         msg: `WOOHOO! Box ${lesson.drill.targetCell} lit up with "${ExcelEngine.formatDisplay(actual)}"! ${first ? '+50 Gold Coins!' : 'Superstar Replay!'}`,
       };
+      if (global.HeroWalker && global.HeroCast) {
+        const lh = HeroCast.getHeroForLesson(lesson.id);
+        HeroWalker.react(lh.id, 'cheer', "BOOM! You smashed Doctor Doom's grid! +50 Coins!", true);
+      }
       saveState();
       QuestVisuals.launchConfetti();
     } else {
@@ -647,6 +667,10 @@
         ok: false,
         msg: `Box ${lesson.drill.targetCell} says "${ExcelEngine.formatDisplay(actual)}", but Beep needs "${lesson.drill.expectedValue}". Tap Hint if you want a clue!`,
       };
+      if (global.HeroWalker && global.HeroCast) {
+        const lh = HeroCast.getHeroForLesson(lesson.id);
+        HeroWalker.react(lh.id, 'think', 'Close! Tap Need a Clue for my tip!', false);
+      }
     }
     render();
   }
@@ -820,7 +844,7 @@
               : (nextL
                 ? `<button class="btn btn-soft btn-sm" onclick="App.navigate('world')">Hero Map</button>
                    <button class="btn btn-orange" onclick="App.playMission('${nextL.id}')">Next Mission &rarr;</button>`
-                : `<button class="btn btn-gold" onclick="App.navigate('exam')">All 20 Done! Face Thanos &rarr;</button>`)}
+                : `<button class="btn btn-gold" onclick="App.navigate('exam')">All 20 Done! Face Doctor Doom &rarr;</button>`)}
           </div>
         </div>
       `;
@@ -855,7 +879,13 @@
   /* =========================================================
      VIEW 3: TOY ARCADE (Pivot Buckets, Washing Machine, Goal Seek)
      ========================================================= */
-  function setArcadeTab(t) { if (global.SoundFX) SoundFX.pop(); state.arcadeTab = t; render(); }
+  function setArcadeTab(t) {
+    if (global.SoundFX) SoundFX.pop();
+    state.arcadeTab = t;
+    const labHosts = { pivot: 'cap', pq: 'hulk', goalseek: 'strange', free: 'ironman' };
+    if (global.HeroWalker) HeroWalker.setScene('arcade', labHosts[t] || 'cap');
+    render();
+  }
   function selectFreeCell(id) { state.freeSelectedCell = id; render(); }
   function updateFreeFormula(val, rr) { state.freeGrid[state.freeSelectedCell] = val; if (rr) render(); }
   function resetFree() {
@@ -1048,18 +1078,18 @@
           <article class="story-theater" style="text-align:center;">
             <div class="vs-faceoff" style="margin-bottom:14px;">
               <div class="vs-fighter">
-                ${HeroCast.renderAvatar('fury', { size: 92, mood: 'cheer' })}
+                ${HeroCast.renderFullBody('fury', { mood: 'cheer', facing: 'right' })}
                 <strong>Nick Fury</strong>
               </div>
               <div class="vs-badge">VS</div>
               <div class="vs-fighter">
-                ${HeroCast.renderAvatar('thanos', { size: 92, mood: 'idle' })}
-                <strong>Thanos</strong>
+                ${HeroCast.renderFullBody('doom', { mood: 'idle', facing: 'left' })}
+                <strong>Doctor Doom</strong>
               </div>
             </div>
             <img src="assets/boss-crown.jpg" alt="" class="theater-hero-art" style="width:96px;height:96px;margin-bottom:8px;" />
-            <span class="room-tag" style="--room-color:var(--marvel-red);--room-tint:var(--hero-gold);">Day 2 Endgame Finale &bull; 100 Marks</span>
-            <h1 style="font-size:2.25rem;margin-bottom:8px;">The 100-Mark <span class="serif">Endgame</span> Championship</h1>
+            <span class="room-tag" style="--room-color:var(--doom-green-dark);--room-tint:var(--doom-tint);">Doomsday Finale &bull; 100 Marks</span>
+            <h1 style="font-size:2.25rem;margin-bottom:8px;">Defeat <span class="serif">Doctor Doom's</span> 100-Mark Data Trap!</h1>
             <p style="font-size:1rem;color:var(--ink-2);max-width:500px;margin:0 auto 22px;">
               One mission at a time! 25 Hero Detective Quizzes (50 marks) + 10 Live HQ Grids (50 marks). Score <strong>80+</strong> to earn your Official Avenger Data Analyst Certificate!
             </p>
@@ -1109,7 +1139,7 @@
                 ${HeroCast.renderAvatar('fury', { size: 62, mood: 'think' })}
                 <div>
                   <strong>Director Nick Fury</strong>
-                  <p>Train in Chapter${weak.length > 1 ? 's' : ''} ${weak.join(', ')} to turn every bar green and defeat Thanos!</p>
+                  <p>Train in Chapter${weak.length > 1 ? 's' : ''} ${weak.join(', ')} to turn every bar green and defeat Doctor Doom!</p>
                   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
                     ${weak.map((u) => `<button class="btn btn-teal btn-sm" onclick="App.playMission('${CurriculumData.UNITS[u - 1].lessons[0].id}')">Train Chapter ${u}</button>`).join('')}
                   </div>
@@ -1122,7 +1152,7 @@
                 <img src="assets/boss-crown.jpg" alt="" style="width:88px;height:88px;object-fit:contain;mix-blend-mode:multiply;margin-bottom:8px;" />
                 <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:var(--gold-dark);">Official Avenger Data Analyst Certificate</div>
                 <h2 class="serif" style="font-size:2.8rem;margin:10px 0 6px;">${esc(state.studentName)}</h2>
-                <p style="color:var(--ink-2);max-width:480px;margin:0 auto 14px;">Cleared Director Nick Fury's 2-Day Avengers Excel Academy and defeated Thanos with <strong>${res.total} / 100</strong>!</p>
+                <p style="color:var(--ink-2);max-width:480px;margin:0 auto 14px;">Cleared Director Nick Fury's 2-Day Avengers: Doomsday Excel Academy and defeated Doctor Doom with <strong>${res.total} / 100</strong>!</p>
                 ${HeroCast.renderSquadStrip(null)}
                 <div style="margin-top:16px;">
                   <button class="btn btn-ink btn-sm" onclick="window.print()">Print / Save Certificate PDF</button>
@@ -1328,7 +1358,13 @@
     }
   }
 
-  function init() { loadState(); render(); }
+  function init() {
+    loadState();
+    render();
+    if (global.HeroWalker && typeof HeroWalker.init === 'function') {
+      HeroWalker.init();
+    }
+  }
 
   global.App = {
     navigate,

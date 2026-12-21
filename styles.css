@@ -1,23 +1,28 @@
 /* =========================================================
-   Excel Heroes — Marvel-Style Superhero Comic Book Experience
-   Warm Comic Newsprint + Bold Ink + Red / Blue / Gold / Green
+   AVENGERS: DOOMSDAY — Excel Academy
+   Obsidian Steel + Latverian Emerald + Bold Comic Ink
+   Walking, Talking Full-Body Marvel Patrol Deck
    Strict 2-Font Pair: Bangers + Helvetica Neue
    ========================================================= */
 
 :root {
-  --sky: #FAF7F0;
+  --sky: #F4F7F4;
   --cloud: #FFFFFF;
   --cream: #FEF6DC;
-  --mint: #E4F8EC;
+  --mint: #E0F7EC;
   --lavender: #E6F0FD;
   --peach: #FDE8E9;
   --butter: #FEF6DC;
 
-  --ink: #111111;
-  --ink-2: #38383E;
-  --ink-3: #686872;
-  --line: #111111;
-  --line-soft: #E3DDD2;
+  --ink: #0D1110;
+  --ink-2: #343C39;
+  --ink-3: #64706B;
+  --line: #0D1110;
+  --line-soft: #DCE3DE;
+
+  --doom-green: #00B86B;
+  --doom-green-dark: #0A6E41;
+  --doom-tint: #E0F7EC;
 
   --marvel-red: #E62429;
   --marvel-red-dark: #B0161B;
@@ -25,8 +30,8 @@
   --hero-blue-dark: #104AA3;
   --hero-gold: #F7B917;
   --hero-gold-dark: #9A6F00;
-  --gamma-green: #12A858;
-  --gamma-green-dark: #0B7A3E;
+  --gamma-green: #00B86B;
+  --gamma-green-dark: #0A6E41;
 
   --cyan: #1B6CE5;
   --cyan-dark: #104AA3;
@@ -37,8 +42,8 @@
 
   --orange: #E62429;
   --orange-dark: #B0161B;
-  --teal: #12A858;
-  --teal-dark: #0B7A3E;
+  --teal: #00B86B;
+  --teal-dark: #0A6E41;
   --cobalt: #1B6CE5;
   --cobalt-dark: #104AA3;
   --violet: #1B6CE5;
@@ -46,7 +51,7 @@
   --gold: #F7B917;
   --gold-dark: #9A6F00;
   --rose: #E62429;
-  --forest: #0B7A3E;
+  --forest: #0A6E41;
   --signal: #E62429;
 
   --font-sans: 'Helvetica Neue', Helvetica, Arial, -apple-system, sans-serif;
@@ -62,6 +67,7 @@ html, body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
+  padding-bottom: 195px;
 }
 
 h1, h2, h3 {
@@ -95,15 +101,14 @@ h4 {
 
 button, input, select { font-family: inherit; }
 
-/* ---------- Comic / Arcade Floating Top Bar ---------- */
+/* ---------- Avengers: Doomsday Obsidian Top Bar ---------- */
 .play-bar {
   position: sticky;
   top: 0;
   z-index: 60;
-  padding: 12px 22px;
-  background: rgba(250, 249, 245, 0.94);
-  backdrop-filter: blur(12px);
-  border-bottom: 2.5px solid var(--ink);
+  padding: 11px 22px;
+  background: var(--ink);
+  border-bottom: 3px solid var(--doom-green);
 }
 
 .play-bar-inner {
@@ -141,16 +146,16 @@ button, input, select { font-family: inherit; }
 
 .marvel-logo {
   display: inline-block;
-  background: var(--marvel-red);
-  color: #FFFFFF;
+  background: var(--doom-green);
+  color: var(--ink);
   font-family: var(--font-serif);
   font-size: 1.38rem;
   font-weight: 400;
   letter-spacing: 0.07em;
   line-height: 1;
   padding: 5px 12px 4px;
-  border: 2.5px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 3px 3px 0 #000000;
   text-transform: uppercase;
 }
 
@@ -869,7 +874,7 @@ button, input, select { font-family: inherit; }
 .room-3 { --room-color: #BA8700; --room-tint: #FEF6DC; }
 .room-4 { --room-color: #12A858; --room-tint: #E4F8EC; }
 .room-5 { --room-color: #104AA3; --room-tint: #E6F0FD; }
-.room-boss { --room-color: #E62429; --room-tint: #F7B917; background: #FFFDF0; }
+.room-boss { --room-color: #00B86B; --room-tint: #E0F7EC; background: #F0FBF5; }
 
 .room-head {
   display: flex;
@@ -1853,6 +1858,217 @@ button, input, select { font-family: inherit; }
   gap: 12px;
 }
 
+/* =========================================================
+   PERSISTENT DOOMSDAY HERO PATROL DECK (WALKING & TALKING!)
+   ========================================================= */
+.hero-stage-root {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 80;
+  pointer-events: none;
+  padding: 0 14px 10px;
+}
+
+.hw-dock {
+  max-width: 1140px;
+  margin: 0 auto;
+  pointer-events: auto;
+  background: var(--ink);
+  border: 3px solid var(--doom-green);
+  border-radius: 20px;
+  box-shadow: 0 -4px 0 rgba(13, 17, 16, 0.25);
+  overflow: visible;
+}
+.hw-dock.hw-collapsed {
+  display: inline-flex;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.hw-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 14px;
+  border-bottom: 1.5px solid rgba(0, 184, 107, 0.35);
+  flex-wrap: wrap;
+}
+.hw-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: #FFFFFF;
+  letter-spacing: 0.06em;
+}
+.hw-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--doom-green);
+  animation: hwPulse 1.4s ease-in-out infinite;
+}
+@keyframes hwPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.65; }
+}
+.hw-hint { color: #A7F3D0; font-weight: 700; }
+
+.hw-controls { display: flex; gap: 6px; flex-wrap: wrap; }
+.hw-btn {
+  border: 2px solid #FFFFFF;
+  background: var(--doom-green);
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.hw-btn:hover { transform: translateY(-1px); }
+.hw-btn-blue { background: var(--hero-blue); color: #FFFFFF; }
+.hw-btn-doom { background: var(--marvel-red); color: #FFFFFF; }
+
+.hw-runway {
+  position: relative;
+  height: 112px;
+  background-color: #1A2320;
+  background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='4' cy='4' r='1.2' fill='%2300B86B' fill-opacity='0.22'/%3E%3C/svg%3E");
+  border-bottom-left-radius: 17px;
+  border-bottom-right-radius: 17px;
+  cursor: crosshair;
+  overflow: visible;
+}
+.hw-runway::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  background: #0A6E41;
+  border-top: 2px solid #00B86B;
+  border-bottom-left-radius: 17px;
+  border-bottom-right-radius: 17px;
+  pointer-events: none;
+}
+
+.hw-actor {
+  position: absolute;
+  bottom: 8px;
+  width: 72px;
+  margin-left: -36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: left 1.1s linear;
+  z-index: 2;
+}
+.hw-actor:hover { z-index: 5; }
+.hw-actor.is-doom { z-index: 3; }
+
+.hw-sprite {
+  width: 68px;
+  height: 98px;
+  transform-origin: center bottom;
+}
+.hw-sprite svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.hw-sprite.facing-left { transform: scaleX(-1); }
+
+.hw-name-tag {
+  margin-top: -6px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  background: var(--ink);
+  color: #FFFFFF;
+  border: 1.5px solid var(--doom-green);
+  padding: 1px 6px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+/* Full-body comic walking, talking & cheering animations */
+.hw-leg-l, .hw-leg-r { transform-origin: 60px 124px; }
+.hw-arm-l { transform-origin: 31px 88px; }
+.hw-arm-r { transform-origin: 89px 88px; }
+.hw-cape  { transform-origin: 60px 80px; animation: hwCape 2.8s ease-in-out infinite; }
+.hw-mouth { transform-origin: 60px 72px; }
+
+.is-walking .hw-sprite { animation: hwBob 0.34s ease-in-out infinite; }
+.is-walking .hw-leg-l  { animation: hwLegL 0.34s ease-in-out infinite; }
+.is-walking .hw-leg-r  { animation: hwLegR 0.34s ease-in-out infinite; }
+.is-walking .hw-arm-l  { animation: hwArmL 0.34s ease-in-out infinite; }
+.is-walking .hw-arm-r  { animation: hwArmR 0.34s ease-in-out infinite; }
+
+.is-talking .hw-mouth  { animation: hwTalk 0.2s ease-in-out infinite; }
+.is-cheering .hw-sprite { animation: hwCheer 0.45s ease-in-out infinite; }
+
+@keyframes hwBob   { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@keyframes hwLegL  { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } }
+@keyframes hwLegR  { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(-18deg); } }
+@keyframes hwArmL  { 0%, 100% { transform: rotate(16deg); } 50% { transform: rotate(-16deg); } }
+@keyframes hwArmR  { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(16deg); } }
+@keyframes hwCape  { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes hwTalk  { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.45); } }
+@keyframes hwCheer { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
+
+.hw-bubble {
+  position: absolute;
+  bottom: 102px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 210px;
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  padding: 6px 9px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.3;
+  box-shadow: 3px 3px 0 var(--ink);
+  pointer-events: none;
+  z-index: 10;
+}
+.hw-bubble.doom-bubble {
+  background: #E0F7EC;
+  border-color: var(--doom-green);
+}
+.hw-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  margin-left: -7px;
+  border-width: 8px 7px 0;
+  border-style: solid;
+  border-color: var(--ink) transparent transparent;
+}
+
+.hw-burst {
+  position: absolute;
+  top: -18px;
+  right: -28px;
+  background: var(--hero-gold);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  transform: rotate(10deg);
+  box-shadow: 2px 2px 0 var(--ink);
+  pointer-events: none;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 880px) {
   .comic-hero { grid-template-columns: 1fr; }
@@ -1871,6 +2087,8 @@ button, input, select { font-family: inherit; }
   .story-theater { padding: 20px 16px; }
   .beep-dialogue, .hero-coach-strip, .exam-hero-bar, .roadmap-card-head { flex-direction: column; text-align: center; }
   .cpa-stepper { order: 3; width: 100%; }
+  .hw-hint { display: none; }
+  .hw-bubble { width: 165px; font-size: 0.68rem; }
 }
 
 @media print {
