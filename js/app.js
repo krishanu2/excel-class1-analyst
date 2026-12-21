@@ -1,7 +1,7 @@
 /* =========================================================
    js/app.js
-   ExcelClass1 — Clean Minimalist Bento Hub + Color-Coded Tracks
-   + Flat Split-Screen IDE Workspace (Practice & Boss Exam)
+   Beep's Excel Adventure — Interactive Storybook Experience
+   Class 1–2 Friendly | Real Business Analyst Excel Engine
    ========================================================= */
 
 (function (global) {
@@ -9,47 +9,59 @@
 
   const STORAGE_KEY = 'excelclass1_gamified_v2';
 
+  const CHAPTER_META = {
+    1: { name: 'The Padlock Vault',         blurb: 'Lock prices tight & clean up messy toy lists!' },
+    2: { name: 'Word-Scissors Workshop',    blurb: 'Snip secret toy codes, add totals & count days!' },
+    3: { name: 'Robot Decision Factory',    blurb: 'Teach Beep to sort coins, decide bonuses & catch errors!' },
+    4: { name: 'Treasure Map Tower',        blurb: 'Hunt for hidden toys left and right in 1 second!' },
+    5: { name: 'Magic Bucket Castle',       blurb: 'Sort 10,000 toys with Pivot Buckets & Power Query!' },
+  };
+
+  const BEEP_QUOTES = [
+    'Hi friend! I am Beep! Help me run my Candy & Toy Shop and you will master Analyst Excel in 2 days!',
+    'Every scary Excel formula is just a tiny 3-step robot recipe. Tap any Chapter Room to play!',
+    'Collect all 5 shiny 3D Chapter Stickers, then win the Golden Crown in the 100-Mark Championship!',
+    'Psst! No boring color-coding homework here — only real magic tricks that Business Analysts use!',
+  ];
+
   const state = {
-    view: 'hub', // hub | ide | lab | exam | roadmap
+    view: 'world', // world | stage | arcade | exam | soon
+    beepQuoteIdx: 0,
     showAudit: false,
 
     completedLessons: {},
     xp: 0,
     bestExamScore: null,
     roadmapNotify: {},
-    studentName: 'Future Business Analyst',
+    studentName: 'Super Analyst',
 
-    // Split-Screen IDE state
+    // Active Mission Stage (1..4)
     activeLessonId: 'u1-l1',
-    ideTab: 'concept', // concept | motion | puzzle
+    step: 1,
     audioCaption: null,
-
-    // Snap Puzzle inside IDE Left Pane
     puzzleBank: [],
     puzzleSnapped: [],
     puzzlePassed: false,
     puzzleMsg: '',
-
-    // Live Excel Grid inside IDE Right Pane
     lessonGrid: {},
     lessonSelectedCell: '',
     lessonFeedback: null,
     lessonShowHint: false,
-    lessonJustWon: false,
+    lessonWon: false,
 
-    // Lab Tab
-    labTab: 'pivot',
+    // Mini-Game Arcade
+    arcadeTab: 'pivot',
     freeGrid: {
-      A1: 'Product', B1: 'Region', C1: 'Units', D1: 'Price', E1: 'Revenue',
-      A2: 'Laptop', B2: 'North', C2: 12, D2: 900, E2: '=C2*D2',
-      A3: 'Mouse', B3: 'South', C3: 45, D3: 25, E3: '=C3*D3',
-      A4: 'Monitor', B4: 'North', C4: 18, D4: 300, E4: '=C4*D4',
-      A5: 'Keyboard', B5: 'East', C5: 30, D5: 70, E5: '=C5*D5',
+      A1: 'Toy', B1: 'Zone', C1: 'Sold', D1: 'Price', E1: 'Coins',
+      A2: 'Robot', B2: 'North', C2: 12, D2: 50, E2: '=C2*D2',
+      A3: 'Blocks', B3: 'South', C3: 20, D3: 25, E3: '=C3*D3',
+      A4: 'Puzzle', B4: 'North', C4: 15, D4: 30, E4: '=C4*D4',
+      A5: 'Rocket', B5: 'East', C5: 10, D5: 80, E5: '=C5*D5',
       A6: 'Total', B6: '', C6: '=SUM(C2:C5)', D6: '', E6: '=SUM(E2:E5)',
     },
     freeSelectedCell: 'E6',
 
-    // Split-Screen Boss Exam
+    // Championship 100-Mark Boss Exam
     examStarted: false,
     examSubmitted: false,
     examTimed: true,
@@ -89,9 +101,7 @@
   }
 
   function esc(s) {
-    return String(s ?? '')
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
   function toast(msg) {
@@ -104,10 +114,10 @@
     setTimeout(() => el.remove(), 2600);
   }
 
-  function shuffle(arr, seedStr) {
-    const copy = arr.map((text, idx) => ({ id: `${seedStr}-${idx}`, text }));
+  function shuffle(arr, seed) {
+    const copy = arr.map((text, i) => ({ id: `${seed}-${i}`, text }));
     let h = 2166136261;
-    for (let i = 0; i < seedStr.length; i++) h = Math.imul(h ^ seedStr.charCodeAt(i), 16777619);
+    for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
     for (let i = copy.length - 1; i > 0; i--) {
       h = Math.imul(h ^ i, 16777619);
       const j = Math.abs(h) % (i + 1);
@@ -121,12 +131,12 @@
     return String(a ?? '').trim().toLowerCase() === String(b).trim().toLowerCase();
   }
 
-  function checkReq(formulaRaw, mustContain) {
-    const t = String(formulaRaw || '').trim();
-    if (!t.startsWith('=')) return { ok: false, reason: 'Start with "=" to write a real Excel formula.' };
+  function checkReq(formula, must) {
+    const t = String(formula || '').trim();
+    if (!t.startsWith('=')) return { ok: false, reason: 'Start with "=" to wake up Beep the Excel Robot!' };
     const up = t.toUpperCase();
-    for (const tok of mustContain || []) {
-      if (!up.includes(tok.toUpperCase())) return { ok: false, reason: `Include ${tok} in your formula.` };
+    for (const m of must || []) {
+      if (!up.includes(m.toUpperCase())) return { ok: false, reason: `Use ${m} in your magic formula!` };
     }
     return { ok: true };
   }
@@ -137,6 +147,7 @@
   }
 
   function navigate(view) {
+    if (global.SoundFX) SoundFX.pop();
     AudioTutor.stop();
     state.audioCaption = null;
     state.view = view;
@@ -144,18 +155,32 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function openLesson(lessonId) {
+  function pokeBeep() {
+    if (global.SoundFX) SoundFX.coin();
+    state.beepQuoteIdx = (state.beepQuoteIdx + 1) % BEEP_QUOTES.length;
+    render();
+  }
+
+  function toggleMute() {
+    if (global.SoundFX) SoundFX.toggleMute();
+    render();
+  }
+
+  function toggleAudit() { state.showAudit = !state.showAudit; render(); }
+
+  function playMission(lessonId) {
+    if (global.SoundFX) SoundFX.pop();
     AudioTutor.stop();
     state.audioCaption = null;
     const all = CurriculumData.getAllLessons();
     const lesson = all.find((l) => l.id === lessonId) || all[0];
     state.activeLessonId = lesson.id;
-    state.ideTab = 'concept';
+    state.step = 1;
     state.lessonGrid = { ...lesson.drill.grid };
     state.lessonSelectedCell = lesson.drill.targetCell;
     state.lessonFeedback = null;
     state.lessonShowHint = false;
-    state.lessonJustWon = false;
+    state.lessonWon = false;
 
     const pz = QuestVisuals.QUEST_PUZZLES[lesson.id];
     state.puzzleBank = shuffle([...pz.correct, ...pz.distractors], lesson.id);
@@ -163,36 +188,37 @@
     state.puzzlePassed = false;
     state.puzzleMsg = '';
 
-    state.view = 'ide';
+    state.view = 'stage';
     saveState();
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   /* =========================================================
-     TOP BAR (Minimal Flat Hub Chrome)
+     TOP NAVIGATION BAR
      ========================================================= */
-  function renderTopbar() {
-    const all = CurriculumData.getAllLessons();
-    const done = all.filter((l) => state.completedLessons[l.id]).length;
+  function renderTopBar() {
+    const muted = global.SoundFX ? SoundFX.isMuted() : false;
     return `
-      <header class="topbar">
-        <div class="topbar-inner">
-          <div class="brand" onclick="App.navigate('hub')">
-            <img src="assets/mascot-robot.jpg" alt="" class="brand-img" />
-            <span class="brand-name">ExcelClass1</span>
+      <header class="play-bar">
+        <div class="play-bar-inner">
+          <div class="play-brand" onclick="App.navigate('world')">
+            <img src="assets/mascot-robot.jpg" alt="" />
+            <span class="play-brand-title">Beep's <span class="serif">Excel</span> World</span>
           </div>
-          <nav class="nav-links">
-            <button class="nav-link ${state.view === 'hub' ? 'active' : ''}" onclick="App.navigate('hub')">Hub</button>
-            <button class="nav-link ${state.view === 'ide' ? 'active' : ''}" onclick="App.openLesson('${state.activeLessonId}')">Practice IDE</button>
-            <button class="nav-link ${state.view === 'lab' ? 'active' : ''}" onclick="App.navigate('lab')">Pivot &amp; ETL Lab</button>
-            <button class="nav-link ${state.view === 'exam' ? 'active' : ''}" onclick="App.navigate('exam')">100-Mark Exam</button>
-            <button class="nav-link ${state.view === 'roadmap' ? 'active' : ''}" onclick="App.navigate('roadmap')">3-Month Track</button>
+
+          <nav class="play-nav">
+            <button class="play-nav-btn ${state.view === 'world' ? 'active' : ''}" onclick="App.navigate('world')">Story World</button>
+            <button class="play-nav-btn ${state.view === 'arcade' ? 'active' : ''}" onclick="App.navigate('arcade')">Toy Arcade</button>
+            <button class="play-nav-btn ${state.view === 'exam' ? 'active' : ''}" onclick="App.navigate('exam')">Crown Exam</button>
+            <button class="play-nav-btn ${state.view === 'soon' ? 'active' : ''}" onclick="App.navigate('soon')">Next Worlds</button>
           </nav>
-          <div class="top-metrics">
-            <span class="metric-chip">${done >= 12 ? 'Day 2/2' : 'Day 1/2'}</span>
-            <span class="metric-chip">${done}/${all.length} Done</span>
-            <span class="metric-chip">${state.xp} XP</span>
+
+          <div class="coin-hud">
+            <span class="hud-badge coins tabular">${state.xp} Coins</span>
+            <button class="hud-badge sound-btn" onclick="App.toggleMute()" title="Toggle Sound Effects">
+              ${muted ? 'Sound Off' : 'Sound On'}
+            </button>
           </div>
         </div>
       </header>
@@ -200,274 +226,234 @@
   }
 
   /* =========================================================
-     VIEW 1: CLEAN MINIMALIST BENTO GRID MAIN HUB
+     VIEW 1: STORYBOOK ADVENTURE WORLD HUB
      ========================================================= */
-  function toggleAudit() { state.showAudit = !state.showAudit; render(); }
-
-  function renderHub() {
+  function renderWorld() {
     const all = CurriculumData.getAllLessons();
-    const done = all.filter((l) => state.completedLessons[l.id]).length;
-    const pct = Math.round((done / all.length) * 100);
+    const doneCount = all.filter((l) => state.completedLessons[l.id]).length;
     const nextL = getNextLesson();
     const audit = CurriculumData.VIDEO_AUDIT;
 
     return `
-      <div class="hub-wrap">
-        <div class="bento-grid">
+      <div class="world-wrap">
+        <!-- Living Interactive Beep Companion Stage -->
+        <section class="beep-stage">
+          <div class="beep-character" onclick="App.pokeBeep()" title="Tap Beep to say hi!">
+            <img src="assets/mascot-robot.jpg" alt="Beep the Robot" />
+            <div style="font-size:0.74rem;font-weight:800;color:var(--ink-3);margin-top:4px;">Tap Beep!</div>
+          </div>
 
-          <!-- BENTO 1 (Span 7): Minimalist Editorial Hero -->
-          <section class="bento-tile span-7 hero-bento">
-            <div>
-              <div class="bento-kicker"><span>01 / 2-Day Business Analyst Sprint</span></div>
-              <h1>Master analyst Excel, <span class="serif">zero fluff.</span></h1>
-              <p>Class-1 simple mental models paired with a flat, live split-screen Excel IDE. No color-coding filler — only the formulas, lookups, Pivot Tables, and ETL skills analysts get hired for.</p>
-              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
-                <button class="btn btn-ink" onclick="App.openLesson('${nextL.id}')">
-                  ${done > 0 ? 'Continue in IDE' : 'Start Track 01 in IDE'} ${QuestVisuals.ICONS.arrowRight}
-                </button>
-                <button class="btn btn-ghost" onclick="App.toggleAudit()">
-                  ${state.showAudit ? 'Hide' : 'Video Audit (4hv6R3aUSjs)'}
-                </button>
-              </div>
+          <div>
+            <span class="room-tag" style="--room-color:var(--orange);--room-tint:var(--peach);">2-Day Story Adventure &bull; Zero Fluff</span>
+            <h1 style="font-size:clamp(1.85rem,3vw,2.55rem);">Run Beep's Toy Shop &amp; <span class="serif">Master Excel</span> in 2 Days!</h1>
+            <div class="speech-bubble">"${BEEP_QUOTES[state.beepQuoteIdx]}"</div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+              <button class="btn btn-orange" onclick="App.playMission('${nextL.id}')">
+                ${doneCount > 0 ? `Play Next: ${nextL.title.split(':')[0]}` : 'Start Chapter 1 Adventure'} &rarr;
+              </button>
+              <button class="btn btn-soft btn-sm" onclick="App.navigate('arcade')">Play Pivot &amp; ETL Games</button>
+              <button class="btn btn-soft btn-sm" onclick="App.toggleAudit()">${state.showAudit ? 'Hide' : 'Parent / Analyst Audit'}</button>
             </div>
-            <img src="assets/mascot-robot.jpg" alt="ExcelClass1 Guide" class="hero-art" />
-          </section>
+          </div>
+        </section>
 
-          <!-- BENTO 2 (Span 5): Sprint Progress & 100-Mark Exam -->
-          <section class="bento-tile span-5" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
-            <div>
-              <div class="bento-kicker">
-                <span>02 / Mastery Telemetry</span>
-                <span class="tabular" style="color:var(--ink);">${pct}%</span>
-              </div>
-              <div class="flat-prog"><div class="flat-prog-fill" style="width:${pct}%"></div></div>
-              <div class="grid-3" style="margin-top:14px;">
-                <div class="card-soft">
-                  <div style="font-size:0.68rem;color:var(--ink-3);font-weight:700;text-transform:uppercase;">Lessons</div>
-                  <strong class="tabular" style="font-size:1.25rem;">${done}/${all.length}</strong>
-                </div>
-                <div class="card-soft">
-                  <div style="font-size:0.68rem;color:var(--ink-3);font-weight:700;text-transform:uppercase;">Earned</div>
-                  <strong class="tabular" style="font-size:1.25rem;">${state.xp} XP</strong>
-                </div>
-                <div class="card-soft">
-                  <div style="font-size:0.68rem;color:var(--ink-3);font-weight:700;text-transform:uppercase;">Boss Exam</div>
-                  <strong class="tabular" style="font-size:1.25rem;">${state.bestExamScore !== null ? state.bestExamScore + '/100' : 'Ready'}</strong>
-                </div>
-              </div>
+        ${state.showAudit ? `
+          <div class="card" style="margin-bottom:24px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h3>Source Video Audit (4hv6R3aUSjs — Zero Color-Coding Fluff)</h3>
+              <button class="btn btn-soft btn-sm" onclick="App.toggleAudit()">Close</button>
             </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;border-top:1px solid var(--border);">
-              <span style="font-size:0.8rem;color:var(--ink-2);">Day-2 Exam: 25 MCQs + 10 Live Grids</span>
-              <button class="btn btn-ghost btn-sm" onclick="App.navigate('exam')">Open Exam ${QuestVisuals.ICONS.arrowRight}</button>
+            <div class="grid-3">
+              <div class="card-soft"><strong>Kept (${audit.kept.length})</strong><p style="font-size:0.84rem;color:var(--ink-2);margin-top:4px;">All real analyst skills including Text Surgery, SUMIF, IF/AND/OR, VLOOKUP/XLOOKUP, Dates, IFERROR &amp; Pivot Tables (3:11:53).</p></div>
+              <div class="card-soft"><strong>Cut (${audit.cut.length})</strong><p style="font-size:0.84rem;color:var(--ink-2);margin-top:4px;">100% of manual fonts, cell colors, Data Bars, Icon Sets, and Color Scales removed.</p></div>
+              <div class="card-soft"><strong>Upgraded (${audit.added.length})</strong><p style="font-size:0.84rem;color:var(--ink-2);margin-top:4px;">Added $ padlocks, SUMIFS/COUNTIFS, INDEX+MATCH, Pivot Margin %, Power Query ETL &amp; Goal Seek.</p></div>
             </div>
-          </section>
+          </div>
+        ` : ''}
 
-          ${state.showAudit ? `
-            <section class="bento-tile span-12">
-              <div class="bento-kicker">
-                <span>Source Video Audit — MS Excel Full Course (4hv6R3aUSjs)</span>
-                <button class="btn btn-ghost btn-sm" onclick="App.toggleAudit()">Close</button>
-              </div>
-              <div class="grid-3">
-                <div class="card-soft">
-                  <span class="tag tag-pass">Kept (${audit.kept.length})</span>
-                  <p style="font-size:0.82rem;color:var(--ink-2);margin-top:8px;">All core analyst chapters: cell addresses, Text-to-Columns, UNIQUE, text surgery, SUMIF, IF/AND/OR, VLOOKUP/XLOOKUP, dates, IFERROR, Pivot Tables (3:11:53), and Data Validation.</p>
+        <!-- Collectible 3D Sticker Shelf -->
+        <section class="sticker-shelf">
+          <div>
+            <h3 style="font-size:1.15rem;">Your 3D Sticker Book</h3>
+            <p style="font-size:0.84rem;color:var(--ink-2);">${doneCount} of ${all.length} missions cleared &mdash; finish every Chapter to unlock its 3D sticker!</p>
+          </div>
+          <div class="sticker-slots">
+            ${CurriculumData.UNITS.map((u) => {
+              const cleared = u.lessons.every((l) => state.completedLessons[l.id]);
+              return `
+                <div class="sticker-slot ${cleared ? 'unlocked' : ''}" title="Chapter ${u.number}: ${CHAPTER_META[u.number].name}">
+                  <img src="${QuestVisuals.getUnitArtPath(u.number)}" alt="" />
                 </div>
-                <div class="card-soft">
-                  <span class="tag" style="color:var(--err);background:var(--err-bg);">Cut (${audit.cut.length})</span>
-                  <p style="font-size:0.82rem;color:var(--ink-2);margin-top:8px;">Removed cosmetic fonts, manual cell colors, Conditional Formatting highlights, Data Bars, Icon Sets, and Color Scales.</p>
-                </div>
-                <div class="card-soft">
-                  <span class="tag tag-ink">Added (${audit.added.length})</span>
-                  <p style="font-size:0.82rem;color:var(--ink-2);margin-top:8px;">Added $ absolute locks, SUMIFS/COUNTIFS, INDEX+MATCH, Pivot Calculated Fields &amp; Slicers, Power Query ETL, and Goal Seek.</p>
-                </div>
-              </div>
-            </section>
-          ` : ''}
-
-          <!-- BENTO 3 (Span 12): Color-Coded Modular Tracks -->
-          <section class="bento-tile span-12">
-            <div class="bento-kicker">
-              <span>03 / Color-Coded Modular Excel Tracks (Day 1: Tracks 01–03 &bull; Day 2: Tracks 04–05)</span>
-              <span>Click any lesson to launch Split-Screen IDE</span>
+              `;
+            }).join('')}
+            <div class="sticker-slot ${state.bestExamScore !== null && state.bestExamScore >= 80 ? 'unlocked' : ''}" title="Golden Crown (80+/100 Exam)">
+              <img src="assets/boss-crown.jpg" alt="" />
             </div>
+          </div>
+        </section>
 
-            <div class="tracks-grid">
-              ${CurriculumData.UNITS.map((u) => {
-                const uDone = u.lessons.filter((l) => state.completedLessons[l.id]).length;
-                return `
-                  <div class="track-card track-${u.number}">
-                    <div>
-                      <div class="track-top">
-                        <span class="track-pill">Track 0${u.number} &bull; ${u.day.split(' — ')[0]}</span>
-                        <img src="${QuestVisuals.getUnitArtPath(u.number)}" alt="" class="track-art" />
-                      </div>
-                      <h3 class="track-title">${u.title}</h3>
-                      <div style="font-size:0.74rem;color:var(--ink-3);margin:4px 0 10px;" class="tabular">${uDone}/${u.lessons.length} mastered</div>
-                    </div>
-
-                    <div class="track-lessons">
-                      ${u.lessons.map((l, i) => {
-                        const isDone = !!state.completedLessons[l.id];
-                        return `
-                          <button class="track-lesson-btn ${isDone ? 'done' : ''}" onclick="App.openLesson('${l.id}')">
-                            <span>${u.number}.${i + 1} ${l.title.split(':')[0]}</span>
-                            <span>${isDone ? QuestVisuals.ICONS.check : '&rarr;'}</span>
-                          </button>
-                        `;
-                      }).join('')}
-                    </div>
+        <!-- 5 Illustrated Storybook Chapter Rooms + Grand Finale Crown Room -->
+        <section class="chapters-grid">
+          ${CurriculumData.UNITS.map((u) => {
+            const meta = CHAPTER_META[u.number];
+            const uDone = u.lessons.filter((l) => state.completedLessons[l.id]).length;
+            return `
+              <div class="chapter-room room-${u.number}">
+                <div class="room-head">
+                  <div>
+                    <span class="room-tag">Chapter ${u.number} &bull; ${u.day.split(' — ')[0]} &bull; ${uDone}/4</span>
+                    <h2>${meta.name}</h2>
+                    <p>${meta.blurb}</p>
                   </div>
-                `;
-              }).join('')}
-            </div>
-          </section>
+                  <div class="room-art-bubble">
+                    <img src="${QuestVisuals.getUnitArtPath(u.number)}" alt="" />
+                  </div>
+                </div>
 
-          <!-- BENTO 4 (Span 7): Interactive Analyst Labs -->
-          <section class="bento-tile span-7">
-            <div class="bento-kicker">
-              <span>04 / Interactive Analyst Sandboxes</span>
-              <button class="btn btn-ghost btn-sm" onclick="App.navigate('lab')">Open Full Lab</button>
-            </div>
-            <h2 style="font-size:1.2rem;">Hands-On Visual Simulators</h2>
-            <div class="mini-bento-grid">
-              <button class="mini-bento-btn" onclick="App.openLabTab('pivot')">
-                <strong>Pivot Buckets Builder</strong>
-                <span>Slice Rows, Columns, Slicers &amp; Calculated Margin % live.</span>
-              </button>
-              <button class="mini-bento-btn" onclick="App.openLabTab('pq')">
-                <strong>Power Query ETL Pipeline</strong>
-                <span>Step through Remove Blanks, Trim &amp; Unpivot Months.</span>
-              </button>
-              <button class="mini-bento-btn" onclick="App.openLabTab('goalseek')">
-                <strong>Goal Seek Simulator</strong>
-                <span>Slide target profit and solve break-even units backward.</span>
-              </button>
-              <button class="mini-bento-btn" onclick="App.openLabTab('sandbox')">
-                <strong>Free Excel IDE Grid</strong>
-                <span>Test 35+ real Excel functions freely in a clean grid.</span>
-              </button>
-            </div>
-          </section>
+                <div class="mission-pills">
+                  ${u.lessons.map((l, idx) => {
+                    const done = !!state.completedLessons[l.id];
+                    return `
+                      <button class="mission-pill ${done ? 'done' : ''}" onclick="App.playMission('${l.id}')">
+                        <span>${l.title.split(':')[0]}</span>
+                        <span class="pill-circle">${done ? '&#10003;' : idx + 1}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
 
-          <!-- BENTO 5 (Span 5): 3-Month Business Analyst Track (Coming Soon) -->
-          <section class="bento-tile span-5">
-            <div class="bento-kicker">
-              <span>05 / 3-Month BA Roadmap</span>
-              <button class="btn btn-ghost btn-sm" onclick="App.navigate('roadmap')">Full Path</button>
-            </div>
-            <h2 style="font-size:1.2rem;">Upcoming Worlds</h2>
-            <div class="soon-list">
-              <div class="soon-item" onclick="App.navigate('roadmap')">
-                <span>SQL (MySQL &amp; Joins)</span><span class="tag">Coming Soon</span>
+          <!-- Grand Finale: 100-Mark Golden Crown Championship -->
+          <div class="chapter-room room-boss">
+            <div class="room-head">
+              <div>
+                <span class="room-tag">Day 2 Grand Finale &bull; 100 Marks</span>
+                <h2>Golden Crown Championship</h2>
+                <p>25 Fun Detective Quizzes (50m) + 10 Live Toy-Box Spreadsheets (50m). Score 80+ to win your Crown!</p>
               </div>
-              <div class="soon-item" onclick="App.navigate('roadmap')">
-                <span>Power BI &amp; DAX</span><span class="tag">Coming Soon</span>
-              </div>
-              <div class="soon-item" onclick="App.navigate('roadmap')">
-                <span>Tableau Visual Analytics</span><span class="tag">Coming Soon</span>
-              </div>
-              <div class="soon-item" onclick="App.navigate('roadmap')">
-                <span>Business Stats &amp; BRD / Agile</span><span class="tag">Coming Soon</span>
+              <div class="room-art-bubble">
+                <img src="assets/boss-crown.jpg" alt="" />
               </div>
             </div>
-          </section>
-
-        </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <strong style="font-size:0.94rem;">${state.bestExamScore !== null ? `Your Best Score: ${state.bestExamScore}/100` : 'Ready when you are!'}</strong>
+              <button class="btn btn-gold" onclick="App.navigate('exam')">Enter Championship &rarr;</button>
+            </div>
+          </div>
+        </section>
       </div>
     `;
   }
 
   /* =========================================================
-     VIEW 2: FLAT SPLIT-SCREEN IDE WORKSPACE
-     Left Pane: Concept / Motion / Snap Puzzle
-     Right Pane: Always-Live Spreadsheet Grid + Console
+     VIEW 2: PLAYABLE 4-STEP STORYBOOK THEATER
      ========================================================= */
-  function setIdeTab(tab) { state.ideTab = tab; render(); }
+  function setStep(s) {
+    if (global.SoundFX) SoundFX.pop();
+    AudioTutor.stop();
+    state.audioCaption = null;
+    state.step = s;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
-  function toggleAudio() {
+  function toggleVoice() {
     const lesson = CurriculumData.getAllLessons().find((l) => l.id === state.activeLessonId);
     if (!lesson) return;
     AudioTutor.toggleCompact(lesson.audio, (info) => {
       state.audioCaption = info.playing ? info.line : null;
-      const bar = document.getElementById('ide-audio-bar');
-      const btn = document.getElementById('ide-audio-btn');
-      if (btn) btn.innerHTML = info.playing ? `${QuestVisuals.ICONS.stop} Stop` : `${QuestVisuals.ICONS.headphones} Listen (20s)`;
+      const bar = document.getElementById('stage-audio-bar');
+      const btn = document.getElementById('stage-audio-btn');
+      if (btn) btn.textContent = info.playing ? 'Stop Voice' : 'Hear Beep & Ms. Maya';
       if (bar) {
         bar.style.display = info.playing && info.line ? 'flex' : 'none';
         if (info.playing && info.line) {
-          bar.innerHTML = `<span><strong>${info.line.speaker === 'Leo' ? 'Leo' : 'Ms. Maya'}:</strong> ${esc(info.line.text)}</span>`;
+          bar.innerHTML = `<span><strong style="color:#FDE68A;">${info.line.speaker === 'Leo' ? 'Beep' : 'Ms. Maya'}:</strong> ${esc(info.line.text)}</span>`;
         }
       }
     });
   }
 
-  function snapTile(id) {
+  function snapMagnet(id) {
     if (state.puzzlePassed) return;
     const item = state.puzzleBank.find((t) => t.id === id);
     if (!item || state.puzzleSnapped.some((s) => s.id === id)) return;
+    if (global.SoundFX) SoundFX.snap();
     state.puzzleSnapped.push(item);
     state.puzzleMsg = '';
     render();
   }
 
-  function unsnapTile(id) {
+  function unsnapMagnet(id) {
     if (state.puzzlePassed) return;
+    if (global.SoundFX) SoundFX.pop();
     state.puzzleSnapped = state.puzzleSnapped.filter((s) => s.id !== id);
     state.puzzleMsg = '';
     render();
   }
 
-  function resetPuzzle() { state.puzzleSnapped = []; state.puzzlePassed = false; state.puzzleMsg = ''; render(); }
+  function resetMagnets() {
+    if (global.SoundFX) SoundFX.pop();
+    state.puzzleSnapped = [];
+    state.puzzlePassed = false;
+    state.puzzleMsg = '';
+    render();
+  }
 
-  function checkPuzzle() {
+  function checkMagnets() {
     const pz = QuestVisuals.QUEST_PUZZLES[state.activeLessonId];
     if (!pz) return;
     if (state.puzzleSnapped.map((t) => t.text).join('') === pz.correct.join('')) {
+      if (global.SoundFX) SoundFX.coin();
       state.puzzlePassed = true;
-      state.puzzleMsg = 'Puzzle passed (+10 XP)! Click "Use Snapped" in the right IDE pane to run it live.';
+      state.puzzleMsg = 'YAY! You snapped the magnets in exact order! +10 Bonus Coins!';
       state.xp += 10;
       saveState();
-      toast('+10 Bonus XP');
     } else {
-      state.puzzleMsg = 'Not quite — click any placed tile to remove it and reorder.';
+      if (global.SoundFX) SoundFX.boop();
+      state.puzzleMsg = 'Oops! Tap any magnet in the box to pop it back out and try a new order!';
     }
     render();
   }
 
-  function selectLessonCell(id) {
+  function selectCell(id) {
+    if (global.SoundFX) SoundFX.pop();
     state.lessonSelectedCell = id;
     render();
-    const inp = document.getElementById('ide-formula-input');
+    const inp = document.getElementById('toy-formula-input');
     if (inp) inp.focus();
   }
 
-  function updateLessonFormula(val, rerender) {
+  function updateFormula(val, rerender) {
     state.lessonGrid[state.lessonSelectedCell] = val;
     if (rerender) render();
   }
 
-  function loadSnapped() {
+  function pasteMagnets() {
     const lesson = CurriculumData.getAllLessons().find((l) => l.id === state.activeLessonId);
     const pz = QuestVisuals.QUEST_PUZZLES[state.activeLessonId];
     if (!lesson || !pz) return;
+    if (global.SoundFX) SoundFX.snap();
     state.lessonSelectedCell = lesson.drill.targetCell;
     state.lessonGrid[lesson.drill.targetCell] = pz.correct.join('');
-    state.lessonFeedback = { ok: false, msg: 'Formula loaded into target cell. Click "Run & Verify" to execute.' };
+    state.lessonFeedback = { ok: false, msg: 'Beep pasted your magnet formula! Now tap "Run Magic Formula!"' };
     render();
   }
 
   function toggleHint() { state.lessonShowHint = !state.lessonShowHint; render(); }
 
-  function verifyDrill() {
+  function checkToyGrid() {
     const lesson = CurriculumData.getAllLessons().find((l) => l.id === state.activeLessonId);
     if (!lesson) return;
-    const inp = document.getElementById('ide-formula-input');
+    const inp = document.getElementById('toy-formula-input');
     if (inp) state.lessonGrid[state.lessonSelectedCell] = inp.value;
 
     const formula = state.lessonGrid[lesson.drill.targetCell] || '';
     const req = checkReq(formula, lesson.drill.mustContain);
     if (!req.ok) {
+      if (global.SoundFX) SoundFX.boop();
       state.lessonFeedback = { ok: false, msg: req.reason };
       render();
       return;
@@ -476,237 +462,237 @@
     const ev = ExcelEngine.evaluateSheet(state.lessonGrid);
     const actual = ev[lesson.drill.targetCell];
     if (valuesMatch(actual, lesson.drill.expectedValue)) {
+      if (global.SoundFX) SoundFX.fanfare();
       const first = !state.completedLessons[lesson.id];
       state.completedLessons[lesson.id] = true;
-      state.lessonJustWon = true;
+      state.lessonWon = true;
       if (first) state.xp += 50;
       state.lessonFeedback = {
         ok: true,
-        msg: `PASSED — ${lesson.drill.targetCell} evaluated to "${ExcelEngine.formatDisplay(actual)}". ${first ? '+50 XP unlocked!' : 'Verified!'}`,
+        msg: `WOOHOO! Box ${lesson.drill.targetCell} lit up with "${ExcelEngine.formatDisplay(actual)}"! ${first ? '+50 Gold Coins!' : 'Superstar Replay!'}`,
       };
       saveState();
       QuestVisuals.launchConfetti();
     } else {
+      if (global.SoundFX) SoundFX.boop();
       state.lessonFeedback = {
         ok: false,
-        msg: `Got "${ExcelEngine.formatDisplay(actual)}" in ${lesson.drill.targetCell}; expected "${lesson.drill.expectedValue}".`,
+        msg: `Box ${lesson.drill.targetCell} says "${ExcelEngine.formatDisplay(actual)}", but Beep needs "${lesson.drill.expectedValue}". Tap Hint if you want a clue!`,
       };
     }
     render();
   }
 
-  function renderIDE() {
+  function renderStage() {
     const all = CurriculumData.getAllLessons();
     const idx = all.findIndex((l) => l.id === state.activeLessonId);
     const lesson = all[idx] || all[0];
-    const prevL = all[idx - 1] || null;
     const nextL = all[idx + 1] || null;
     const pz = QuestVisuals.QUEST_PUZZLES[lesson.id];
 
-    const ev = ExcelEngine.evaluateSheet(state.lessonGrid);
-    const sel = state.lessonSelectedCell || lesson.drill.targetCell;
-    const rawFormula = state.lessonGrid[sel] !== undefined ? String(state.lessonGrid[sel]) : '';
-
-    let leftBody = '';
-    if (state.ideTab === 'concept') {
-      const yt = lesson.ytSeconds !== null
-        ? `<a href="${CurriculumData.VIDEO_BASE}&t=${lesson.ytSeconds}s" target="_blank" rel="noopener" style="font-size:0.78rem;font-weight:600;">Watch Video @ ${lesson.timestamp} &#8599;</a>`
-        : `<span class="tag">BA Upgrade</span>`;
-      leftBody = `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-          <span class="track-pill">Track 0${lesson.unitNumber} &bull; ${lesson.day}</span>
-          ${yt}
+    let body = '';
+    if (state.step === 1) {
+      body = `
+        <div style="text-align:center;">
+          <span class="room-tag" style="--room-color:var(--orange);--room-tint:var(--peach);">Part 1 of 4 &bull; Story Time</span>
+          <h1 style="font-size:1.95rem;margin-bottom:8px;">${lesson.title}</h1>
         </div>
-        <h1 style="font-size:1.55rem;margin-bottom:4px;">${lesson.title}</h1>
-        <div class="ide-art-box"><img src="${QuestVisuals.getUnitArtPath(lesson.unitNumber)}" alt="" /></div>
-        <div class="ide-story">${lesson.analogy}</div>
-        <div class="card-soft" style="font-size:0.84rem;color:var(--ink-2);">
-          <strong style="color:var(--ink);">Analyst Context:</strong> ${lesson.analystWhy}
+        <img src="${QuestVisuals.getUnitArtPath(lesson.unitNumber)}" alt="" class="theater-hero-art" />
+        <div class="beep-dialogue">
+          <img src="assets/mascot-robot.jpg" alt="Beep" />
+          <p>"${lesson.analogy}"</p>
         </div>
-        <div class="ide-formula-box">
-          <div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.08em;color:#A1A1AA;font-weight:700;margin-bottom:4px;">Formula Pattern</div>
-          <code style="font-size:0.92rem;font-weight:600;color:#6EE7B7;">${esc(lesson.formula)}</code>
+        <div class="card-soft" style="font-size:0.9rem;color:var(--ink-2);">
+          <strong style="color:var(--ink);">Why real Business Analysts love this:</strong> ${lesson.analystWhy}
+        </div>
+        <div class="stage-footer">
+          <button class="btn btn-soft btn-sm" onclick="App.navigate('world')">&larr; Back to World</button>
+          <button class="btn btn-orange" onclick="App.setStep(2)">Watch Beep Do It &rarr;</button>
         </div>
       `;
-    } else if (state.ideTab === 'motion') {
-      leftBody = `
-        <h2 style="font-size:1.25rem;margin-bottom:12px;">Step-by-Step Visual Flow</h2>
+    } else if (state.step === 2) {
+      body = `
+        <div style="text-align:center;margin-bottom:10px;">
+          <span class="room-tag" style="--room-color:var(--cobalt);--room-tint:#EEF3FF;">Part 2 of 4 &bull; Watch It Move</span>
+          <h1 style="font-size:1.8rem;">Watch How the Magic Works!</h1>
+        </div>
         ${MotionViz.renderMotionLesson(lesson.id, lesson.motion)}
+        <div style="background:var(--ink);color:#fff;border-radius:18px;padding:16px 20px;text-align:center;margin-top:14px;">
+          <div style="font-size:0.74rem;text-transform:uppercase;color:#A1A1AA;font-weight:700;margin-bottom:4px;">Beep's Secret Recipe</div>
+          <code style="font-size:1.08rem;font-weight:800;color:#6EE7B7;">${esc(lesson.formula)}</code>
+        </div>
+        <div class="stage-footer">
+          <button class="btn btn-soft btn-sm" onclick="App.setStep(1)">&larr; Story</button>
+          <button class="btn btn-orange" onclick="App.setStep(3)">Play Magnet Puzzle &rarr;</button>
+        </div>
+      `;
+    } else if (state.step === 3) {
+      const snappedIds = new Set(state.puzzleSnapped.map((s) => s.id));
+      body = `
+        <div style="text-align:center;">
+          <span class="room-tag" style="--room-color:var(--violet);--room-tint:var(--lavender);">Part 3 of 4 &bull; Fridge-Magnet Game (+10 Coins)</span>
+          <h1 style="font-size:1.8rem;">${pz.title}</h1>
+          <p style="font-size:0.95rem;color:var(--ink-2);margin-top:4px;">Tap the colorful magnets in order to build Beep's formula!</p>
+        </div>
+
+        <div class="magnet-board ${state.puzzlePassed ? 'pass' : ''}">
+          ${state.puzzleSnapped.length === 0
+            ? '<span style="color:var(--ink-3);font-weight:700;">Tap magnets below to stick them here!</span>'
+            : state.puzzleSnapped.map((t, i) => `<button class="magnet-tile c${i % 4}" onclick="App.unsnapMagnet('${t.id}')">${esc(t.text)}</button>`).join('')}
+        </div>
+
+        <div class="magnet-bank">
+          ${state.puzzleBank.map((t) => `<button class="magnet-tile ${snappedIds.has(t.id) ? 'used' : ''}" onclick="App.snapMagnet('${t.id}')">${esc(t.text)}</button>`).join('')}
+        </div>
+
+        ${state.puzzleMsg ? `<div class="cheer-banner ${state.puzzlePassed ? 'ok' : 'warn'}" style="text-align:center;">${esc(state.puzzleMsg)}</div>` : ''}
+
+        <div class="stage-footer">
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-soft btn-sm" onclick="App.setStep(2)">&larr; Back</button>
+            <button class="btn btn-soft btn-sm" onclick="App.resetMagnets()">Clear Magnets</button>
+          </div>
+          ${state.puzzlePassed
+            ? `<button class="btn btn-teal" onclick="App.setStep(4)">Play Live Toy-Box Excel &rarr;</button>`
+            : `<button class="btn btn-orange" onclick="App.checkMagnets()">Check Magnets &#10003;</button>`}
+        </div>
       `;
     } else {
-      const snappedIds = new Set(state.puzzleSnapped.map((s) => s.id));
-      leftBody = `
-        <h2 style="font-size:1.25rem;margin-bottom:6px;">${pz.title}</h2>
-        <p style="font-size:0.84rem;color:var(--ink-2);">Assemble the blocks in order before running it in the spreadsheet on the right.</p>
-        <div class="puzzle-tray ${state.puzzlePassed ? 'pass' : ''}">
-          ${state.puzzleSnapped.length === 0
-            ? '<span style="color:var(--ink-3);font-size:0.8rem;">Tap tiles below to snap your formula...</span>'
-            : state.puzzleSnapped.map((t) => `<button class="puzzle-tile snapped" onclick="App.unsnapTile('${t.id}')">${esc(t.text)}</button>`).join('')}
+      const ev = ExcelEngine.evaluateSheet(state.lessonGrid);
+      const sel = state.lessonSelectedCell || lesson.drill.targetCell;
+      const raw = state.lessonGrid[sel] !== undefined ? String(state.lessonGrid[sel]) : '';
+      body = `
+        <div style="text-align:center;">
+          <span class="room-tag" style="--room-color:var(--teal);--room-tint:var(--mint);">Part 4 of 4 &bull; Live Toy-Box Excel (+50 Coins!)</span>
+          <h1 style="font-size:1.75rem;">Your Turn on the Real Grid!</h1>
+          <p style="font-size:0.98rem;font-weight:700;color:var(--ink-2);margin-top:6px;">${esc(lesson.drill.prompt)}</p>
         </div>
-        <div class="puzzle-bank">
-          ${state.puzzleBank.map((t) => `<button class="puzzle-tile ${snappedIds.has(t.id) ? 'used' : ''}" onclick="App.snapTile('${t.id}')">${esc(t.text)}</button>`).join('')}
+
+        <div class="toy-formula-bar">
+          <span class="toy-cell-badge">${sel}</span>
+          <span class="serif" style="font-size:1.35rem;color:var(--ink-2);">fx</span>
+          <input type="text" class="excel-formula-input" id="toy-formula-input" value="${esc(raw)}"
+            placeholder="Type = formula or tap Use Magnets..."
+            oninput="App.updateFormula(this.value, false)"
+            onkeydown="if(event.key==='Enter'){App.updateFormula(this.value, true); App.checkToyGrid();}" />
+          <button class="btn btn-soft btn-sm" onclick="App.pasteMagnets()">Use Magnets</button>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-ink btn-sm" onclick="App.checkPuzzle()">Verify Puzzle</button>
-          <button class="btn btn-ghost btn-sm" onclick="App.resetPuzzle()">Reset</button>
+
+        <div class="excel-grid-wrap">
+          <table class="excel-table">
+            <thead><tr><th>#</th>${lesson.drill.cols.map((c) => `<th>${c}</th>`).join('')}</tr></thead>
+            <tbody>
+              ${Array.from({ length: lesson.drill.rows }, (_, rIdx) => {
+                const r = rIdx + 1;
+                return `<tr><td class="row-hdr">${r}</td>${lesson.drill.cols.map((c) => {
+                  const id = c + r;
+                  const val = ev[id];
+                  const disp = ExcelEngine.formatDisplay(val);
+                  const isTarget = id === lesson.drill.targetCell;
+                  const cls = [
+                    r === 1 ? 'hdr-cell' : '',
+                    isTarget ? 'target-cell' : '',
+                    sel === id ? 'selected-cell' : '',
+                    ExcelEngine.isExcelError(val) ? 'cell-err' : '',
+                    isTarget && state.lessonFeedback && state.lessonFeedback.ok ? 'cell-pass' : '',
+                  ].filter(Boolean).join(' ');
+                  return `<td class="${cls}" onclick="App.selectCell('${id}')">${esc(disp === '' && isTarget ? 'Tap Here!' : disp)}</td>`;
+                }).join('')}</tr>`;
+              }).join('')}
+            </tbody>
+          </table>
         </div>
-        ${state.puzzleMsg ? `<div class="card-soft" style="margin-top:12px;font-size:0.82rem;font-weight:600;">${esc(state.puzzleMsg)}</div>` : ''}
+
+        ${state.lessonShowHint ? `<div class="cheer-banner warn"><strong>Beep's Clue:</strong> ${esc(lesson.drill.hint)}</div>` : ''}
+        ${state.lessonFeedback ? `<div class="cheer-banner ${state.lessonFeedback.ok ? 'ok' : 'warn'}">${esc(state.lessonFeedback.msg)}</div>` : ''}
+
+        <div class="stage-footer">
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-soft btn-sm" onclick="App.setStep(3)">&larr; Magnets</button>
+            <button class="btn btn-soft btn-sm" onclick="App.toggleHint()">${state.lessonShowHint ? 'Hide Clue' : 'Need a Clue?'}</button>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            ${!state.lessonWon
+              ? `<button class="btn btn-teal" onclick="App.checkToyGrid()">Run Magic Formula! &#10003;</button>`
+              : (nextL
+                ? `<button class="btn btn-soft btn-sm" onclick="App.navigate('world')">Sticker World</button>
+                   <button class="btn btn-orange" onclick="App.playMission('${nextL.id}')">Next Adventure &rarr;</button>`
+                : `<button class="btn btn-gold" onclick="App.navigate('exam')">All 20 Done! Win the Crown &rarr;</button>`)}
+          </div>
+        </div>
       `;
     }
 
-    const consoleCls = state.lessonFeedback ? (state.lessonFeedback.ok ? 'pass' : 'warn') : '';
-
     return `
-      <div class="ide-shell track-${lesson.unitNumber}">
-        <!-- Flat IDE Top Toolbar -->
-        <header class="ide-topbar">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <button class="btn btn-ghost btn-sm" onclick="App.navigate('hub')">${QuestVisuals.ICONS.arrowLeft} Hub</button>
-            <span class="track-pill">Track 0${lesson.unitNumber}</span>
-            <strong style="font-size:0.86rem;" class="tabular">${idx + 1} / ${all.length} &mdash; ${lesson.title}</strong>
+      <div class="stage-shell">
+        <div class="stage-top">
+          <button class="btn btn-soft btn-sm" onclick="App.navigate('world')">&larr; World</button>
+          <div class="stage-steps">
+            ${[1, 2, 3, 4].map((n) => `<div class="step-pip ${n < state.step ? 'done' : (n === state.step ? 'current' : '')}"></div>`).join('')}
           </div>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <button class="btn btn-ghost btn-sm" id="ide-audio-btn" onclick="App.toggleAudio()">
-              ${AudioTutor.isPlaying() ? `${QuestVisuals.ICONS.stop} Stop` : `${QuestVisuals.ICONS.headphones} Listen (20s)`}
-            </button>
-            ${prevL ? `<button class="btn btn-ghost btn-sm" onclick="App.openLesson('${prevL.id}')">&larr;</button>` : ''}
-            ${nextL ? `<button class="btn btn-ghost btn-sm" onclick="App.openLesson('${nextL.id}')">&rarr;</button>` : ''}
-          </div>
-        </header>
+          <button class="btn btn-ink btn-sm" id="stage-audio-btn" onclick="App.toggleVoice()">
+            ${AudioTutor.isPlaying() ? 'Stop Voice' : 'Hear Beep & Ms. Maya'}
+          </button>
+        </div>
 
-        <div class="audio-strip" id="ide-audio-bar" style="display:${state.audioCaption ? 'flex' : 'none'};">
+        <div class="audio-banner" id="stage-audio-bar" style="display:${state.audioCaption ? 'flex' : 'none'};">
           ${state.audioCaption ? `<span><strong>${state.audioCaption.speaker}:</strong> ${esc(state.audioCaption.text)}</span>` : ''}
         </div>
 
-        <!-- True Flat Split-Screen IDE -->
-        <div class="ide-split">
-          <!-- LEFT PANE: Modular Guide -->
-          <section class="ide-left">
-            <div class="ide-pane-tabs">
-              <button class="ide-tab ${state.ideTab === 'concept' ? 'active' : ''}" onclick="App.setIdeTab('concept')">1. Concept</button>
-              <button class="ide-tab ${state.ideTab === 'motion' ? 'active' : ''}" onclick="App.setIdeTab('motion')">2. Visual Flow</button>
-              <button class="ide-tab ${state.ideTab === 'puzzle' ? 'active' : ''}" onclick="App.setIdeTab('puzzle')">3. Snap Puzzle</button>
-            </div>
-            <div class="ide-left-scroll">${leftBody}</div>
-          </section>
-
-          <!-- RIGHT PANE: Always-Live Excel Spreadsheet IDE -->
-          <section class="ide-right">
-            <div class="ide-right-header">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
-                <span class="tag">Live Excel Workspace &bull; Target Cell ${lesson.drill.targetCell}</span>
-                <div style="display:flex;gap:6px;">
-                  <button class="btn btn-ghost btn-sm" onclick="App.toggleHint()">${state.lessonShowHint ? 'Hide Hint' : 'Hint'}</button>
-                  <button class="btn btn-ghost btn-sm" onclick="App.loadSnapped()">Use Snapped</button>
-                </div>
-              </div>
-              <p style="font-size:0.86rem;font-weight:600;color:var(--ink);">${esc(lesson.drill.prompt)}</p>
-              ${state.lessonShowHint ? `<div style="margin-top:6px;font-size:0.8rem;color:var(--t4);font-weight:600;">Hint: ${esc(lesson.drill.hint)}</div>` : ''}
-            </div>
-
-            <div class="ide-formula-bar">
-              <div class="excel-cell-ref">${sel}</div>
-              <span class="excel-fx">fx</span>
-              <input type="text" class="excel-formula-input" id="ide-formula-input" value="${esc(rawFormula)}"
-                placeholder="Type formula starting with = and press Enter..."
-                oninput="App.updateLessonFormula(this.value, false)"
-                onkeydown="if(event.key==='Enter'){App.updateLessonFormula(this.value, true); App.verifyDrill();}" />
-              <button class="btn btn-ink btn-sm" onclick="App.verifyDrill()">Run &amp; Verify ${QuestVisuals.ICONS.check}</button>
-            </div>
-
-            <div class="ide-grid-area">
-              <div class="excel-grid-wrap">
-                <table class="excel-table">
-                  <thead><tr><th>#</th>${lesson.drill.cols.map((c) => `<th>${c}</th>`).join('')}</tr></thead>
-                  <tbody>
-                    ${Array.from({ length: lesson.drill.rows }, (_, rIdx) => {
-                      const rNum = rIdx + 1;
-                      return `<tr><td class="row-hdr">${rNum}</td>${lesson.drill.cols.map((c) => {
-                        const id = c + rNum;
-                        const val = ev[id];
-                        const disp = ExcelEngine.formatDisplay(val);
-                        const isTarget = lesson.drill.targetCell === id;
-                        const cls = [
-                          rNum === 1 ? 'hdr-cell' : '',
-                          isTarget ? 'target-cell' : '',
-                          sel === id ? 'selected-cell' : '',
-                          ExcelEngine.isExcelError(val) ? 'cell-err' : '',
-                          isTarget && state.lessonFeedback && state.lessonFeedback.ok ? 'cell-pass' : '',
-                        ].filter(Boolean).join(' ');
-                        return `<td class="${cls}" onclick="App.selectLessonCell('${id}')">${esc(disp === '' && isTarget ? 'Target' : disp)}</td>`;
-                      }).join('')}</tr>`;
-                    }).join('')}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <footer class="ide-console ${consoleCls}">
-              <span style="font-size:0.83rem;font-weight:600;">
-                ${state.lessonFeedback ? esc(state.lessonFeedback.msg) : `Ready — type a formula in ${lesson.drill.targetCell} and click Run & Verify.`}
-              </span>
-              ${state.lessonJustWon
-                ? (nextL
-                  ? `<button class="btn btn-pass btn-sm" onclick="App.openLesson('${nextL.id}')">Next Lesson ${QuestVisuals.ICONS.arrowRight}</button>`
-                  : `<button class="btn btn-ink btn-sm" onclick="App.navigate('exam')">Launch 100-Mark Exam ${QuestVisuals.ICONS.arrowRight}</button>`)
-                : ''}
-            </footer>
-          </section>
-        </div>
+        <article class="story-theater">${body}</article>
       </div>
     `;
   }
 
   /* =========================================================
-     VIEW 3: LABS (Pivot, Power Query, Goal Seek, Free Grid)
+     VIEW 3: TOY ARCADE (Pivot Buckets, Washing Machine, Goal Seek)
      ========================================================= */
-  function openLabTab(tab) { state.labTab = tab; navigate('lab'); }
-  function setLabTab(tab) { state.labTab = tab; render(); }
+  function setArcadeTab(t) { if (global.SoundFX) SoundFX.pop(); state.arcadeTab = t; render(); }
   function selectFreeCell(id) { state.freeSelectedCell = id; render(); }
-  function updateFreeFormula(val, rerender) { state.freeGrid[state.freeSelectedCell] = val; if (rerender) render(); }
-  function resetFreeSandbox() {
+  function updateFreeFormula(val, rr) { state.freeGrid[state.freeSelectedCell] = val; if (rr) render(); }
+  function resetFree() {
     state.freeGrid = {
-      A1: 'Product', B1: 'Region', C1: 'Units', D1: 'Price', E1: 'Revenue',
-      A2: 'Laptop', B2: 'North', C2: 12, D2: 900, E2: '=C2*D2',
-      A3: 'Mouse', B3: 'South', C3: 45, D3: 25, E3: '=C3*D3',
-      A4: 'Monitor', B4: 'North', C4: 18, D4: 300, E4: '=C4*D4',
-      A5: 'Keyboard', B5: 'East', C5: 30, D5: 70, E5: '=C5*D5',
+      A1: 'Toy', B1: 'Zone', C1: 'Sold', D1: 'Price', E1: 'Coins',
+      A2: 'Robot', B2: 'North', C2: 12, D2: 50, E2: '=C2*D2',
+      A3: 'Blocks', B3: 'South', C3: 20, D3: 25, E3: '=C3*D3',
+      A4: 'Puzzle', B4: 'North', C4: 15, D4: 30, E4: '=C4*D4',
+      A5: 'Rocket', B5: 'East', C5: 10, D5: 80, E5: '=C5*D5',
       A6: 'Total', B6: '', C6: '=SUM(C2:C5)', D6: '', E6: '=SUM(E2:E5)',
     };
     state.freeSelectedCell = 'E6';
     render();
   }
 
-  function renderLab() {
+  function renderArcade() {
     const ev = ExcelEngine.evaluateSheet(state.freeGrid);
     const sel = state.freeSelectedCell;
     const raw = state.freeGrid[sel] !== undefined ? String(state.freeGrid[sel]) : '';
     return `
-      <div class="hub-wrap">
-        <div class="bento-kicker"><span>Interactive Analyst Simulators</span></div>
-        <h1 style="font-size:1.8rem;margin-bottom:16px;">Pivot, Power Query &amp; <span class="serif">Goal Seek</span> Lab</h1>
+      <div class="world-wrap">
+        <h1 style="font-size:2rem;margin-bottom:14px;">Beep's <span class="serif">Interactive</span> Toy Arcade</h1>
         <div class="tab-pills">
-          <button class="slicer-chip ${state.labTab === 'pivot' ? 'active' : ''}" onclick="App.setLabTab('pivot')">1. Pivot Buckets</button>
-          <button class="slicer-chip ${state.labTab === 'pq' ? 'active' : ''}" onclick="App.setLabTab('pq')">2. Power Query ETL</button>
-          <button class="slicer-chip ${state.labTab === 'goalseek' ? 'active' : ''}" onclick="App.setLabTab('goalseek')">3. Goal Seek</button>
-          <button class="slicer-chip ${state.labTab === 'sandbox' ? 'active' : ''}" onclick="App.setLabTab('sandbox')">4. Free Excel Grid</button>
+          <button class="slicer-chip ${state.arcadeTab === 'pivot' ? 'active' : ''}" onclick="App.setArcadeTab('pivot')">1. Magic Toy Buckets (Pivot)</button>
+          <button class="slicer-chip ${state.arcadeTab === 'pq' ? 'active' : ''}" onclick="App.setArcadeTab('pq')">2. LEGO Washing Machine (Power Query)</button>
+          <button class="slicer-chip ${state.arcadeTab === 'goalseek' ? 'active' : ''}" onclick="App.setArcadeTab('goalseek')">3. Magic Reverse Slider (Goal Seek)</button>
+          <button class="slicer-chip ${state.arcadeTab === 'free' ? 'active' : ''}" onclick="App.setArcadeTab('free')">4. Free Toy-Box Grid</button>
         </div>
 
-        ${state.labTab === 'pivot' ? '<div id="pivot-lab-root"></div>' : ''}
-        ${state.labTab === 'pq' ? '<div id="pq-lab-root"></div>' : ''}
-        ${state.labTab === 'goalseek' ? '<div id="goalseek-lab-root"></div>' : ''}
-        ${state.labTab === 'sandbox' ? `
+        ${state.arcadeTab === 'pivot' ? '<div id="pivot-lab-root"></div>' : ''}
+        ${state.arcadeTab === 'pq' ? '<div id="pq-lab-root"></div>' : ''}
+        ${state.arcadeTab === 'goalseek' ? '<div id="goalseek-lab-root"></div>' : ''}
+        ${state.arcadeTab === 'free' ? `
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-              <h3>Free Formula IDE Grid</h3>
-              <button class="btn btn-ghost btn-sm" onclick="App.resetFreeSandbox()">Reset</button>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <h3>Free Toy-Box Excel Playground</h3>
+              <button class="btn btn-soft btn-sm" onclick="App.resetFree()">Reset</button>
             </div>
-            <div class="ide-formula-bar" style="border:1px solid var(--border);border-radius:8px;margin-bottom:12px;">
-              <div class="excel-cell-ref">${sel}</div><span class="excel-fx">fx</span>
-              <input type="text" class="excel-formula-input" id="free-formula-input" value="${esc(raw)}"
+            <div class="toy-formula-bar">
+              <span class="toy-cell-badge">${sel}</span>
+              <span class="serif" style="font-size:1.3rem;">fx</span>
+              <input type="text" class="excel-formula-input" id="free-inp" value="${esc(raw)}"
                 oninput="App.updateFreeFormula(this.value, false)"
                 onkeydown="if(event.key==='Enter'){App.updateFreeFormula(this.value, true);}" />
-              <button class="btn btn-ink btn-sm" onclick="App.updateFreeFormula(document.getElementById('free-formula-input').value, true)">Apply</button>
+              <button class="btn btn-ink btn-sm" onclick="App.updateFreeFormula(document.getElementById('free-inp').value, true)">Run</button>
             </div>
             <div class="excel-grid-wrap">
               <table class="excel-table">
@@ -727,11 +713,12 @@
   }
 
   /* =========================================================
-     VIEW 4: FLAT SPLIT-SCREEN 100-MARK BOSS EXAM
+     VIEW 4: GOLDEN CROWN CHAMPIONSHIP (100-MARK EXAM)
      ========================================================= */
   function fmtTime(s) { return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
 
   function startExam(timed) {
+    if (global.SoundFX) SoundFX.pop();
     if (state.examTimerId) clearInterval(state.examTimerId);
     state.examStarted = true;
     state.examSubmitted = false;
@@ -744,51 +731,54 @@
     if (timed) {
       state.examTimerId = setInterval(() => {
         state.examSecondsLeft--;
-        const t = document.getElementById('exam-timer');
+        const t = document.getElementById('crown-timer');
         if (t) t.textContent = fmtTime(Math.max(0, state.examSecondsLeft));
         if (state.examSecondsLeft <= 0) submitExam();
       }, 1000);
     }
     render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function exitExam() {
     if (state.examTimerId) { clearInterval(state.examTimerId); state.examTimerId = null; }
     state.examStarted = false;
     state.examSubmitted = false;
-    navigate('hub');
+    navigate('world');
   }
 
-  function setExamIndex(idx) {
-    const total = ExamData.MCQS.length + ExamData.PROBLEMS.length;
-    state.examIndex = Math.max(0, Math.min(total - 1, idx));
+  function setExamIndex(i) {
+    if (global.SoundFX) SoundFX.pop();
+    const tot = ExamData.MCQS.length + ExamData.PROBLEMS.length;
+    state.examIndex = Math.max(0, Math.min(tot - 1, i));
     render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function answerMcq(qId, optIdx) {
+  function answerMcq(qId, oIdx) {
     if (state.examSubmitted) return;
-    state.examMcqAnswers[qId] = optIdx;
+    if (global.SoundFX) SoundFX.snap();
+    state.examMcqAnswers[qId] = oIdx;
     render();
   }
 
-  function updateExamProblem(pId, val) {
+  function updateExamProb(pId, val) {
     if (state.examSubmitted) return;
     state.examProbFormulas[pId] = val;
     const p = ExamData.PROBLEMS.find((x) => x.id === pId);
     if (!p) return;
     const ev = ExcelEngine.evaluateSheet({ ...p.grid, [p.targetCell]: val });
-    const cell = document.getElementById(`exam-preview-${pId}`);
-    if (cell) {
-      const disp = ExcelEngine.formatDisplay(ev[p.targetCell]);
-      cell.textContent = disp === '' ? 'Target' : disp;
-      cell.classList.toggle('cell-err', ExcelEngine.isExcelError(ev[p.targetCell]));
+    const el = document.getElementById(`ex-prev-${pId}`);
+    if (el) {
+      const d = ExcelEngine.formatDisplay(ev[p.targetCell]);
+      el.textContent = d === '' ? 'Tap Here!' : d;
+      el.classList.toggle('cell-err', ExcelEngine.isExcelError(ev[p.targetCell]));
     }
   }
 
   function submitExam() {
     if (state.examTimerId) { clearInterval(state.examTimerId); state.examTimerId = null; }
     state.examSubmitted = true;
-
     let mcqScore = 0, probScore = 0;
     const unitScores = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
     const probDetails = {};
@@ -803,10 +793,7 @@
       const req = checkReq(raw, p.mustContain);
       const passed = req.ok && valuesMatch(actual, p.expectedValue);
       if (passed) { probScore += p.marks; unitScores[p.unit] += p.marks; }
-      probDetails[p.id] = {
-        passed,
-        reason: passed ? 'Correct formula & output!' : (!req.ok ? req.reason : `Got "${ExcelEngine.formatDisplay(actual)}", expected "${p.expectedValue}".`),
-      };
+      probDetails[p.id] = { passed, reason: passed ? 'Superstar formula!' : (!req.ok ? req.reason : `Got "${ExcelEngine.formatDisplay(actual)}", expected "${p.expectedValue}".`) };
     }
 
     const total = mcqScore + probScore;
@@ -816,8 +803,12 @@
       if (total >= 80) state.xp += 200;
       saveState();
     }
-    if (total >= 80) QuestVisuals.launchConfetti();
+    if (total >= 80) {
+      if (global.SoundFX) SoundFX.fanfare();
+      QuestVisuals.launchConfetti();
+    }
     render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function setStudentName(v) { state.studentName = v; saveState(); }
@@ -825,21 +816,24 @@
   function renderExam() {
     if (!state.examStarted) {
       return `
-        <div class="hub-wrap" style="max-width:780px;">
-          <div class="bento-tile" style="text-align:center;padding:36px;">
-            <img src="assets/boss-crown.jpg" alt="" style="width:96px;height:96px;object-fit:contain;mix-blend-mode:multiply;margin-bottom:10px;" />
-            <div class="bento-kicker" style="justify-content:center;"><span>Day-2 Official Assessment &bull; 100 Marks</span></div>
-            <h1 style="font-size:2.1rem;margin-bottom:8px;">Business Analyst <span class="serif">Mastery</span> Exam</h1>
-            <p style="font-size:0.92rem;color:var(--ink-2);max-width:480px;margin:0 auto 24px;">Flat split-screen exam environment. 25 Analyst MCQs (50 marks) + 10 Live Spreadsheet Formula Challenges (50 marks).</p>
-            <div style="max-width:340px;margin:0 auto 20px;text-align:left;">
-              <label style="display:block;font-size:0.75rem;font-weight:700;color:var(--ink-2);margin-bottom:5px;">Name on Certificate:</label>
-              <input type="text" class="excel-formula-input" style="width:100%;" value="${esc(state.studentName)}" oninput="App.setStudentName(this.value)" />
+        <div class="stage-shell">
+          <article class="story-theater" style="text-align:center;">
+            <img src="assets/boss-crown.jpg" alt="" class="theater-hero-art" style="width:155px;height:155px;" />
+            <span class="room-tag" style="--room-color:var(--gold-dark);--room-tint:var(--butter);">Day 2 Finale &bull; 100 Marks</span>
+            <h1 style="font-size:2.1rem;margin-bottom:8px;">Golden Crown <span class="serif">Championship</span></h1>
+            <p style="font-size:1rem;color:var(--ink-2);max-width:500px;margin:0 auto 22px;">
+              One fun question at a time! 25 Detective Quizzes (50 marks) + 10 Live Toy-Box Grids (50 marks). Score <strong>80+</strong> to unlock your Golden Crown Certificate!
+            </p>
+            <div style="max-width:340px;margin:0 auto 22px;text-align:left;">
+              <label style="display:block;font-size:0.82rem;font-weight:800;margin-bottom:6px;">Your Champion Name:</label>
+              <input type="text" class="excel-formula-input" style="border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--sky);width:100%;"
+                value="${esc(state.studentName)}" oninput="App.setStudentName(this.value)" />
             </div>
-            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-              <button class="btn btn-ink" onclick="App.startExam(true)">Start 60-Min Exam ${QuestVisuals.ICONS.arrowRight}</button>
-              <button class="btn btn-ghost" onclick="App.startExam(false)">Untimed Practice</button>
+            <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+              <button class="btn btn-gold" onclick="App.startExam(true)">Start 60-Min Championship &rarr;</button>
+              <button class="btn btn-soft" onclick="App.startExam(false)">Relaxed Practice Mode</button>
             </div>
-          </div>
+          </article>
         </div>
       `;
     }
@@ -849,82 +843,81 @@
       const passed = res.total >= 80;
       const weak = [1, 2, 3, 4, 5].filter((u) => res.unitScores[u] < 16);
       return `
-        <div class="hub-wrap" style="max-width:860px;">
-          <div class="card">
+        <div class="stage-shell">
+          <article class="story-theater">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
               <div>
-                <span class="tag ${passed ? 'tag-pass' : ''}">${passed ? 'ANALYST READY CERTIFIED' : 'RE-DRILL RECOMMENDED'}</span>
-                <h1 style="font-size:2.2rem;margin-top:8px;" class="tabular">Score: ${res.total} / 100</h1>
-                <p style="font-size:0.86rem;color:var(--ink-2);">Section A (MCQs): <strong>${res.mcqScore}/50</strong> &bull; Section B (Live Grids): <strong>${res.probScore}/50</strong></p>
+                <span class="room-tag" style="--room-color:${passed ? 'var(--teal-dark)' : 'var(--orange-dark)'};--room-tint:${passed ? 'var(--mint)' : 'var(--peach)'};">
+                  ${passed ? 'GOLDEN CROWN UNLOCKED!' : 'ALMOST THERE — LET\'S REPLAY!'}
+                </span>
+                <h1 style="font-size:2.2rem;" class="tabular">Score: ${res.total} / 100</h1>
+                <p style="color:var(--ink-2);">Quizzes: <strong>${res.mcqScore}/50</strong> &bull; Live Grids: <strong>${res.probScore}/50</strong></p>
               </div>
               <div style="display:flex;gap:8px;">
-                <button class="btn btn-ghost btn-sm" onclick="App.exitExam()">Back to Hub</button>
-                <button class="btn btn-ink btn-sm" onclick="App.startExam(${state.examTimed})">Retake Exam</button>
+                <button class="btn btn-soft btn-sm" onclick="App.exitExam()">Back to World</button>
+                <button class="btn btn-orange btn-sm" onclick="App.startExam(${state.examTimed})">Play Again</button>
               </div>
             </div>
 
             ${[1, 2, 3, 4, 5].map((u) => {
               const sc = res.unitScores[u];
               const pct = Math.round((sc / 20) * 100);
-              return `<div class="bar-visual-row"><div class="bar-label">Track 0${u}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(10, pct)}%;background:${sc >= 16 ? 'var(--pass)' : 'var(--t4)'};">${sc}/20</div></div></div>`;
+              return `<div class="bar-visual-row"><div class="bar-label">Chapter ${u}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(12, pct)}%;background:${sc >= 16 ? 'var(--teal)' : 'var(--orange)'};">${sc}/20</div></div></div>`;
             }).join('')}
 
             ${weak.length ? `
-              <div class="card-soft" style="margin-top:16px;font-size:0.84rem;">
-                <strong>Targeted Fix Plan:</strong> Review Track${weak.length > 1 ? 's' : ''} ${weak.join(', ')} in the IDE, then retake!
+              <div class="cheer-banner warn" style="margin-top:16px;">
+                Beep says: Replay Chapter${weak.length > 1 ? 's' : ''} ${weak.join(', ')} to turn every bar green!
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-                  ${weak.map((u) => `<button class="btn btn-ghost btn-sm" onclick="App.openLesson('${CurriculumData.UNITS[u - 1].lessons[0].id}')">Open Track 0${u}</button>`).join('')}
+                  ${weak.map((u) => `<button class="btn btn-teal btn-sm" onclick="App.playMission('${CurriculumData.UNITS[u - 1].lessons[0].id}')">Replay Chapter ${u}</button>`).join('')}
                 </div>
               </div>
             ` : ''}
 
             ${passed ? `
               <div class="certificate-card">
-                <span class="tag tag-ink">Certificate of Analyst Excel Mastery</span>
-                <h2 class="serif" style="font-size:2.6rem;margin:14px 0 6px;">${esc(state.studentName)}</h2>
-                <p style="font-size:0.9rem;color:var(--ink-2);max-width:480px;margin:0 auto 16px;">Verified mastery of the 2-Day, 5-Track Business Analyst Excel Sprint with a score of <strong>${res.total} / 100</strong>.</p>
+                <img src="assets/boss-crown.jpg" alt="" style="width:88px;height:88px;object-fit:contain;mix-blend-mode:multiply;margin-bottom:8px;" />
+                <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:var(--gold-dark);">Official Business Analyst Excel Champion</div>
+                <h2 class="serif" style="font-size:2.8rem;margin:10px 0 6px;">${esc(state.studentName)}</h2>
+                <p style="color:var(--ink-2);max-width:480px;margin:0 auto 16px;">Completed Beep's 2-Day Excel Adventure with a verified score of <strong>${res.total} / 100</strong>!</p>
                 <button class="btn btn-ink btn-sm" onclick="window.print()">Print / Save Certificate PDF</button>
               </div>
             ` : ''}
 
             <details style="margin-top:16px;">
-              <summary style="cursor:pointer;font-weight:700;font-size:0.88rem;">Review All 35 Solutions</summary>
+              <summary style="cursor:pointer;font-weight:800;font-size:0.94rem;">See All 35 Answers &amp; Explanations</summary>
               <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
                 ${ExamData.MCQS.map((q, i) => {
                   const ok = state.examMcqAnswers[q.id] === q.answer;
-                  return `<div class="card-soft" style="border-left:3px solid ${ok ? 'var(--pass)' : 'var(--err)'};font-size:0.82rem;"><strong>Q${i + 1}:</strong> ${esc(q.q)}<br/><strong style="color:${ok ? 'var(--pass)' : 'var(--err)'};">${ok ? 'Correct (+2)' : 'Answer: ' + esc(q.options[q.answer])}</strong> &mdash; ${esc(q.explain)}</div>`;
+                  return `<div class="card-soft" style="border-left:4px solid ${ok ? 'var(--teal)' : 'var(--rose)'};font-size:0.86rem;"><strong>Q${i + 1}:</strong> ${esc(q.q)}<br/><strong style="color:${ok ? 'var(--teal-dark)' : 'var(--rose)'};">${ok ? 'Right! (+2)' : 'Answer: ' + esc(q.options[q.answer])}</strong> &mdash; ${esc(q.explain)}</div>`;
                 }).join('')}
                 ${ExamData.PROBLEMS.map((p, i) => {
                   const d = res.probDetails[p.id];
-                  return `<div class="card-soft" style="border-left:3px solid ${d.passed ? 'var(--pass)' : 'var(--err)'};font-size:0.82rem;"><strong>P${i + 1}:</strong> ${esc(p.prompt)}<br/><strong style="color:${d.passed ? 'var(--pass)' : 'var(--err)'};">${d.passed ? 'Passed (+5)' : esc(d.reason)}</strong> | <code>${esc(p.solution)}</code></div>`;
+                  return `<div class="card-soft" style="border-left:4px solid ${d.passed ? 'var(--teal)' : 'var(--rose)'};font-size:0.86rem;"><strong>Grid ${i + 1}:</strong> ${esc(p.prompt)}<br/><strong style="color:${d.passed ? 'var(--teal-dark)' : 'var(--rose)'};">${d.passed ? 'Passed! (+5)' : esc(d.reason)}</strong> | <code>${esc(p.solution)}</code></div>`;
                 }).join('')}
               </div>
             </details>
-          </div>
+          </article>
         </div>
       `;
     }
 
-    // Active Flat Split-Screen Exam IDE
     const totalQ = ExamData.MCQS.length + ExamData.PROBLEMS.length;
     const isMcq = state.examIndex < ExamData.MCQS.length;
-    let rightPane = '';
-
+    let body = '';
     if (isMcq) {
       const q = ExamData.MCQS[state.examIndex];
       const chosen = state.examMcqAnswers[q.id];
-      rightPane = `
-        <div class="ide-grid-area" style="max-width:680px;">
-          <span class="tag">Section A &bull; MCQ ${state.examIndex + 1}/25 &bull; Track 0${q.unit} &bull; 2 Marks</span>
-          <h2 style="font-size:1.3rem;margin-top:12px;line-height:1.38;">${esc(q.q)}</h2>
-          <div class="mcq-options">
-            ${q.options.map((opt, oIdx) => `
-              <button class="mcq-opt ${chosen === oIdx ? 'selected' : ''}" onclick="App.answerMcq('${q.id}', ${oIdx})">
-                <span class="opt-key">${String.fromCharCode(65 + oIdx)}</span>
-                <span>${esc(opt)}</span>
-              </button>
-            `).join('')}
-          </div>
+      body = `
+        <span class="room-tag" style="--room-color:var(--cobalt);--room-tint:#EEF3FF;">Detective Quiz ${state.examIndex + 1} of 25 &bull; 2 Marks</span>
+        <h2 style="font-size:1.32rem;line-height:1.38;">${esc(q.q)}</h2>
+        <div class="mcq-options">
+          ${q.options.map((opt, oIdx) => `
+            <button class="mcq-opt ${chosen === oIdx ? 'selected' : ''}" onclick="App.answerMcq('${q.id}', ${oIdx})">
+              <span class="opt-key">${String.fromCharCode(65 + oIdx)}</span>
+              <span>${esc(opt)}</span>
+            </button>
+          `).join('')}
         </div>
       `;
     } else {
@@ -932,113 +925,90 @@
       const p = ExamData.PROBLEMS[pIdx];
       const cur = state.examProbFormulas[p.id] || '';
       const ev = ExcelEngine.evaluateSheet({ ...p.grid, [p.targetCell]: cur });
-      rightPane = `
-        <div class="ide-right-header">
-          <span class="tag">Section B &bull; Live Grid ${pIdx + 1}/10 &bull; Track 0${p.unit} &bull; 5 Marks</span>
-          <p style="font-size:0.9rem;font-weight:600;margin-top:6px;">${esc(p.prompt)}</p>
-        </div>
-        <div class="ide-formula-bar">
-          <div class="excel-cell-ref">${p.targetCell}</div><span class="excel-fx">fx</span>
+      body = `
+        <span class="room-tag" style="--room-color:var(--orange);--room-tint:var(--peach);">Live Toy-Box Grid ${pIdx + 1} of 10 &bull; 5 Marks</span>
+        <h2 style="font-size:1.22rem;line-height:1.38;margin-bottom:8px;">${esc(p.prompt)}</h2>
+        <div class="toy-formula-bar">
+          <span class="toy-cell-badge">${p.targetCell}</span>
+          <span class="serif" style="font-size:1.3rem;">fx</span>
           <input type="text" class="excel-formula-input" value="${esc(cur)}"
-            placeholder="Write real Excel formula for ${p.targetCell}..."
-            oninput="App.updateExamProblem('${p.id}', this.value)" />
+            placeholder="Write your Excel formula for ${p.targetCell}..."
+            oninput="App.updateExamProb('${p.id}', this.value)" />
         </div>
-        <div class="ide-grid-area">
-          <div class="excel-grid-wrap">
-            <table class="excel-table">
-              <thead><tr><th>#</th>${p.cols.map((c) => `<th>${c}</th>`).join('')}</tr></thead>
-              <tbody>
-                ${Array.from({ length: p.rows }, (_, rIdx) => {
-                  const rNum = rIdx + 1;
-                  return `<tr><td class="row-hdr">${rNum}</td>${p.cols.map((c) => {
-                    const id = c + rNum;
-                    const isTarget = id === p.targetCell;
-                    const val = ev[id];
-                    const disp = ExcelEngine.formatDisplay(val);
-                    return `<td class="${rNum === 1 ? 'hdr-cell' : ''} ${isTarget ? 'target-cell' : ''} ${ExcelEngine.isExcelError(val) ? 'cell-err' : ''}" ${isTarget ? `id="exam-preview-${p.id}"` : ''}>${esc(disp === '' && isTarget ? 'Target' : disp)}</td>`;
-                  }).join('')}</tr>`;
-                }).join('')}
-              </tbody>
-            </table>
-          </div>
+        <div class="excel-grid-wrap">
+          <table class="excel-table">
+            <thead><tr><th>#</th>${p.cols.map((c) => `<th>${c}</th>`).join('')}</tr></thead>
+            <tbody>
+              ${Array.from({ length: p.rows }, (_, rIdx) => {
+                const r = rIdx + 1;
+                return `<tr><td class="row-hdr">${r}</td>${p.cols.map((c) => {
+                  const id = c + r;
+                  const isTarget = id === p.targetCell;
+                  const val = ev[id];
+                  const d = ExcelEngine.formatDisplay(val);
+                  return `<td class="${r === 1 ? 'hdr-cell' : ''} ${isTarget ? 'target-cell' : ''} ${ExcelEngine.isExcelError(val) ? 'cell-err' : ''}" ${isTarget ? `id="ex-prev-${p.id}"` : ''}>${esc(d === '' && isTarget ? 'Tap Here!' : d)}</td>`;
+                }).join('')}</tr>`;
+              }).join('')}
+            </tbody>
+          </table>
         </div>
       `;
     }
 
     return `
-      <div class="ide-shell">
-        <header class="ide-topbar">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <button class="btn btn-ghost btn-sm" onclick="App.exitExam()">Exit Exam</button>
-            <strong style="font-size:0.86rem;">100-Mark Mastery Exam</strong>
+      <div class="stage-shell">
+        <div class="stage-top">
+          <button class="btn btn-soft btn-sm" onclick="App.exitExam()">Exit</button>
+          <strong class="tabular">Round ${state.examIndex + 1} of ${totalQ}</strong>
+          <div style="display:flex;gap:8px;align-items:center;">
+            ${state.examTimed ? `<span class="hud-badge coins tabular" id="crown-timer">${fmtTime(state.examSecondsLeft)}</span>` : ''}
+            <button class="btn btn-gold btn-sm" onclick="App.submitExam()">Finish &amp; Score</button>
           </div>
-          <div style="display:flex;align-items:center;gap:10px;">
-            ${state.examTimed ? `<span class="metric-chip" id="exam-timer">${fmtTime(state.examSecondsLeft)}</span>` : '<span class="tag">Untimed</span>'}
-            <button class="btn btn-ink btn-sm" onclick="App.submitExam()">Submit &amp; Grade</button>
-          </div>
-        </header>
-
-        <div class="ide-split" style="grid-template-columns:300px minmax(0,1fr);">
-          <aside class="ide-left" style="padding:18px;overflow-y:auto;">
-            <div class="bento-kicker"><span>Question Navigator (35 Total)</span></div>
-            <p style="font-size:0.78rem;color:var(--ink-2);">1–25: Analyst MCQs (2m each)<br/>26–35: Live Excel Grids (5m each)</p>
-            <div class="q-grid">
-              ${Array.from({ length: totalQ }, (_, i) => {
-                const ans = i < 25 ? (state.examMcqAnswers[ExamData.MCQS[i].id] !== undefined) : (String(state.examProbFormulas[ExamData.PROBLEMS[i - 25].id] || '').trim() !== '');
-                return `<button class="q-dot ${i === state.examIndex ? 'current' : ''} ${ans ? 'answered' : ''}" onclick="App.setExamIndex(${i})">${i + 1}</button>`;
-              }).join('')}
-            </div>
-          </aside>
-
-          <section class="ide-right">
-            ${rightPane}
-            <footer class="ide-console">
-              <button class="btn btn-ghost btn-sm" ${state.examIndex === 0 ? 'disabled' : ''} onclick="App.setExamIndex(${state.examIndex - 1})">&larr; Prev</button>
-              ${state.examIndex < totalQ - 1
-                ? `<button class="btn btn-ink btn-sm" onclick="App.setExamIndex(${state.examIndex + 1})">Next Question &rarr;</button>`
-                : `<button class="btn btn-pass btn-sm" onclick="App.submitExam()">Submit 100-Mark Exam &rarr;</button>`}
-            </footer>
-          </section>
         </div>
+
+        <article class="story-theater">
+          ${body}
+          <div class="stage-footer">
+            <button class="btn btn-soft btn-sm" ${state.examIndex === 0 ? 'disabled' : ''} onclick="App.setExamIndex(${state.examIndex - 1})">&larr; Previous</button>
+            ${state.examIndex < totalQ - 1
+              ? `<button class="btn btn-orange" onclick="App.setExamIndex(${state.examIndex + 1})">Next Round &rarr;</button>`
+              : `<button class="btn btn-gold" onclick="App.submitExam()">Finish &amp; Claim Crown! &#10003;</button>`}
+          </div>
+        </article>
       </div>
     `;
   }
 
   /* =========================================================
-     VIEW 5: 3-MONTH BUSINESS ANALYST ROADMAP
+     VIEW 5: NEXT WORLDS — COMING SOON (3-MONTH BA PATH)
      ========================================================= */
-  function toggleRoadmapNotify(id) {
+  function toggleNotify(id) {
+    if (global.SoundFX) SoundFX.coin();
     state.roadmapNotify[id] = !state.roadmapNotify[id];
     saveState();
-    toast(state.roadmapNotify[id] ? 'Bookmarked for launch!' : 'Removed.');
+    toast(state.roadmapNotify[id] ? 'Saved to your Next Worlds list!' : 'Removed.');
     render();
   }
 
-  function renderRoadmap() {
-    const all = CurriculumData.getAllLessons();
-    const done = all.filter((l) => state.completedLessons[l.id]).length;
+  function renderSoon() {
     return `
-      <div class="hub-wrap">
-        <div class="bento-kicker"><span>90-Day Business Analyst Track</span></div>
-        <h1 style="font-size:1.9rem;margin-bottom:18px;">2 Days for Excel (<span class="serif">Live</span>) &rarr; SQL, Power BI &amp; Tableau Soon</h1>
+      <div class="world-wrap">
+        <h1 style="font-size:2.1rem;margin-bottom:8px;">Next Worlds &mdash; <span class="serif">Coming Soon!</span></h1>
+        <p style="font-size:1rem;color:var(--ink-2);margin-bottom:24px;">Conquer Excel in 2 days first — then unlock SQL, Power BI, Tableau &amp; BA Storytelling in your 3-month Business Analyst journey!</p>
         <div class="grid-2">
           ${RoadmapData.ROADMAP_MODULES.map((mod) => {
             const live = mod.status === 'LIVE';
             const saved = !!state.roadmapNotify[mod.id];
             return `
-              <div class="card" style="${live ? 'border-color:var(--pass);border-top:3px solid var(--pass);' : ''}">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-                  <span class="tag ${live ? 'tag-pass' : ''}">${live ? 'LIVE NOW' : 'COMING SOON'}</span>
-                  <span style="font-size:0.75rem;color:var(--ink-3);font-weight:600;">${mod.phase}</span>
-                </div>
-                <h3 style="font-size:1.1rem;margin-bottom:6px;">${mod.title}</h3>
-                <p style="font-size:0.84rem;color:var(--ink-2);margin-bottom:12px;">${mod.analogy}</p>
-                <ul style="list-style:none;font-size:0.8rem;color:var(--ink-2);display:flex;flex-direction:column;gap:4px;margin-bottom:14px;">
-                  ${mod.topics.slice(0, 4).map((t) => `<li>&bull; ${t}</li>`).join('')}
-                </ul>
+              <div class="card" style="${live ? 'border-color:var(--teal);background:linear-gradient(180deg,#FFFFFF 0%,#F0FDF8 100%);' : ''}">
+                <span class="room-tag" style="--room-color:${live ? 'var(--teal-dark)' : 'var(--orange-dark)'};--room-tint:${live ? 'var(--mint)' : 'var(--peach)'};">
+                  ${live ? 'PLAYING NOW — 2 DAYS' : 'COMING SOON'}
+                </span>
+                <h2 style="font-size:1.3rem;margin-bottom:6px;">${mod.title}</h2>
+                <p style="font-size:0.9rem;color:var(--ink-2);margin-bottom:14px;">${mod.analogy}</p>
                 ${live
-                  ? `<button class="btn btn-ink btn-sm" onclick="App.navigate('hub')">Open Excel Hub (${done}/${all.length}) &rarr;</button>`
-                  : `<button class="btn btn-sm ${saved ? 'btn-ink' : 'btn-ghost'}" onclick="App.toggleRoadmapNotify('${mod.id}')">${saved ? 'Bookmarked' : 'Notify Me'}</button>`}
+                  ? `<button class="btn btn-teal btn-sm" onclick="App.navigate('world')">Play Excel Adventure &rarr;</button>`
+                  : `<button class="btn btn-sm ${saved ? 'btn-ink' : 'btn-soft'}" onclick="App.toggleNotify('${mod.id}')">${saved ? 'Saved!' : 'Notify Me When Open'}</button>`}
               </div>
             `;
           }).join('')}
@@ -1053,29 +1023,19 @@
   function render() {
     const root = document.getElementById('app-root');
     if (!root) return;
-
-    // Full-viewport flat split-screen IDE modes
-    if (state.view === 'ide') {
-      root.innerHTML = renderIDE();
-      return;
-    }
-    if (state.view === 'exam' && state.examStarted && !state.examSubmitted) {
-      root.innerHTML = renderExam();
-      return;
-    }
-
     let body = '';
-    if (state.view === 'hub') body = renderHub();
-    else if (state.view === 'lab') body = renderLab();
+    if (state.view === 'world') body = renderWorld();
+    else if (state.view === 'stage') body = renderStage();
+    else if (state.view === 'arcade') body = renderArcade();
     else if (state.view === 'exam') body = renderExam();
-    else if (state.view === 'roadmap') body = renderRoadmap();
+    else if (state.view === 'soon') body = renderSoon();
 
-    root.innerHTML = renderTopbar() + body;
+    root.innerHTML = renderTopBar() + body;
 
-    if (state.view === 'lab') {
-      if (state.labTab === 'pivot') MotionViz.renderPivotLab('pivot-lab-root');
-      if (state.labTab === 'pq') MotionViz.renderPowerQueryLab('pq-lab-root');
-      if (state.labTab === 'goalseek') MotionViz.renderGoalSeekLab('goalseek-lab-root', 5000);
+    if (state.view === 'arcade') {
+      if (state.arcadeTab === 'pivot') MotionViz.renderPivotLab('pivot-lab-root');
+      if (state.arcadeTab === 'pq') MotionViz.renderPowerQueryLab('pq-lab-root');
+      if (state.arcadeTab === 'goalseek') MotionViz.renderGoalSeekLab('goalseek-lab-root', 5000);
     }
   }
 
@@ -1083,32 +1043,33 @@
 
   global.App = {
     navigate,
-    openLesson,
+    pokeBeep,
+    toggleMute,
     toggleAudit,
-    setIdeTab,
-    toggleAudio,
-    snapTile,
-    unsnapTile,
-    resetPuzzle,
-    checkPuzzle,
-    selectLessonCell,
-    updateLessonFormula,
-    loadSnapped,
+    playMission,
+    setStep,
+    toggleVoice,
+    snapMagnet,
+    unsnapMagnet,
+    resetMagnets,
+    checkMagnets,
+    selectCell,
+    updateFormula,
+    pasteMagnets,
     toggleHint,
-    verifyDrill,
-    openLabTab,
-    setLabTab,
+    checkToyGrid,
+    setArcadeTab,
     selectFreeCell,
     updateFreeFormula,
-    resetFreeSandbox,
+    resetFree,
     startExam,
     exitExam,
     setExamIndex,
     answerMcq,
-    updateExamProblem,
+    updateExamProb,
     submitExam,
     setStudentName,
-    toggleRoadmapNotify,
+    toggleNotify,
   };
 
   if (typeof document !== 'undefined') {
