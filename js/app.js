@@ -36,6 +36,9 @@
     roadmapNotify: {},
     studentName: 'Super Analyst',
 
+    // Active World Map Selection (1..5 | 'boss' | null -> auto next lesson's chapter)
+    selectedChapter: null,
+
     // Active Mission Stage (3-Stage Bruner CPA Loop: 1 Concrete | 2 Pictorial | 3 Abstract)
     activeLessonId: 'u1-l1',
     step: 1,
@@ -172,6 +175,18 @@
   function toggleScience() { state.showScience = !state.showScience; render(); }
   function toggleMotion() { state.showMotion = !state.showMotion; render(); }
 
+  function selectChapter(ch) {
+    if (global.SoundFX) SoundFX.pop();
+    state.selectedChapter = ch;
+    render();
+    if (typeof document !== 'undefined') {
+      const el = document.querySelector('.chapter-spotlight');
+      if (el && typeof el.scrollIntoView === 'function') {
+        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+  }
+
   function playMission(lessonId) {
     if (global.SoundFX) SoundFX.pop();
     AudioTutor.stop();
@@ -179,6 +194,7 @@
     const all = CurriculumData.getAllLessons();
     const lesson = all.find((l) => l.id === lessonId) || all[0];
     state.activeLessonId = lesson.id;
+    state.selectedChapter = lesson.unitNumber;
     state.step = 1;
     state.showMotion = false;
     if (global.CPAGames) CPAGames.resetGame(lesson.id);
@@ -214,7 +230,7 @@
           </div>
 
           <nav class="play-nav">
-            <button class="play-nav-btn ${state.view === 'world' ? 'active' : ''}" onclick="App.navigate('world')">Story World</button>
+            <button class="play-nav-btn ${state.view === 'world' ? 'active' : ''}" onclick="App.navigate('world')">Adventure Map</button>
             <button class="play-nav-btn ${state.view === 'arcade' ? 'active' : ''}" onclick="App.navigate('arcade')">Toy Arcade</button>
             <button class="play-nav-btn ${state.view === 'exam' ? 'active' : ''}" onclick="App.navigate('exam')">Crown Exam</button>
             <button class="play-nav-btn ${state.view === 'soon' ? 'active' : ''}" onclick="App.navigate('soon')">Next Worlds</button>
@@ -232,41 +248,197 @@
   }
 
   /* =========================================================
-     VIEW 1: STORYBOOK ADVENTURE WORLD HUB
+     VIEW 1: ILLUSTRATED COMIC ADVENTURE MAP + SPOTLIGHT
+     3 clean zones: Cover Hero | Board-Game Map + Spotlight | Educator Strip
      ========================================================= */
   function renderWorld() {
     const all = CurriculumData.getAllLessons();
     const doneCount = all.filter((l) => state.completedLessons[l.id]).length;
+    const pctDone = Math.round((doneCount / all.length) * 100);
     const nextL = getNextLesson();
     const audit = CurriculumData.VIDEO_AUDIT;
+    const selCh = state.selectedChapter !== null ? state.selectedChapter : nextL.unitNumber;
+    const day1Units = CurriculumData.UNITS.slice(0, 3);
+    const day2Units = CurriculumData.UNITS.slice(3, 5);
+    const crownWon = state.bestExamScore !== null && state.bestExamScore >= 80;
+
+    function renderIsland(u) {
+      const meta = CHAPTER_META[u.number];
+      const uDone = u.lessons.filter((l) => state.completedLessons[l.id]).length;
+      const isSel = selCh === u.number;
+      const cleared = uDone === u.lessons.length;
+      return `
+        <button class="map-island room-${u.number} ${isSel ? 'selected' : ''} ${cleared ? 'cleared' : ''}" onclick="App.selectChapter(${u.number})">
+          <div class="island-top">
+            <span class="island-ch-pill">CH ${u.number}</span>
+            <span class="island-stars" aria-label="${uDone} of 4 done">${u.lessons.map((l) => state.completedLessons[l.id] ? '&#9733;' : '&#9734;').join('')}</span>
+          </div>
+          <div class="island-art">
+            <img src="${QuestVisuals.getUnitArtPath(u.number)}" alt="" />
+          </div>
+          <div class="island-name">${meta.name}</div>
+          <div class="island-sub">${cleared ? 'Sticker Won!' : `${uDone}/4 cleared`}</div>
+        </button>
+      `;
+    }
+
+    let spotlightHtml = '';
+    if (selCh === 'boss') {
+      spotlightHtml = `
+        <div class="chapter-spotlight room-boss">
+          <div class="spotlight-head">
+            <div class="spotlight-head-text">
+              <span class="room-tag">Day 2 Grand Finale &bull; 100 Marks</span>
+              <h2>Golden Crown Championship</h2>
+              <p>25 Detective Quizzes (50 marks) + 10 Live Toy-Box Grids (50 marks). Score 80+ to win your Golden Crown Certificate!</p>
+            </div>
+            <div class="spotlight-art">
+              <img src="assets/boss-crown.jpg" alt="" />
+            </div>
+          </div>
+          <div class="spotlight-boss-bar">
+            <div>
+              <strong style="font-size:1rem;">${state.bestExamScore !== null ? `Your Best Score: ${state.bestExamScore}/100` : 'Ready when you are!'}</strong>
+              <div style="font-size:0.84rem;color:var(--ink-2);">${crownWon ? 'Crown unlocked! Play again to beat your score.' : 'Finish Chapters 1–5 or jump right in to practice.'}</div>
+            </div>
+            <button class="btn btn-gold" onclick="App.navigate('exam')">Enter Championship &rarr;</button>
+          </div>
+        </div>
+      `;
+    } else {
+      const unit = CurriculumData.UNITS.find((u) => u.number === Number(selCh)) || CurriculumData.UNITS[0];
+      const meta = CHAPTER_META[unit.number];
+      const doneInUnit = unit.lessons.filter((l) => state.completedLessons[l.id]).length;
+      spotlightHtml = `
+        <div class="chapter-spotlight room-${unit.number}">
+          <div class="spotlight-head">
+            <div class="spotlight-head-text">
+              <span class="room-tag">Chapter ${unit.number} &bull; ${unit.day.split(' — ')[0]} &bull; ${doneInUnit}/4 Done</span>
+              <h2>${meta.name}</h2>
+              <p>${meta.blurb}</p>
+            </div>
+            <div class="spotlight-art">
+              <img src="${QuestVisuals.getUnitArtPath(unit.number)}" alt="" />
+            </div>
+          </div>
+          <div class="spotlight-missions">
+            ${unit.lessons.map((l, idx) => {
+              const done = !!state.completedLessons[l.id];
+              const parts = l.title.split(':');
+              const shortLabel = parts[0];
+              const fullName = parts.slice(1).join(':').trim() || shortLabel;
+              const recipePreview = String(l.formula || '').split(' ')[0];
+              return `
+                <button class="spotlight-card ${done ? 'done' : ''}" onclick="App.playMission('${l.id}')">
+                  <div class="sc-top">
+                    <span class="sc-num">${done ? '&#10003;' : idx + 1}</span>
+                    <span class="sc-status">${done ? 'DONE' : 'PLAY &rarr;'}</span>
+                  </div>
+                  <div class="sc-title">${esc(shortLabel)}</div>
+                  <div class="sc-desc">${esc(fullName)}</div>
+                  <code class="sc-formula">${esc(recipePreview)}</code>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
 
     return `
       <div class="world-wrap">
-        <!-- Living Interactive Beep Companion Stage -->
-        <section class="beep-stage">
-          <div class="beep-character" onclick="App.pokeBeep()" title="Tap Beep to say hi!">
-            <img src="assets/mascot-robot.jpg" alt="Beep the Robot" />
-            <div style="font-size:0.74rem;font-weight:800;color:var(--ink-3);margin-top:4px;">Tap Beep!</div>
+        <!-- ZONE A: Comic Issue Cover Hero + Trophy Sticker Panel -->
+        <section class="comic-hero">
+          <div class="comic-hero-main">
+            <span class="comic-kicker">ISSUE #01 &bull; 2-DAY EXCEL QUEST</span>
+            <h1 class="comic-hero-title">Master Excel with <span class="serif">Beep!</span></h1>
+            <div class="beep-row">
+              <button class="beep-avatar-btn" onclick="App.pokeBeep()" title="Tap Beep for a tip!">
+                <img src="assets/mascot-robot.jpg" alt="Beep the Robot" />
+                <span>Tap Beep!</span>
+              </button>
+              <div class="comic-bubble">"${BEEP_QUOTES[state.beepQuoteIdx]}"</div>
+            </div>
+            <div class="comic-cta-row">
+              <button class="btn btn-orange" onclick="App.playMission('${nextL.id}')">
+                ${doneCount > 0 ? `Continue: ${nextL.title.split(':')[0]}` : 'Start Chapter 1'} &rarr;
+              </button>
+              <button class="btn btn-soft btn-sm" onclick="App.navigate('arcade')">Open Toy Arcade</button>
+            </div>
           </div>
 
-          <div>
-            <span class="room-tag" style="--room-color:var(--orange);--room-tint:var(--peach);">2-Day Story Adventure &bull; Zero Fluff</span>
-            <h1 style="font-size:clamp(1.85rem,3vw,2.55rem);">Run Beep's Toy Shop &amp; <span class="serif">Master Excel</span> in 2 Days!</h1>
-            <div class="speech-bubble">"${BEEP_QUOTES[state.beepQuoteIdx]}"</div>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-              <button class="btn btn-orange" onclick="App.playMission('${nextL.id}')">
-                ${doneCount > 0 ? `Play Next: ${nextL.title.split(':')[0]}` : 'Start Chapter 1 Adventure'} &rarr;
-              </button>
-              <button class="btn btn-soft btn-sm" onclick="App.navigate('arcade')">Play Pivot &amp; ETL Games</button>
-              <button class="btn btn-soft btn-sm" onclick="App.toggleScience()">${state.showScience ? 'Hide' : 'Learning Science (CPA + Zero-Stress)'}</button>
-              <button class="btn btn-soft btn-sm" onclick="App.toggleAudit()">${state.showAudit ? 'Hide' : 'Parent / Analyst Audit'}</button>
+          <aside class="trophy-panel">
+            <div class="trophy-head">
+              <h3>3D Sticker Book</h3>
+              <span class="tabular trophy-pct">${doneCount}/${all.length}</span>
             </div>
+            <div class="progress-rail" aria-label="Mission progress">
+              <div class="progress-fill" style="width:${Math.max(4, pctDone)}%;"></div>
+            </div>
+            <div class="trophy-sub">${doneCount === 0 ? 'Clear any chapter to unlock its 3D sticker!' : `${pctDone}% of your 2-day Excel quest complete`}</div>
+            <div class="sticker-grid-6">
+              ${CurriculumData.UNITS.map((u) => {
+                const cleared = u.lessons.every((l) => state.completedLessons[l.id]);
+                return `
+                  <button class="sticker-slot ${cleared ? 'unlocked' : ''}" onclick="App.selectChapter(${u.number})" title="Chapter ${u.number}: ${CHAPTER_META[u.number].name}">
+                    <img src="${QuestVisuals.getUnitArtPath(u.number)}" alt="" />
+                    <span>${cleared ? 'CH ' + u.number : 'CH ' + u.number}</span>
+                  </button>
+                `;
+              }).join('')}
+              <button class="sticker-slot ${crownWon ? 'unlocked' : ''}" onclick="App.selectChapter('boss')" title="Golden Crown (80+/100 Exam)">
+                <img src="assets/boss-crown.jpg" alt="" />
+                <span>CROWN</span>
+              </button>
+            </div>
+          </aside>
+        </section>
+
+        <!-- ZONE B: Winding Comic Board-Game Adventure Map -->
+        <section class="adventure-board">
+          <div class="map-banner-art">
+            <img src="assets/map-bg.jpg" alt="Beep's Toy-Shop Adventure Map" />
+            <div class="map-banner-overlay">
+              <span class="comic-kicker" style="background:var(--yellow);">WORLD MAP &bull; 5 CHAPTERS + CROWN</span>
+              <strong>Tap an island below to open its 4 missions!</strong>
+            </div>
+          </div>
+
+          <div class="day-divider"><span>DAY 1 &bull; TOY-SHOP FOUNDATIONS</span></div>
+          <div class="map-trail-row">
+            ${day1Units.map(renderIsland).join('')}
+          </div>
+
+          <div class="day-divider" style="margin-top:24px;"><span>DAY 2 &bull; MASTER ANALYST &amp; CROWN</span></div>
+          <div class="map-trail-row">
+            ${day2Units.map(renderIsland).join('')}
+            <button class="map-island room-boss ${selCh === 'boss' ? 'selected' : ''} ${crownWon ? 'cleared' : ''}" onclick="App.selectChapter('boss')">
+              <div class="island-top">
+                <span class="island-ch-pill">FINALE</span>
+                <span class="island-stars">${crownWon ? '&#9733;&#9733;&#9733;' : '100M'}</span>
+              </div>
+              <div class="island-art">
+                <img src="assets/boss-crown.jpg" alt="" />
+              </div>
+              <div class="island-name">Golden Crown</div>
+              <div class="island-sub">${state.bestExamScore !== null ? `Best: ${state.bestExamScore}/100` : '100-Mark Exam'}</div>
+            </button>
           </div>
         </section>
 
+        <!-- Focused Chapter Spotlight (only 4 big missions visible at once!) -->
+        ${spotlightHtml}
+
+        <!-- ZONE C: Quiet Parent / Educator Footer Strip -->
+        <section class="educator-strip">
+          <span class="educator-lbl">For Parents &amp; Teachers:</span>
+          <button class="btn btn-soft btn-sm" onclick="App.toggleScience()">${state.showScience ? 'Hide' : 'Learning Science: CPA + Zero-Stress'}</button>
+          <button class="btn btn-soft btn-sm" onclick="App.toggleAudit()">${state.showAudit ? 'Hide' : 'Parent / Analyst Video Audit (4hv6R3aUSjs)'}</button>
+        </section>
+
         ${state.showScience ? `
-          <div class="card" style="margin-bottom:24px;border-color:var(--cobalt);">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div class="card" style="margin-top:16px;border-color:var(--cyan);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;">
               <h3>Why Kids Actually Master Excel Here (Zero-Stress Learning Science)</h3>
               <button class="btn btn-soft btn-sm" onclick="App.toggleScience()">Close</button>
             </div>
@@ -277,7 +449,7 @@
               </div>
               <div class="card-soft">
                 <strong>2. Sweller's Low Cognitive Load</strong>
-                <p style="font-size:0.84rem;color:var(--ink-2);margin-top:4px;">One single topic at a time. Calm matte Montessori canvas, big tactile targets, and progressive disclosure so a Class 1–2 learner never feels overwhelmed.</p>
+                <p style="font-size:0.84rem;color:var(--ink-2);margin-top:4px;">One single topic and 4 big mission cards visible at a time so Class 1–2 learners never face a wall of text or scary spreadsheets.</p>
               </div>
               <div class="card-soft">
                 <strong>3. Zero Color-Coding Fluff</strong>
@@ -288,8 +460,8 @@
         ` : ''}
 
         ${state.showAudit ? `
-          <div class="card" style="margin-bottom:24px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div class="card" style="margin-top:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;">
               <h3>Source Video Audit (4hv6R3aUSjs — Zero Color-Coding Fluff)</h3>
               <button class="btn btn-soft btn-sm" onclick="App.toggleAudit()">Close</button>
             </div>
@@ -300,79 +472,6 @@
             </div>
           </div>
         ` : ''}
-
-        <!-- Collectible 3D Sticker Shelf -->
-        <section class="sticker-shelf">
-          <div>
-            <h3 style="font-size:1.15rem;">Your 3D Sticker Book</h3>
-            <p style="font-size:0.84rem;color:var(--ink-2);">${doneCount} of ${all.length} missions cleared &mdash; finish every Chapter to unlock its 3D sticker!</p>
-          </div>
-          <div class="sticker-slots">
-            ${CurriculumData.UNITS.map((u) => {
-              const cleared = u.lessons.every((l) => state.completedLessons[l.id]);
-              return `
-                <div class="sticker-slot ${cleared ? 'unlocked' : ''}" title="Chapter ${u.number}: ${CHAPTER_META[u.number].name}">
-                  <img src="${QuestVisuals.getUnitArtPath(u.number)}" alt="" />
-                </div>
-              `;
-            }).join('')}
-            <div class="sticker-slot ${state.bestExamScore !== null && state.bestExamScore >= 80 ? 'unlocked' : ''}" title="Golden Crown (80+/100 Exam)">
-              <img src="assets/boss-crown.jpg" alt="" />
-            </div>
-          </div>
-        </section>
-
-        <!-- 5 Illustrated Storybook Chapter Rooms + Grand Finale Crown Room -->
-        <section class="chapters-grid">
-          ${CurriculumData.UNITS.map((u) => {
-            const meta = CHAPTER_META[u.number];
-            const uDone = u.lessons.filter((l) => state.completedLessons[l.id]).length;
-            return `
-              <div class="chapter-room room-${u.number}">
-                <div class="room-head">
-                  <div>
-                    <span class="room-tag">Chapter ${u.number} &bull; ${u.day.split(' — ')[0]} &bull; ${uDone}/4</span>
-                    <h2>${meta.name}</h2>
-                    <p>${meta.blurb}</p>
-                  </div>
-                  <div class="room-art-bubble">
-                    <img src="${QuestVisuals.getUnitArtPath(u.number)}" alt="" />
-                  </div>
-                </div>
-
-                <div class="mission-pills">
-                  ${u.lessons.map((l, idx) => {
-                    const done = !!state.completedLessons[l.id];
-                    return `
-                      <button class="mission-pill ${done ? 'done' : ''}" onclick="App.playMission('${l.id}')">
-                        <span>${l.title.split(':')[0]}</span>
-                        <span class="pill-circle">${done ? '&#10003;' : idx + 1}</span>
-                      </button>
-                    `;
-                  }).join('')}
-                </div>
-              </div>
-            `;
-          }).join('')}
-
-          <!-- Grand Finale: 100-Mark Golden Crown Championship -->
-          <div class="chapter-room room-boss">
-            <div class="room-head">
-              <div>
-                <span class="room-tag">Day 2 Grand Finale &bull; 100 Marks</span>
-                <h2>Golden Crown Championship</h2>
-                <p>25 Fun Detective Quizzes (50m) + 10 Live Toy-Box Spreadsheets (50m). Score 80+ to win your Crown!</p>
-              </div>
-              <div class="room-art-bubble">
-                <img src="assets/boss-crown.jpg" alt="" />
-              </div>
-            </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-              <strong style="font-size:0.94rem;">${state.bestExamScore !== null ? `Your Best Score: ${state.bestExamScore}/100` : 'Ready when you are!'}</strong>
-              <button class="btn btn-gold" onclick="App.navigate('exam')">Enter Championship &rarr;</button>
-            </div>
-          </div>
-        </section>
       </div>
     `;
   }
@@ -520,21 +619,30 @@
     const nextL = all[idx + 1] || null;
     const pz = QuestVisuals.QUEST_PUZZLES[lesson.id];
 
+    const bannerHtml = `
+      <div class="theater-banner room-${lesson.unitNumber}">
+        <div>
+          <span class="room-tag" style="margin-bottom:6px;">Chapter ${lesson.unitNumber} &bull; Mission ${idx + 1} of ${all.length}</span>
+          <h1>${lesson.title}</h1>
+        </div>
+        <div class="theater-banner-art">
+          <img src="${QuestVisuals.getUnitArtPath(lesson.unitNumber)}" alt="" />
+        </div>
+      </div>
+    `;
+
     let body = '';
     if (state.step === 1) {
       const cpaDone = global.CPAGames ? CPAGames.isCompleted(lesson.id) : true;
       body = `
-        <div style="text-align:center;">
-          <span class="room-tag" style="--room-color:var(--orange);--room-tint:var(--peach);">Step 1 of 3 &bull; Concrete Play</span>
-          <h1 style="font-size:1.95rem;margin-bottom:8px;">${lesson.title}</h1>
-        </div>
-        <div class="beep-dialogue" style="margin:12px 0;">
-          <img src="${QuestVisuals.getUnitArtPath(lesson.unitNumber)}" alt="" />
+        ${bannerHtml}
+        <div class="beep-dialogue" style="margin:14px 0;">
+          <img src="assets/mascot-robot.jpg" alt="Beep" />
           <p>"${lesson.analogy}"</p>
         </div>
         ${global.CPAGames ? CPAGames.renderGame(lesson.id) : ''}
         <div class="stage-footer">
-          <button class="btn btn-soft btn-sm" onclick="App.navigate('world')">&larr; Back to World</button>
+          <button class="btn btn-soft btn-sm" onclick="App.navigate('world')">&larr; Adventure Map</button>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             ${!cpaDone ? `<button class="btn btn-soft btn-sm" onclick="App.setStep(2)">Skip to Recipe &rarr;</button>` : ''}
             <button class="btn ${cpaDone ? 'btn-teal' : 'btn-orange'}" onclick="App.setStep(2)">Aha! See the Excel Recipe &rarr;</button>
@@ -544,15 +652,11 @@
     } else if (state.step === 2) {
       const snappedIds = new Set(state.puzzleSnapped.map((s) => s.id));
       body = `
-        <div style="text-align:center;">
-          <span class="room-tag" style="--room-color:var(--cobalt);--room-tint:var(--lavender);">Step 2 of 3 &bull; Pictorial Bridge (+10 Coins)</span>
-          <h1 style="font-size:1.8rem;">Turn the Toy into an Excel Recipe!</h1>
-        </div>
-
-        <div style="background:var(--ink);color:#fff;border-radius:18px;padding:16px 20px;text-align:center;margin:14px 0;">
-          <div style="font-size:0.74rem;text-transform:uppercase;color:#FFE135;font-weight:700;margin-bottom:4px;">Beep's Secret Recipe</div>
-          <code style="font-size:1.08rem;font-weight:800;color:#00C48C;">${esc(lesson.formula)}</code>
-          <div style="font-size:0.82rem;color:#FAF9F5;margin-top:6px;">${lesson.analystWhy}</div>
+        ${bannerHtml}
+        <div class="recipe-banner">
+          <div class="recipe-label">Beep's Secret Excel Recipe</div>
+          <code class="recipe-code">${esc(lesson.formula)}</code>
+          <div class="recipe-why">${lesson.analystWhy}</div>
         </div>
 
         <div style="text-align:center;margin-bottom:10px;">
@@ -563,8 +667,8 @@
         ${state.showMotion ? MotionViz.renderMotionLesson(lesson.id, lesson.motion) : ''}
 
         <div style="text-align:center;margin-top:16px;">
-          <h3 style="font-size:1.15rem;">${pz.title}</h3>
-          <p style="font-size:0.9rem;color:var(--ink-2);margin-top:2px;">Tap the magnets in order to build Beep's formula!</p>
+          <h3 style="font-size:1.2rem;">${pz.title}</h3>
+          <p style="font-size:0.9rem;color:var(--ink-2);margin-top:2px;">Tap the magnets in order to build Beep's formula (+10 Coins)!</p>
         </div>
 
         <div class="magnet-board ${state.puzzlePassed ? 'pass' : ''}">
@@ -594,45 +698,48 @@
       const sel = state.lessonSelectedCell || lesson.drill.targetCell;
       const raw = state.lessonGrid[sel] !== undefined ? String(state.lessonGrid[sel]) : '';
       body = `
-        <div style="text-align:center;">
-          <span class="room-tag" style="--room-color:var(--teal);--room-tint:var(--mint);">Step 3 of 3 &bull; Abstract Mastery (+50 Coins!)</span>
-          <h1 style="font-size:1.75rem;">Your Turn on the Real Grid!</h1>
-          <p style="font-size:0.98rem;font-weight:700;color:var(--ink-2);margin-top:6px;">${esc(lesson.drill.prompt)}</p>
-        </div>
+        ${bannerHtml}
+        <div class="excel-console">
+          <div class="excel-console-bar">
+            <span>TOY-BOX EXCEL CONSOLE &bull; Target: ${lesson.drill.targetCell}</span>
+            <span class="console-reward">+50 Coins</span>
+          </div>
+          <p class="console-prompt">${esc(lesson.drill.prompt)}</p>
 
-        <div class="toy-formula-bar">
-          <span class="toy-cell-badge">${sel}</span>
-          <span class="serif" style="font-size:1.35rem;color:var(--ink-2);">fx</span>
-          <input type="text" class="excel-formula-input" id="toy-formula-input" value="${esc(raw)}"
-            placeholder="Type = formula or tap Use Magnets..."
-            oninput="App.updateFormula(this.value, false)"
-            onkeydown="if(event.key==='Enter'){App.updateFormula(this.value, true); App.checkToyGrid();}" />
-          <button class="btn btn-soft btn-sm" onclick="App.pasteMagnets()">Use Magnets</button>
-        </div>
+          <div class="toy-formula-bar">
+            <span class="toy-cell-badge">${sel}</span>
+            <span class="serif" style="font-size:1.35rem;color:var(--ink);">fx</span>
+            <input type="text" class="excel-formula-input" id="toy-formula-input" value="${esc(raw)}"
+              placeholder="Type = formula or tap Use Magnets..."
+              oninput="App.updateFormula(this.value, false)"
+              onkeydown="if(event.key==='Enter'){App.updateFormula(this.value, true); App.checkToyGrid();}" />
+            <button class="btn btn-soft btn-sm" onclick="App.pasteMagnets()">Use Magnets</button>
+          </div>
 
-        <div class="excel-grid-wrap">
-          <table class="excel-table">
-            <thead><tr><th>#</th>${lesson.drill.cols.map((c) => `<th>${c}</th>`).join('')}</tr></thead>
-            <tbody>
-              ${Array.from({ length: lesson.drill.rows }, (_, rIdx) => {
-                const r = rIdx + 1;
-                return `<tr><td class="row-hdr">${r}</td>${lesson.drill.cols.map((c) => {
-                  const id = c + r;
-                  const val = ev[id];
-                  const disp = ExcelEngine.formatDisplay(val);
-                  const isTarget = id === lesson.drill.targetCell;
-                  const cls = [
-                    r === 1 ? 'hdr-cell' : '',
-                    isTarget ? 'target-cell' : '',
-                    sel === id ? 'selected-cell' : '',
-                    ExcelEngine.isExcelError(val) ? 'cell-err' : '',
-                    isTarget && state.lessonFeedback && state.lessonFeedback.ok ? 'cell-pass' : '',
-                  ].filter(Boolean).join(' ');
-                  return `<td class="${cls}" onclick="App.selectCell('${id}')">${esc(disp === '' && isTarget ? 'Tap Here!' : disp)}</td>`;
-                }).join('')}</tr>`;
-              }).join('')}
-            </tbody>
-          </table>
+          <div class="excel-grid-wrap">
+            <table class="excel-table">
+              <thead><tr><th>#</th>${lesson.drill.cols.map((c) => `<th>${c}</th>`).join('')}</tr></thead>
+              <tbody>
+                ${Array.from({ length: lesson.drill.rows }, (_, rIdx) => {
+                  const r = rIdx + 1;
+                  return `<tr><td class="row-hdr">${r}</td>${lesson.drill.cols.map((c) => {
+                    const id = c + r;
+                    const val = ev[id];
+                    const disp = ExcelEngine.formatDisplay(val);
+                    const isTarget = id === lesson.drill.targetCell;
+                    const cls = [
+                      r === 1 ? 'hdr-cell' : '',
+                      isTarget ? 'target-cell' : '',
+                      sel === id ? 'selected-cell' : '',
+                      ExcelEngine.isExcelError(val) ? 'cell-err' : '',
+                      isTarget && state.lessonFeedback && state.lessonFeedback.ok ? 'cell-pass' : '',
+                    ].filter(Boolean).join(' ');
+                    return `<td class="${cls}" onclick="App.selectCell('${id}')">${esc(disp === '' && isTarget ? 'Tap Here!' : disp)}</td>`;
+                  }).join('')}</tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
         </div>
 
         ${state.lessonShowHint ? `<div class="cheer-banner warn"><strong>Beep's Clue:</strong> ${esc(lesson.drill.hint)}</div>` : ''}
@@ -647,7 +754,7 @@
             ${!state.lessonWon
               ? `<button class="btn btn-teal" onclick="App.checkToyGrid()">Run Magic Formula! &#10003;</button>`
               : (nextL
-                ? `<button class="btn btn-soft btn-sm" onclick="App.navigate('world')">Sticker World</button>
+                ? `<button class="btn btn-soft btn-sm" onclick="App.navigate('world')">Adventure Map</button>
                    <button class="btn btn-orange" onclick="App.playMission('${nextL.id}')">Next Adventure &rarr;</button>`
                 : `<button class="btn btn-gold" onclick="App.navigate('exam')">All 20 Done! Win the Crown &rarr;</button>`)}
           </div>
@@ -655,15 +762,20 @@
       `;
     }
 
+    const stepLabels = ['1. Play Toy', '2. Snap Recipe', '3. Real Excel'];
     return `
       <div class="stage-shell">
         <div class="stage-top">
-          <button class="btn btn-soft btn-sm" onclick="App.navigate('world')">&larr; World</button>
-          <div class="stage-steps">
-            ${[1, 2, 3].map((n) => `<div class="step-pip ${n < state.step ? 'done' : (n === state.step ? 'current' : '')}"></div>`).join('')}
+          <button class="btn btn-soft btn-sm" onclick="App.navigate('world')">&larr; Map</button>
+          <div class="cpa-stepper" role="tablist" aria-label="Mission steps">
+            ${stepLabels.map((lbl, i) => {
+              const n = i + 1;
+              const cls = n < state.step ? 'done' : (n === state.step ? 'current' : '');
+              return `<button class="cpa-step-btn ${cls}" onclick="App.setStep(${n})">${n < state.step ? '&#10003; ' : ''}${lbl}</button>`;
+            }).join('')}
           </div>
           <button class="btn btn-ink btn-sm" id="stage-audio-btn" onclick="App.toggleVoice()">
-            ${AudioTutor.isPlaying() ? 'Stop Voice' : 'Hear Beep & Ms. Maya'}
+            ${AudioTutor.isPlaying() ? 'Stop Voice' : 'Hear Beep &amp; Ms. Maya'}
           </button>
         </div>
 
@@ -701,7 +813,16 @@
     const raw = state.freeGrid[sel] !== undefined ? String(state.freeGrid[sel]) : '';
     return `
       <div class="world-wrap">
-        <h1 style="font-size:2rem;margin-bottom:14px;">Beep's <span class="serif">Interactive</span> Toy Arcade</h1>
+        <div class="view-banner" style="--room-tint:var(--lavender);">
+          <div>
+            <span class="comic-kicker" style="background:var(--cyan);">TOY ARCADE &bull; 4 INTERACTIVE LABS</span>
+            <h1 style="font-size:2rem;margin-top:4px;">Beep's <span class="serif">Interactive</span> Toy Arcade</h1>
+            <p style="font-size:0.94rem;color:var(--ink-2);margin-top:4px;">Play with Pivot Buckets, the Power Query Washing Machine, Goal Seek Slider, and a Live Sandbox Grid!</p>
+          </div>
+          <div class="view-banner-art">
+            <img src="assets/unit-5-pivot.jpg" alt="" />
+          </div>
+        </div>
         <div class="tab-pills">
           <button class="slicer-chip ${state.arcadeTab === 'pivot' ? 'active' : ''}" onclick="App.setArcadeTab('pivot')">1. Magic Toy Buckets (Pivot)</button>
           <button class="slicer-chip ${state.arcadeTab === 'pq' ? 'active' : ''}" onclick="App.setArcadeTab('pq')">2. LEGO Washing Machine (Power Query)</button>
@@ -1025,8 +1146,16 @@
   function renderSoon() {
     return `
       <div class="world-wrap">
-        <h1 style="font-size:2.1rem;margin-bottom:8px;">Next Worlds &mdash; <span class="serif">Coming Soon!</span></h1>
-        <p style="font-size:1rem;color:var(--ink-2);margin-bottom:24px;">Conquer Excel in 2 days first — then unlock SQL, Power BI, Tableau &amp; BA Storytelling in your 3-month Business Analyst journey!</p>
+        <div class="view-banner" style="--room-tint:var(--butter);">
+          <div>
+            <span class="comic-kicker" style="background:var(--yellow);">3-MONTH ANALYST ROADMAP</span>
+            <h1 style="font-size:2rem;margin-top:4px;">Next Worlds &mdash; <span class="serif">Coming Soon!</span></h1>
+            <p style="font-size:0.94rem;color:var(--ink-2);margin-top:4px;">Conquer Excel in 2 days first — then unlock SQL, Power BI, Tableau &amp; BA Storytelling!</p>
+          </div>
+          <div class="view-banner-art map-thumb">
+            <img src="assets/map-bg.jpg" alt="" />
+          </div>
+        </div>
         <div class="grid-2">
           ${RoadmapData.ROADMAP_MODULES.map((mod) => {
             const live = mod.status === 'LIVE';
@@ -1080,6 +1209,7 @@
     toggleAudit,
     toggleScience,
     toggleMotion,
+    selectChapter,
     rerenderStage: render,
     playMission,
     setStep,
