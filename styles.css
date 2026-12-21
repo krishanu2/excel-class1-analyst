@@ -1,5 +1,5 @@
 /* =========================================================
-   AVENGERS: DOOMSDAY — Excel Academy
+   AVENGERS: EXCEL INITIATIVE — Story-Mode Academy
    Obsidian Steel + Latverian Emerald + Bold Comic Ink
    Walking, Talking Full-Body Marvel Patrol Deck
    Strict 2-Font Pair: Bangers + Helvetica Neue
@@ -101,7 +101,7 @@ h4 {
 
 button, input, select { font-family: inherit; }
 
-/* ---------- Avengers: Doomsday Obsidian Top Bar ---------- */
+/* ---------- Avengers: Excel Initiative Obsidian Top Bar ---------- */
 .play-bar {
   position: sticky;
   top: 0;
@@ -1859,7 +1859,7 @@ button, input, select { font-family: inherit; }
 }
 
 /* =========================================================
-   PERSISTENT DOOMSDAY HERO PATROL DECK (WALKING & TALKING!)
+   PERSISTENT HELICARRIER HERO PATROL DECK (WALKING & TALKING!)
    ========================================================= */
 .hero-stage-root {
   position: fixed;
@@ -2157,6 +2157,220 @@ button, input, select { font-family: inherit; }
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--ink);
+}
+
+/* =========================================================
+   STORY-MODE CUTSCENE THEATER, SPOTLIGHT TOUR & CTRL GUIDES
+   ========================================================= */
+.story-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(13, 17, 16, 0.84);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.story-modal {
+  width: 100%;
+  max-width: 680px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #FFFFFF;
+  border: 3.5px solid var(--doom-green);
+  border-radius: 26px;
+  padding: 22px 24px;
+  box-shadow: 8px 8px 0 var(--ink);
+  animation: popIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.story-modal.boss-modal {
+  background: #F0FBF5;
+  border-color: var(--marvel-red);
+}
+
+.story-modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.story-skip-btn {
+  border: 2px solid var(--ink);
+  background: var(--sky);
+  color: var(--ink);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.story-skip-btn:hover { background: var(--cream); }
+
+.story-modal-title {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.story-stage-cast {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 28px;
+  background-color: #1A2320;
+  background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='4' cy='4' r='1.2' fill='%2300B86B' fill-opacity='0.24'/%3E%3C/svg%3E");
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 14px 18px 8px;
+  margin-bottom: 12px;
+}
+.story-cast-member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.story-cast-member .hw-sprite { width: 84px; height: 122px; }
+.story-cast-member span {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--doom-green);
+}
+
+.story-dialogue-box {
+  background: var(--cream);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 14px 18px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.story-speaker {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  color: var(--marvel-red);
+  margin-bottom: 4px;
+}
+.story-dialogue-box p {
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+.story-name-row {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.story-name-row label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.story-name-row input {
+  flex: 1;
+  min-width: 180px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 2.5px solid var(--ink);
+  background: #FFFFFF;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.story-pips {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0 10px;
+}
+.story-pip {
+  width: 28px;
+  height: 8px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: var(--line-soft);
+}
+.story-pip.done { background: var(--doom-green); }
+.story-pip.active { background: var(--marvel-red); width: 42px; }
+
+.story-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* 6-Stop Interactive Spotlight Controls Tour */
+.tour-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(13, 17, 16, 0.62);
+}
+.tour-highlight {
+  position: relative !important;
+  z-index: 120 !important;
+  outline: 4px solid var(--hero-gold) !important;
+  box-shadow: 0 0 0 8px var(--doom-green) !important;
+  border-radius: 18px;
+}
+.tour-card {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 140;
+  width: min(560px, calc(100vw - 28px));
+  background: #FFFFFF;
+  border: 3px solid var(--ink);
+  border-top: 8px solid var(--doom-green);
+  border-radius: 22px;
+  padding: 14px 18px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.tour-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.tour-card-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tour-card-body h3 { font-size: 1.25rem; margin-bottom: 2px; }
+.tour-card-body p { font-size: 0.88rem; font-weight: 700; color: var(--ink-2); line-height: 1.4; }
+.tour-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+/* Friendly 1-line In-Mission Controls Guide */
+.ctrl-guide {
+  background: var(--lavender);
+  border: 2px solid var(--ink);
+  border-left: 6px solid var(--hero-blue);
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 8px 0 12px;
 }
 
 /* ---------- Responsive ---------- */

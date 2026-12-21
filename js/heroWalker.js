@@ -1,6 +1,6 @@
 /* =========================================================
    js/heroWalker.js
-   Persistent Live Doomsday Hero Patrol Deck (#hero-stage-root)
+   Persistent Live Helicarrier Hero Patrol Deck (#hero-stage-root)
    Full-body walking, talking, click-to-walk & tap-to-talk
    Marvel characters powered by Web Speech API + CSS stride!
    ========================================================= */
@@ -78,7 +78,7 @@
         <div class="hw-header">
           <div class="hw-title">
             <span class="hw-live-dot"></span>
-            <strong>DOOMSDAY PATROL DECK</strong>
+            <strong>HELICARRIER PATROL DECK</strong>
             <span class="hw-hint">&bull; Tap any hero to talk &bull; Click deck to walk!</span>
           </div>
           <div class="hw-controls">
@@ -318,6 +318,10 @@
     }
   }
 
+  function speakLine(heroId, text) {
+    speak(heroId, text, null);
+  }
+
   global.HeroWalker = {
     init,
     setScene,
@@ -328,6 +332,7 @@
     summonBackup,
     talkNow,
     dropClue,
+    speakLine,
     toggleDeck,
     getState,
   };

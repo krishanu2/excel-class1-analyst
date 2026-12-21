@@ -164,6 +164,9 @@
       else HeroWalker.setScene('world', HeroCast.UNIT_HERO[state.selectedChapter] || 'ironman');
     }
     render();
+    if (view === 'exam' && !state.examStarted && global.StoryMode && typeof StoryMode.playBossReveal === 'function') {
+      StoryMode.playBossReveal();
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -240,17 +243,19 @@
         <div class="play-bar-inner">
           <div class="play-brand" onclick="App.navigate('world')">
             ${HeroCast.renderAvatar('fury', { size: 42 })}
-            <span class="marvel-logo">AVENGERS: DOOMSDAY</span>
+            <span class="marvel-logo">AVENGERS: EXCEL INITIATIVE</span>
           </div>
 
           <nav class="play-nav">
             <button class="play-nav-btn ${state.view === 'world' ? 'active' : ''}" onclick="App.navigate('world')">Hero Map</button>
             <button class="play-nav-btn ${state.view === 'arcade' ? 'active' : ''}" onclick="App.navigate('arcade')">Gadget Lab</button>
-            <button class="play-nav-btn ${state.view === 'exam' ? 'active' : ''}" onclick="App.navigate('exam')">Endgame Exam</button>
+            <button class="play-nav-btn ${state.view === 'exam' ? 'active' : ''}" onclick="App.navigate('exam')">Final Exam</button>
             <button class="play-nav-btn ${state.view === 'soon' ? 'active' : ''}" onclick="App.navigate('soon')">Phase 2</button>
           </nav>
 
           <div class="coin-hud">
+            <button class="hud-badge sound-btn" onclick="StoryMode.openIntro()" title="Replay opening story cutscene">Story</button>
+            <button class="hud-badge sound-btn" onclick="StoryMode.startTour()" title="Start guided controls tour">HQ Tour</button>
             <span class="hud-badge coins tabular">${state.xp} Coins</span>
             <button class="hud-badge sound-btn" onclick="App.toggleMute()" title="Toggle Sound Effects">
               ${muted ? 'Sound Off' : 'Sound On'}
@@ -361,6 +366,7 @@
               <span class="room-tag">Chapter ${unit.number} &bull; ${meta.stone} &bull; ${doneInUnit}/4 Done</span>
               <h2>${meta.name}</h2>
               <p><strong>${lead.name}:</strong> "${lead.quote}"</p>
+              <button class="btn btn-soft btn-sm" style="margin-top:8px;" onclick="StoryMode.playChapterIntro(${unit.number})">Watch Chapter Story &rarr;</button>
             </div>
             <div class="spotlight-dual-art">
               ${HeroCast.renderAvatar(lead.id, { size: 84, mood: doneInUnit === 4 ? 'cheer' : 'idle' })}
@@ -413,13 +419,13 @@
           <div class="comic-hero-main">
             <div class="hero-cover-head">
               <div class="issue-corner-box" aria-hidden="true">
-                <div class="icb-top">DOOM #01</div>
+                <div class="icb-top">INIT #01</div>
                 <div class="icb-mid">2 DAYS</div>
                 <div class="icb-bot">100 PTS</div>
               </div>
               <div>
-                <span class="comic-kicker">AVENGERS: DOOMSDAY &bull; GUIDED BY DIRECTOR NICK FURY</span>
-                <h1 class="comic-hero-title" style="margin-top:6px;">Crack the <span class="serif">Doomsday</span> Mystery with Excel!</h1>
+                <span class="comic-kicker">STORY-MODE ACADEMY &bull; GUIDED BY DIRECTOR NICK FURY</span>
+                <h1 class="comic-hero-title" style="margin-top:6px;">Save Avengers HQ with <span class="serif">Excel</span>!</h1>
               </div>
             </div>
             <div class="beep-row">
@@ -433,7 +439,8 @@
               <button class="btn btn-orange" onclick="App.playMission('${nextL.id}')">
                 ${doneCount > 0 ? `Continue: ${nextL.title.split(':')[0]}` : 'Launch Mission 1'} &rarr;
               </button>
-              <button class="btn btn-soft btn-sm" onclick="App.navigate('arcade')">Open Gadget Lab</button>
+              <button class="btn btn-teal btn-sm" onclick="StoryMode.startTour()">Guided Controls Tour</button>
+              <button class="btn btn-soft btn-sm" onclick="StoryMode.openIntro()">Watch Story Intro</button>
             </div>
             ${HeroCast.renderSquadStrip(selCh === 'boss' ? null : HeroCast.UNIT_HERO[selCh])}
           </div>
@@ -617,6 +624,12 @@
       state.puzzleMsg = 'YAY! You snapped the magnets in exact order! +10 Bonus Coins!';
       state.xp += 10;
       if (global.HeroWalker && h) HeroWalker.react(h.id, 'cheer', 'Formula magnets locked in! +10 Coins!', true);
+      if (first && global.StoryMode && typeof StoryMode.playChapterClear === 'function') {
+        const unitObj = CurriculumData.UNITS.find((u) => u.number === lesson.unitNumber);
+        if (unitObj && unitObj.lessons.every((l) => state.completedLessons[l.id])) {
+          StoryMode.playChapterClear(lesson.unitNumber);
+        }
+      }
       saveState();
     } else {
       if (global.SoundFX) SoundFX.boop();
@@ -683,6 +696,12 @@
         const lh = HeroCast.getHeroForLesson(lesson.id);
         HeroWalker.react(lh.id, 'cheer', 'BOOM! Mission cleared! Another clue toward unmasking the Final Exam Boss!', true);
       }
+      if (first && global.StoryMode && typeof StoryMode.playChapterClear === 'function') {
+        const unitObj = CurriculumData.UNITS.find((u) => u.number === lesson.unitNumber);
+        if (unitObj && unitObj.lessons.every((l) => state.completedLessons[l.id])) {
+          StoryMode.playChapterClear(lesson.unitNumber);
+        }
+      }
       saveState();
       QuestVisuals.launchConfetti();
     } else {
@@ -727,6 +746,7 @@
       const cpaDone = global.CPAGames ? CPAGames.isCompleted(lesson.id) : true;
       body = `
         ${bannerHtml}
+        <div class="ctrl-guide"><strong>HOW TO PLAY:</strong> Tap or slide the objects inside the toy box below &mdash; no typing needed!</div>
         <div class="beep-dialogue" style="margin:14px 0;">
           ${HeroCast.renderAvatar('fury', { size: 68, mood: cpaDone ? 'cheer' : 'idle' })}
           <p><strong>Director Nick Fury:</strong> "${cpaDone ? `BAM! ${hero.name} says: Gadget mastered — now grab the Secret Hero Formula!` : lesson.analogy}"</p>
@@ -748,6 +768,7 @@
         : (state.puzzleMsg ? `Almost, hero! Pop a magnet back out and try again.` : `Tap the magnets in order to build my formula (+10 Coins)!`);
       body = `
         ${bannerHtml}
+        <div class="ctrl-guide"><strong>HOW TO PLAY:</strong> Tap magnets below to snap them in order. Tap a snapped magnet to pop it back out!</div>
         <div class="recipe-banner">
           <div class="recipe-label">SECRET HERO FORMULA</div>
           <code class="recipe-code">${esc(lesson.formula)}</code>
@@ -805,6 +826,7 @@
         : (state.lessonFeedback && !state.lessonFeedback.ok ? `Check my clue below and fire again!` : lesson.drill.prompt);
       body = `
         ${bannerHtml}
+        <div class="ctrl-guide"><strong>HOW TO PLAY:</strong> Tap the glowing box, type <code>=</code> (or click <strong>Use Magnets</strong>), then press <strong>Run Hero Formula!</strong></div>
         <div class="excel-console">
           <div class="excel-console-bar">
             <span>HERO HQ EXCEL CONSOLE &bull; Target: ${lesson.drill.targetCell}</span>
@@ -1100,6 +1122,12 @@
     if (state.bestExamScore === null || total > state.bestExamScore) {
       state.bestExamScore = total;
       if (total >= 80) state.xp += 200;
+      if (first && global.StoryMode && typeof StoryMode.playChapterClear === 'function') {
+        const unitObj = CurriculumData.UNITS.find((u) => u.number === lesson.unitNumber);
+        if (unitObj && unitObj.lessons.every((l) => state.completedLessons[l.id])) {
+          StoryMode.playChapterClear(lesson.unitNumber);
+        }
+      }
       saveState();
     }
     if (total >= 80) {
@@ -1198,7 +1226,7 @@
                 <img src="assets/boss-crown.jpg" alt="" style="width:88px;height:88px;object-fit:contain;mix-blend-mode:multiply;margin-bottom:8px;" />
                 <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:var(--gold-dark);">Official Avenger Data Analyst Certificate</div>
                 <h2 class="serif" style="font-size:2.8rem;margin:10px 0 6px;">${esc(state.studentName)}</h2>
-                <p style="color:var(--ink-2);max-width:480px;margin:0 auto 14px;">Cleared Director Nick Fury's 2-Day Avengers: Doomsday Excel Academy and defeated Doctor Doom with <strong>${res.total} / 100</strong>!</p>
+                <p style="color:var(--ink-2);max-width:480px;margin:0 auto 14px;">Cleared Director Nick Fury's 2-Day Avengers: Excel Initiative Academy and defeated Doctor Doom with <strong>${res.total} / 100</strong>!</p>
                 ${HeroCast.renderSquadStrip(null)}
                 <div style="margin-top:16px;">
                   <button class="btn btn-ink btn-sm" onclick="window.print()">Print / Save Certificate PDF</button>
@@ -1430,9 +1458,13 @@
     if (global.HeroWalker && typeof HeroWalker.init === 'function') {
       HeroWalker.init();
     }
+    if (global.StoryMode && typeof StoryMode.init === 'function') {
+      StoryMode.init();
+    }
   }
 
   global.App = {
+    getStudentName: () => state.studentName,
     navigate,
     pokeBeep,
     toggleMute,

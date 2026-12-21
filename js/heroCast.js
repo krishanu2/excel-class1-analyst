@@ -1,11 +1,11 @@
 /* =========================================================
    js/heroCast.js
-   AVENGERS: DOOMSDAY — Excel Academy
-   11 Bespoke Comic-Book Characters (Portrait + Articulated Full-Body!)
+   AVENGERS: EXCEL INITIATIVE — Excel Academy
+   12 Bespoke Comic-Book Characters (Portrait + Articulated Full-Body!)
    Main Guide: Director Nick Fury
    Heroes: Iron Man, Spider-Man, Doctor Strange, Hawkeye,
            Captain America, Hulk, Thor, Black Widow, Black Panther
-   Doomsday Boss: Doctor Doom
+   Secret Final Exam Boss: Doctor Doom
    Moods: 'idle' | 'cheer' | 'think'
    ========================================================= */
 
@@ -146,7 +146,7 @@
       ],
     },
     doom: {
-      id: 'doom', name: 'Doctor Doom', short: 'DOOM', role: 'Doomsday Boss',
+      id: 'doom', name: 'Doctor Doom', short: 'DOOM', role: 'Secret Final Exam Boss',
       unit: 'boss', bgColor: '#E0F7EC', accent: '#00B86B',
       voice: { pitch: 0.65, rate: 0.88 },
       suit: { body: '#0E7C47', trim: '#94A3B8', boot: '#475569', glove: '#94A3B8', cape: '#0A6E41', emblem: 'doom' },
