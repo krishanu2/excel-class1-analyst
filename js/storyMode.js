@@ -57,10 +57,17 @@
       {
         tag: 'ACT 1 • BAXTER LAB & HELICARRIER BRIDGE',
         title: 'Welcome Aboard, Recruit!',
-        heroes: [{ id: 'reed', mood: 'idle', facing: 'right' }],
+        heroes: [
+          { id: 'reed', mood: 'idle', facing: 'right' },
+          { id: 'sue', mood: 'idle', facing: 'left' },
+        ],
         speaker: 'reed',
-        speakerName: 'Reed Richards (Mister Fantastic)',
-        text: `Welcome! I am Reed Richards — Mister Fantastic. Last night, a mysterious rival scrambled the multiverse's mission spreadsheets, and we assembled the Fantastic Four, Avengers, X-Men, and Thunderbolts to fix them!`,
+        speakerName: 'Reed Richards & Sue Storm',
+        lines: [
+          { speaker: 'reed', text: 'Welcome to the Baxter Command Deck! I am Reed Richards — Mister Fantastic. Last night, a hooded rival broke into the multiverse servers and scrambled every mission spreadsheet!' },
+          { speaker: 'sue', text: 'I put up force-fields around our backups, Reed, and Sam Wilson already called in the Avengers, X-Men, and Thunderbolts!' },
+        ],
+        text: 'Welcome to the Baxter Command Deck! I am Reed Richards — Mister Fantastic. Last night, a hooded rival scrambled every mission spreadsheet, so we united the Fantastic Four, Avengers, X-Men, and Thunderbolts!',
         ctaNext: 'Assemble the Heroes →',
       },
       {
@@ -72,7 +79,11 @@
         ],
         speaker: 'torch',
         speakerName: 'Sam Wilson & Human Torch',
-        text: `Sam Wilson found broken price locks in the Vault, and I spotted glowing EMERALD SPARKS on the floor! Type your Hero Codename so the whole squad can brief you:`,
+        lines: [
+          { speaker: 'sam', text: 'On your left, recruit! Somebody unlocked our Tax Rate shelf and hid duplicate cities all over our Helicarrier logs.' },
+          { speaker: 'torch', text: 'Flame on! Plus I spotted crackling EMERALD SPARKS on the vault floor! Type your Hero Codename so we can patch you into comms:' },
+        ],
+        text: 'On your left, recruit! Sam found broken price locks in the Vault, and Johnny spotted crackling EMERALD SPARKS on the floor! Type your Hero Codename to join the squad!',
         askName: true,
         ctaNext: 'Briefing & Controls →',
       },
@@ -81,11 +92,15 @@
         title: `Suit Up, ${name}!`,
         heroes: [
           { id: 'reed', mood: 'cheer', facing: 'right' },
-          { id: 'sue', mood: 'idle', facing: 'left' },
+          { id: 'thing', mood: 'cheer', facing: 'left' },
         ],
         speaker: 'reed',
-        speakerName: 'Reed Richards & Sue Storm',
-        text: `Your 2-day mission: collect 5 Infinity Data Stones across 5 Chapters. Every single skill takes 3 easy steps: (1) Play a Toy Gadget, (2) Snap the Formula Magnets, (3) Fire it on the Live Excel Grid. Follow the 5 clues to unmask our Final Exam rival!`,
+        speakerName: 'Reed Richards & The Thing',
+        lines: [
+          { speaker: 'reed', text: `Suit up, ${name}! Over 2 days, you will collect 5 Infinity Data Stones. Every skill takes 3 simple steps: (1) Play a Hero Gadget, (2) Snap the Formula Magnets, (3) Fire it on the Live Excel Console.` },
+          { speaker: 'thing', text: "It's clobberin' time for messy spreadsheets! Follow all 5 clues and we'll unmask whoever is hiding behind the 100-Mark Final Exam!" },
+        ],
+        text: `Suit up, ${name}! Collect 5 Infinity Data Stones in 2 days — 1 gadget, 1 magnet puzzle, 1 live Excel formula per mission — and follow all 5 clues to unmask our Final Exam rival!`,
         isIntroEnd: true,
       },
     ];
@@ -97,15 +112,23 @@
         tag: 'CHAPTER 1 • BAXTER & AVENGERS VAULT',
         title: 'The Leaking Tax Vault!',
         heroes: [{ id: 'sam', mood: 'think', facing: 'right' }, { id: 'reed', mood: 'idle', facing: 'left' }],
-        speaker: 'sam', speakerName: 'Sam Wilson (Captain America)',
-        text: 'Someone unlocked our Tax Rate shelf and stuffed our logs with messy underscores and duplicate cities! Help Reed, Yelena, Bucky, Sue, and me lock it down!',
+        speaker: 'sam', speakerName: 'Sam Wilson & Reed Richards',
+        lines: [
+          { speaker: 'sam', text: 'Reed, our Quinjet supply sheet is leaking! Every tax row turned into zero and our city logs are full of duplicates!' },
+          { speaker: 'reed', text: 'Stay sharp, Sam. With $E$1 padlocks, Yelena scrubbing underscores, Bucky hunting duplicates, and Sue\'s validation force-field, we will seal this vault tight!' },
+        ],
+        text: 'Reed, our Quinjet supply sheet is leaking! Help Sam, Reed, Yelena, Bucky, and Sue lock prices and scrub messy files!',
       },
       {
         tag: 'CLASSIFIED CLUE DETECTED',
         title: 'Clue #1: Emerald Sparks',
         heroes: [{ id: 'yelena', mood: 'idle', facing: 'right' }, { id: 'bucky', mood: 'think', facing: 'left' }],
         speaker: 'yelena', speakerName: 'Yelena Belova & Bucky Barnes',
-        text: 'Look at the vault floor — whoever broke in left crackling EMERALD GREEN sparks! Reed recognizes that energy signature. Clear all 4 missions for the Lock Stone!',
+        lines: [
+          { speaker: 'yelena', text: 'Hey Bucky — look at the scorch marks on the vault door. Crackling EMERALD GREEN sparks. Definitely not a normal hacker.' },
+          { speaker: 'bucky', text: 'Reed went quiet the second he saw that energy reading. Clear all 4 missions to claim the Lock Stone!' },
+        ],
+        text: 'Look at the vault floor — crackling EMERALD GREEN sparks! Reed recognizes that energy signature. Clear all 4 missions for the Lock Stone!',
       },
     ],
     2: [
@@ -113,15 +136,23 @@
         tag: 'CHAPTER 2 • FLAME SLICER LAB',
         title: 'Scrambled Secret Codes!',
         heroes: [{ id: 'torch', mood: 'idle', facing: 'right' }, { id: 'thor', mood: 'cheer', facing: 'left' }],
-        speaker: 'torch', speakerName: 'Human Torch',
-        text: 'Flame on! Our shipping codes and coin totals are all tangled up! Slice them with RIGHT, glue with CONCAT, share AVERAGE coins, and hop flight dates!',
+        speaker: 'torch', speakerName: 'Human Torch & Thor',
+        lines: [
+          { speaker: 'torch', text: 'Flame on! Somebody scrambled all our SKU codes and jammed extra spaces everywhere!' },
+          { speaker: 'thor', text: 'Fear not, fiery friend! With RIGHT, TEXTJOIN, Asgardian AVERAGE coins, and Sam\'s flight date math, no scrambled table shall stand!' },
+        ],
+        text: 'Flame on! Slice SKU codes with RIGHT, glue with TEXTJOIN, share AVERAGE coins with Thor, and track flight dates with Sam!',
       },
       {
         tag: 'CLASSIFIED CLUE DETECTED',
         title: 'Clue #2: The Green Cloak',
         heroes: [{ id: 'torch', mood: 'think', facing: 'right' }, { id: 'sam', mood: 'idle', facing: 'left' }],
-        speaker: 'torch', speakerName: 'Human Torch',
-        text: 'Hey Reed — I just spotted a heavy DARK GREEN CLOAK vanishing right outside the Flame Slicer Lab!',
+        speaker: 'torch', speakerName: 'Human Torch & Sam Wilson',
+        lines: [
+          { speaker: 'torch', text: 'Whoa — Sam! I just saw a heavy DARK GREEN CLOAK vanish right outside the Flame Slicer Lab!' },
+          { speaker: 'sam', text: 'Emerald sparks AND a dark green cloak… lock in the Slicer Stone and let us track them!' },
+        ],
+        text: 'Human Torch spotted a heavy DARK GREEN CLOAK vanishing right outside the Flame Slicer Lab!',
       },
     ],
     3: [
@@ -129,15 +160,23 @@
         tag: 'CHAPTER 3 • TVA LOGIC LOOM',
         title: 'Branches Out of Balance!',
         heroes: [{ id: 'loki', mood: 'idle', facing: 'right' }, { id: 'thing', mood: 'cheer', facing: 'left' }],
-        speaker: 'loki', speakerName: 'Loki',
-        text: 'Dangerous #DIV/0! crashes are tearing open the Logic Loom! With Thor, Sue Storm, and The Thing, we will forge SUMIFS, IFS, AND, and IFERROR shields!',
+        speaker: 'loki', speakerName: 'Loki & The Thing',
+        lines: [
+          { speaker: 'loki', text: 'Dangerous #DIV/0! fractures are tearing across my Logic Loom! Only SUMIFS, SORT, and IF/AND rules can keep the branches balanced.' },
+          { speaker: 'thing', text: "Don't sweat it, Horns! When those #DIV/0! errors pop up, I'll clobber 'em flat with IFERROR!" },
+        ],
+        text: 'Dangerous #DIV/0! crashes are tearing open the Logic Loom! Forge SUMIFS, SORT, IF/AND, and IFERROR shields with Loki, Thor, Sue, and The Thing!',
       },
       {
         tag: 'CLASSIFIED CLUE DETECTED',
         title: 'Clue #3: Latverian Magic',
         heroes: [{ id: 'loki', mood: 'think', facing: 'right' }, { id: 'sue', mood: 'idle', facing: 'left' }],
-        speaker: 'loki', speakerName: 'Loki',
-        text: 'This sorcery is tangled with advanced tech straight from a kingdom called LATVERIA!',
+        speaker: 'loki', speakerName: 'Loki & Sue Storm',
+        lines: [
+          { speaker: 'loki', text: 'Fascinating… this formula sabotage blends dark sorcery with advanced tech from a kingdom called LATVERIA.' },
+          { speaker: 'sue', text: 'Latveria?! Oh no… Reed needs to hear this right away.' },
+        ],
+        text: 'Loki traced this sorcery and tech straight to a kingdom called LATVERIA!',
       },
     ],
     4: [
@@ -145,15 +184,23 @@
         tag: 'CHAPTER 4 • X-MANSION RADAR',
         title: 'Track Every Hidden Clue!',
         heroes: [{ id: 'cyclops', mood: 'idle', facing: 'right' }, { id: 'shuri', mood: 'idle', facing: 'left' }],
-        speaker: 'cyclops', speakerName: 'Cyclops',
-        text: 'Our rival hid secret IDs on the LEFT side of the table! With VLOOKUP, HLOOKUP, XLOOKUP, and INDEX+MATCH, our X-Men & Wakanda radar never misses a row!',
+        speaker: 'cyclops', speakerName: 'Cyclops & Shuri',
+        lines: [
+          { speaker: 'cyclops', text: 'Our rival hid the secret Product IDs on the LEFT side of the table to blind standard VLOOKUP scanners!' },
+          { speaker: 'shuri', text: 'Haha, nice try! Between VLOOKUP, Yelena\'s HLOOKUP, my Wakandan XLOOKUP, and Reed\'s INDEX+MATCH, nowhere is safe!' },
+        ],
+        text: 'Our rival hid secret IDs on the LEFT side of the table! Track every row with Cyclops, Yelena, Shuri, and Reed!',
       },
       {
         tag: 'CLASSIFIED CLUE DETECTED',
         title: 'Clue #4: The Iron Mask',
         heroes: [{ id: 'cyclops', mood: 'think', facing: 'right' }, { id: 'yelena', mood: 'idle', facing: 'left' }],
-        speaker: 'cyclops', speakerName: 'Cyclops',
-        text: 'Optic visor locked! A shiny brushed-steel METAL FACEPLATE is watching the Final Exam gates right now!',
+        speaker: 'cyclops', speakerName: 'Cyclops & Yelena Belova',
+        lines: [
+          { speaker: 'cyclops', text: 'Optic visor locked! A shiny brushed-steel METAL FACEPLATE is watching the Final Exam gates right now!' },
+          { speaker: 'yelena', text: 'Emerald sparks, green cloak, Latveria, steel mask… okay, even I know we are dealing with a very dramatic genius.' },
+        ],
+        text: 'Cyclops locked onto a shiny brushed-steel METAL FACEPLATE watching the Final Exam gates!',
       },
     ],
     5: [
@@ -161,15 +208,23 @@
         tag: 'CHAPTER 5 • WAKANDA COMMAND',
         title: 'Command 10,000 Mission Logs!',
         heroes: [{ id: 'shuri', mood: 'idle', facing: 'right' }, { id: 'magneto', mood: 'cheer', facing: 'left' }],
-        speaker: 'shuri', speakerName: 'Shuri (Black Panther)',
-        text: 'Time to assemble everything! Pivot Buckets with Magneto, Profit Margin %, Power Query with The Thing, and Goal Seek reverse math with Loki!',
+        speaker: 'shuri', speakerName: 'Shuri & Magneto',
+        lines: [
+          { speaker: 'shuri', text: 'Final chapter before the Boss Gates! Time for Profit Margin %, Ben\'s Power Query ETL, and Loki\'s Goal Seek!' },
+          { speaker: 'magneto', text: 'And first, watch as I pull ten thousand scattered rows into immaculate magnetic Pivot Buckets.' },
+        ],
+        text: 'Master Pivot Buckets with Magneto, Profit Margin % with Shuri, Power Query with The Thing, and Goal Seek with Loki!',
       },
       {
         tag: 'CLASSIFIED CLUE DETECTED',
         title: 'Clue #5: Reed’s Old Rival!',
         heroes: [{ id: 'shuri', mood: 'think', facing: 'right' }, { id: 'reed', mood: 'think', facing: 'left' }],
-        speaker: 'shuri', speakerName: 'Shuri',
-        text: 'Green cloak, Latverian magic, steel faceplate… Reed, it is your old college rival waiting behind the 100-Mark Final Exam doors!',
+        speaker: 'shuri', speakerName: 'Shuri & Reed Richards',
+        lines: [
+          { speaker: 'shuri', text: 'Green cloak, Latverian magic, steel faceplate… Reed, all five clues point to your old college rival!' },
+          { speaker: 'reed', text: 'I feared as much, Shuri. Recruit — grab the Pivot Stone and meet me at the 100-Mark Final Exam doors!' },
+        ],
+        text: 'All five clues point to Reed Richards\' old college rival waiting behind the 100-Mark Final Exam doors!',
       },
     ],
   };
@@ -247,8 +302,19 @@
               `).join('')}
             </div>
             <div class="story-dialogue-box">
-              <div class="story-speaker">${esc(sc.speakerName)}</div>
-              <p>${esc(sc.text.replace(/\{NAME\}/g, name))}</p>
+              ${Array.isArray(sc.lines) && sc.lines.length
+                ? sc.lines.map((ln) => {
+                    const hObj = global.HeroCast && HeroCast.HEROES && HeroCast.HEROES[ln.speaker];
+                    const hName = hObj ? hObj.name : sc.speakerName;
+                    return `
+                      <div class="story-line-row">
+                        <span class="story-line-badge" style="background:${hObj ? hObj.accent : '#1B6CE5'};">${esc(hName)}</span>
+                        <p>${esc(ln.text.replace(/\{NAME\}/g, name))}</p>
+                      </div>
+                    `;
+                  }).join('')
+                : `<div class="story-speaker">${esc(sc.speakerName)}</div>
+                   <p>${esc(sc.text.replace(/\{NAME\}/g, name))}</p>`}
               ${sc.askName ? `
                 <div class="story-name-row">
                   <label for="story-codename-inp">Your Hero Codename:</label>
@@ -441,8 +507,12 @@
           { id: 'doom', mood: 'idle', facing: 'left' },
         ],
         speaker: 'doom',
-        speakerName: 'Doctor Doom',
-        text: `AT LAST, RICHARDS — AND YOUR RECRUIT ${name}! I AM DOCTOR DOOM! Defeat my 100-Mark Final Exam if you dare! (Reed whispers: tap "Need Reed's Hint?" on any round for backup!)`,
+        speakerName: 'Doctor Doom & Reed Richards',
+        lines: [
+          { speaker: 'doom', text: `AT LAST, RICHARDS — AND YOUR RECRUIT ${name}! I AM DOCTOR DOOM! You think two days of Excel can defeat Latverian genius? Face my 100-Mark Final Exam!` },
+          { speaker: 'reed', text: `We have all 5 Infinity Data Stones, Victor! Recruit — tap "Need Reed's Hint?" on any round if you want backup. Let's win this!` },
+        ],
+        text: `AT LAST, RICHARDS — AND YOUR RECRUIT ${name}! I AM DOCTOR DOOM! Defeat my 100-Mark Final Exam if you dare!`,
         ctaNext: 'Face Doctor Doom →',
       },
     ];

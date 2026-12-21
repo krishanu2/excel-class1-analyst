@@ -73,8 +73,8 @@
 
     /* ---------- UNIT 1: Foundations & Data Hygiene ---------- */
     'u1-l1': {
-      title: 'Lock the Tax Jar!',
-      goal: '1) Tap the 10% Tax Jar to padlock it tight. 2) Pull the Copy-Down Lever so every toy gets the exact same tax!',
+      title: "Reed's Vault: Lock the Tax Shelf!",
+      goal: '1) Tap the 10% Tax Shelf (E1) to padlock it tight. 2) Pull the Copy-Down Lever so every Baxter supply item gets the exact same tax!',
       bridge: 'In Excel, that padlock is the $ sign in =$E$1 — it pins one cell so copying never slides away.',
       init: () => ({ locked: false, copied: false, done: false, warn: false, msg: 'First tap the Tax Jar (E1) to click the padlock shut!' }),
       act(st, a) {
@@ -114,15 +114,15 @@
     },
 
     'u1-l2': {
-      title: 'Scrub the Messy Labels!',
-      goal: 'Beep printed underscores instead of dashes. Tap each messy sticker to scrub IND_ into IND-!',
+      title: "Yelena's Cargo: Scrub the Messy Labels!",
+      goal: 'The mystery hacker jammed underscores into our Thunderbolts cargo tags! Tap each messy sticker to scrub IND_ into IND-!',
       bridge: 'In Excel, Find & Replace (or SUBSTITUTE) swaps every messy piece across 10,000 rows in one blink.',
       init: () => ({ fixed: [false, false, false], done: false, warn: false, msg: 'Tap all 3 messy stickers to scrub them clean!' }),
       act(st, a, idx) {
         if (a === 'scrub') {
           st.fixed[idx] = true;
           const cnt = st.fixed.filter(Boolean).length;
-          if (cnt === 3) { st.done = true; st.msg = 'Sparkly clean! All 3 toy codes now match IND-!'; sfx('coin'); }
+          if (cnt === 3) { st.done = true; st.msg = 'Yelena: "Sparkly clean! All 3 cargo codes now match IND-!"'; sfx('coin'); }
           else { st.msg = `${cnt} of 3 scrubbed! Keep going!`; sfx('snap'); }
         }
       },
@@ -142,8 +142,8 @@
     },
 
     'u1-l3': {
-      title: 'Load the Unique City Bus!',
-      goal: 'There are 6 toy orders, but only 3 unique cities. Tap each city name once to board the Delivery Bus (skip twins!).',
+      title: "Bucky's Radar: Board the Unique Cities!",
+      goal: 'There are 6 Quinjet supply drops, but only 3 unique cities. Tap each city name ONCE to clear Bucky\'s radar (skip twin copies!).',
       bridge: 'In Excel, Remove Duplicates (or UNIQUE) keeps one copy of every value so totals never double-count.',
       init: () => ({ boarded: [], done: false, warn: false, msg: 'Load Delhi, Mumbai, and Pune once each!' }),
       act(st, a, city) {

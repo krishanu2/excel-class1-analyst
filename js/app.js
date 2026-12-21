@@ -1,6 +1,6 @@
 /* =========================================================
    js/app.js
-   Beep's Excel Adventure — Interactive Storybook Experience
+   Avengers: Excel Initiative — Story-Mode Academy Engine
    Class 1–2 Friendly | Real Business Analyst Excel Engine
    ========================================================= */
 
@@ -139,10 +139,10 @@
 
   function checkReq(formula, must) {
     const t = String(formula || '').trim();
-    if (!t.startsWith('=')) return { ok: false, reason: 'Start with "=" to wake up Beep the Excel Robot!' };
+    if (!t.startsWith('=')) return { ok: false, reason: 'Start with "=" to wake up the HQ Excel Console!' };
     const up = t.toUpperCase();
     for (const m of must || []) {
-      if (!up.includes(m.toUpperCase())) return { ok: false, reason: `Use ${m} in your magic formula!` };
+      if (!up.includes(m.toUpperCase())) return { ok: false, reason: `Use ${m} in your hero formula!` };
     }
     return { ok: true };
   }
@@ -582,7 +582,9 @@
       if (bar) {
         bar.style.display = info.playing && info.line ? 'flex' : 'none';
         if (info.playing && info.line) {
-          bar.innerHTML = `<span><strong style="color:#F7B917;">${info.line.speaker === 'Leo' ? hero.name : 'Reed Richards'}:</strong> ${esc(info.line.text)}</span>`;
+          const spHero = HeroCast.HEROES && HeroCast.HEROES[info.line.speaker];
+          const spName = spHero ? spHero.name : 'Reed Richards';
+          bar.innerHTML = `<span><strong style="color:#F7B917;">${esc(spName)}:</strong> ${esc(info.line.text)}</span>`;
         }
       }
     });
@@ -624,12 +626,6 @@
       state.puzzleMsg = 'YAY! You snapped the magnets in exact order! +10 Bonus Coins!';
       state.xp += 10;
       if (global.HeroWalker && h) HeroWalker.react(h.id, 'cheer', 'Formula magnets locked in! +10 Coins!', true);
-      if (first && global.StoryMode && typeof StoryMode.playChapterClear === 'function') {
-        const unitObj = CurriculumData.UNITS.find((u) => u.number === lesson.unitNumber);
-        if (unitObj && unitObj.lessons.every((l) => state.completedLessons[l.id])) {
-          StoryMode.playChapterClear(lesson.unitNumber);
-        }
-      }
       saveState();
     } else {
       if (global.SoundFX) SoundFX.boop();
@@ -659,7 +655,7 @@
     if (global.SoundFX) SoundFX.snap();
     state.lessonSelectedCell = lesson.drill.targetCell;
     state.lessonGrid[lesson.drill.targetCell] = pz.correct.join('');
-    state.lessonFeedback = { ok: false, msg: 'Beep pasted your magnet formula! Now tap "Run Magic Formula!"' };
+    state.lessonFeedback = { ok: false, msg: 'Reed pasted your magnet formula! Now tap "Run Hero Formula!"' };
     render();
   }
 
@@ -694,7 +690,7 @@
       };
       if (global.HeroWalker && global.HeroCast) {
         const lh = HeroCast.getHeroForLesson(lesson.id);
-        HeroWalker.react(lh.id, 'cheer', 'BOOM! Mission cleared! Another clue toward unmasking the Final Exam Boss!', true);
+        HeroWalker.react(lh.id, 'cheer', lesson.victoryLine || 'BOOM! Mission cleared! Another clue toward unmasking the Final Exam Boss!', true);
       }
       if (first && global.StoryMode && typeof StoryMode.playChapterClear === 'function') {
         const unitObj = CurriculumData.UNITS.find((u) => u.number === lesson.unitNumber);
@@ -708,7 +704,7 @@
       if (global.SoundFX) SoundFX.boop();
       state.lessonFeedback = {
         ok: false,
-        msg: `Box ${lesson.drill.targetCell} says "${ExcelEngine.formatDisplay(actual)}", but Beep needs "${lesson.drill.expectedValue}". Tap Hint if you want a clue!`,
+        msg: `Box ${lesson.drill.targetCell} says "${ExcelEngine.formatDisplay(actual)}", but HQ needs "${lesson.drill.expectedValue}". Tap Need a Clue for help!`,
       };
       if (global.HeroWalker && global.HeroCast) {
         const lh = HeroCast.getHeroForLesson(lesson.id);
@@ -744,12 +740,33 @@
     let body = '';
     if (state.step === 1) {
       const cpaDone = global.CPAGames ? CPAGames.isCompleted(lesson.id) : true;
+      const scriptLines = Array.isArray(lesson.audio) ? lesson.audio : [];
       body = `
         ${bannerHtml}
-        <div class="ctrl-guide"><strong>HOW TO PLAY:</strong> Tap or slide the objects inside the toy box below &mdash; no typing needed!</div>
-        <div class="beep-dialogue" style="margin:14px 0;">
-          ${HeroCast.renderAvatar('reed', { size: 68, mood: cpaDone ? 'cheer' : 'idle' })}
-          <p><strong>Reed Richards:</strong> "${cpaDone ? `BAM! ${hero.name} says: Gadget mastered — now grab the Secret Hero Formula!` : lesson.analogy}"</p>
+        <div class="ctrl-guide"><strong>HOW TO PLAY:</strong> Read or hear the hero briefing below, then tap or slide the objects inside the gadget box &mdash; no typing needed!</div>
+        <div class="comic-script-card">
+          <div class="comic-script-head">
+            <span class="clue-tag">MISSION BRIEFING &bull; LIVE HERO COMMS</span>
+            <button class="btn btn-soft btn-sm" onclick="App.toggleVoice()">Hear Full Dialogue &rarr;</button>
+          </div>
+          <div class="comic-script-lines">
+            ${scriptLines.map((ln) => {
+              const sp = HeroCast.HEROES && HeroCast.HEROES[ln.speaker] ? HeroCast.HEROES[ln.speaker] : hero;
+              const isReed = sp.id === 'reed';
+              return `
+                <div class="comic-line ${isReed ? 'is-reed' : 'is-hero'}">
+                  ${HeroCast.renderAvatar(sp.id, { size: 46, mood: cpaDone ? 'cheer' : 'idle' })}
+                  <div class="comic-line-bubble">
+                    <span class="comic-line-who" style="color:${sp.accent};">${esc(sp.name)}</span>
+                    <p>"${esc(ln.text)}"</p>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="comic-analogy-bar">
+            <strong>Mission Tip:</strong> ${esc(cpaDone ? `${hero.name} says: Gadget mastered — now snap the Secret Hero Formula!` : lesson.analogy)}
+          </div>
         </div>
         ${global.CPAGames ? CPAGames.renderGame(lesson.id) : ''}
         <div class="stage-footer">
@@ -822,7 +839,7 @@
       const raw = state.lessonGrid[sel] !== undefined ? String(state.lessonGrid[sel]) : '';
       const cMood = state.lessonWon ? 'cheer' : (state.lessonFeedback && !state.lessonFeedback.ok ? 'think' : 'idle');
       const cLine = state.lessonWon
-        ? `MISSION ACCOMPLISHED! You proved you're ready for the Endgame!`
+        ? (lesson.victoryLine || `MISSION ACCOMPLISHED! You proved you're ready for the Endgame!`)
         : (state.lessonFeedback && !state.lessonFeedback.ok ? `Check my clue below and fire again!` : lesson.drill.prompt);
       body = `
         ${bannerHtml}

@@ -81,7 +81,8 @@
           title: 'Cell Addresses & The $ Padlock',
           timestamp: '01:54',
           ytSeconds: 114,
-          analogy: 'Think of Excel like a giant chocolate box! Every square has a secret address: Column Letter + Row Number (like B2). When you copy a formula down, Excel slides the address like walking down stairs. Putting a $ sign ($B$1) puts a PADLOCK on that box so it NEVER moves!',
+          analogy: 'Reed Richards shows you the Baxter Vault supply sheet: every cell has a secret coordinate like B2 (Column B, Row 2). When you copy a formula down, Excel slides the box like walking down stairs. Put $ padlocks ($E$1) on the Tax Rate shelf so it NEVER slides off into an empty cell!',
+          victoryLine: 'Reed Richards: "Brilliant! Every Vault row stayed locked onto $E$1 — not a single emerald spark broke our math!"',
           analystWhy: 'Every financial model and tax/discount sheet breaks if you forget the $ padlock. Analysts lock tax rates, currency rates, and lookup tables so 10,000 rows calculate accurately in 1 second.',
           formula: '=B2*$E$1',
           anatomy: [
@@ -96,10 +97,10 @@
             { blocks: [{ label: '=B2*$E$1 (Locked!)', state: 'highlight' }, { arrow: true }, { label: 'Copy down -> =B3*$E$1', state: 'highlight' }, { arrow: true }, { label: 'Always accurate!', state: 'highlight' }], caption: 'WITH $E$1, B2 slides cleanly to B3 while E1 stays locked tight!' },
           ],
           audio: [
-            { speaker: 'Leo', text: 'Ms. Maya, why do analysts put weird dollar signs inside Excel formulas? Is it about money?' },
-            { speaker: 'Maya', text: 'Haha great guess Leo! The dollar sign is actually a PADLOCK. Imagine a teacher writing the bonus number 10 on the whiteboard.' },
-            { speaker: 'Leo', text: 'Every kid in class has to look at that exact same spot on the whiteboard!' },
-            { speaker: 'Maya', text: 'Exactly! Without dollar signs, Excel moves down one row every time you drag a formula. Put dollar signs like $E$1, and every single row stays glued to that one whiteboard cell.' },
+            { speaker: 'sam', text: 'Reed, I dragged the Tax formula down our Quinjet supply sheet and every row after Row 2 turned into zero!' },
+            { speaker: 'reed', text: 'Classic sabotage, Sam. Whoever left those emerald sparks removed the dollar-sign padlocks from E1.' },
+            { speaker: 'sam', text: 'Dollar signs? We are not paying rent — why do we need dollar signs inside a formula?' },
+            { speaker: 'reed', text: 'Think of $E$1 as a magnetic padlock! Without it, Excel slides down to empty E2. Lock it with $E$1 and every row stays glued to our 10% Tax shelf!' },
           ],
           drill: {
             prompt: 'Calculate Tax for Order 1 in cell C2 by multiplying Price (B2) by the LOCKED Tax Rate in E1. Use $E$1!',
@@ -123,7 +124,8 @@
           title: 'Clean Messy Tables: Split, Freeze & Transpose',
           timestamp: '10:38',
           ytSeconds: 638,
-          analogy: 'Imagine someone dumped "Apple-50" glued together in one toy box. Text-to-Columns is a pair of scissors that cuts at the dash "-"! Freeze Panes pins the top title row like magnets on a fridge so you never forget which column is which while scrolling. Transpose flips a tall bookshelf sideways into a wide bench.',
+          analogy: 'Yelena intercepts a messy cargo file where someone jammed ugly underscores into every region code ("IND_WEST"). Text-to-Columns slices glued words apart, Freeze Panes pins the top headers so you never get lost scrolling, and SUBSTITUTE swaps every bad symbol in one shot!',
+          victoryLine: 'Yelena Belova: "Clean code, zero underscores. Almost as neat as the pockets on my vest!"',
           analystWhy: '70% of a Business Analyst\'s week is cleaning ugly CSV exports from CRMs. Knowing Text-to-Columns, Find/Replace (Ctrl+H), Freeze Panes, and Transpose saves hours before writing a single formula.',
           formula: '=SUBSTITUTE(A2, "-", " ")',
           anatomy: [
@@ -138,10 +140,10 @@
             { blocks: [{ label: 'Old: "IND_North"', state: 'dim' }, { arrow: true }, { label: 'SUBSTITUTE("_", "-")' }, { arrow: true }, { label: '"IND-North"', state: 'highlight' }], caption: 'SUBSTITUTE cleans ugly symbols automatically without manual editing!' },
           ],
           audio: [
-            { speaker: 'Leo', text: 'Why can\'t I just fix typos by hand? It only takes a second!' },
-            { speaker: 'Maya', text: 'For 3 rows, sure! What if your boss sends a file with 40,000 customer rows where "Mumbai" is spelled with underscores like "MUM_IND"?' },
-            { speaker: 'Leo', text: 'Whoa, my fingers would fall off! So Find & Replace or SUBSTITUTE fixes all 40,000 at once?' },
-            { speaker: 'Maya', text: 'Spot on! Real analysts NEVER edit cells one by one. Use Text-to-Columns, Find & Replace, Freeze Panes, and SUBSTITUTE.' },
+            { speaker: 'yelena', text: 'Ugh, Reed! Someone corrupted 40,000 supply codes with ugly underscores like IND_WEST. Do I have to retype every single one by hand?' },
+            { speaker: 'reed', text: 'Never by hand, Yelena! Real analysts use SUBSTITUTE or Ctrl+H Find and Replace to fix all 40,000 rows in one blink.' },
+            { speaker: 'yelena', text: 'Oh, I like that. Like my tactical vest — one pocket for Text-to-Columns, one for Freeze Panes, and one for SUBSTITUTE!' },
+            { speaker: 'reed', text: 'Exactly right. Swap the underscore for a clean dash in B2 and the whole Thunderbolts cargo sheet snaps back into shape.' },
           ],
           drill: {
             prompt: 'Clean the messy region code in A2 ("IND_WEST") into "IND-WEST" in cell B2 using =SUBSTITUTE(A2, "_", "-").',
@@ -165,7 +167,8 @@
           title: 'Kill Duplicates & The UNIQUE Function',
           timestamp: '18:07',
           ytSeconds: 1087,
-          analogy: 'Suppose Leo writes his name 3 times on the pizza sign-up sheet to get 3 pizzas! Remove Duplicates erases extra copies permanently. The UNIQUE() function is even smarter — it leaves the original sheet untouched and prints a fresh clean guest list where every name appears ONCE!',
+          analogy: 'Bucky spots cloned radar pings on the Helicarrier log — Delhi shows up three times and Mumbai twice! Remove Duplicates deletes copies forever, while UNIQUE() is even smarter: it keeps the raw mission log untouched and spills a spotless list where every city appears ONCE!',
+          victoryLine: 'Bucky Barnes: "Six radar pings, three real cities. Zero double-counts on my watch."',
           analystWhy: 'Double-counted orders inflate revenue and get analysts fired. Counting how many DISTINCT customers bought this month (using UNIQUE + COUNTA) is a daily BA KPI.',
           formula: '=COUNTA(UNIQUE(A2:A7))',
           anatomy: [
@@ -179,10 +182,10 @@
             { blocks: [{ label: 'COUNTA(UNIQUE(...))' }, { arrow: true }, { label: '3 Unique Customers', state: 'highlight' }], caption: 'Wrap UNIQUE inside COUNTA to get your exact Unique Customer KPI!' },
           ],
           audio: [
-            { speaker: 'Leo', text: 'If Ana bought 2 toys, is she 2 customers or 1 customer?' },
-            { speaker: 'Maya', text: 'Two ORDERS, but ONE unique customer! Bosses always ask for both numbers.' },
-            { speaker: 'Leo', text: 'And if I use the Remove Duplicates button, doesn\'t it delete her second order?' },
-            { speaker: 'Maya', text: 'YES! That\'s why analysts love the UNIQUE formula — it never deletes raw orders; it just builds a clean distinct list on the side.' },
+            { speaker: 'bucky', text: 'Reed, our radar shows six supply drops, but Delhi is listed three times. Did we hit six cities or three?' },
+            { speaker: 'reed', text: 'Six drops, Bucky, but only three distinct cities! If we click Remove Duplicates, we would erase real shipment rows.' },
+            { speaker: 'bucky', text: 'So we wrap UNIQUE inside COUNTA instead? That keeps the raw log safe and gives us the exact city count.' },
+            { speaker: 'reed', text: 'Spot on, Sergeant. One formula, zero erased evidence.' },
           ],
           drill: {
             prompt: 'In cell D2, count how many UNIQUE cities appear in A2:A7 using =COUNTA(UNIQUE(A2:A7)).',
@@ -209,7 +212,8 @@
           title: 'Data Validation & Drop-Down Guardrails',
           timestamp: '3:48:08',
           ytSeconds: 13688,
-          analogy: 'Data Validation is a friendly bouncer at the door of a cell! If the cell only allows "North, South, East, West", and someone tries to type "Nroth" by mistake, the bouncer says "Nope! Pick from the drop-down list!"',
+          analogy: 'Sue Storm projects an invisible force-field around every input cell! Data Validation blocks messy typos and impossible numbers (like Age 15 or Age 72 when the recruit gate requires 18–65) BEFORE bad data can ever sneak into Avengers HQ!',
+          victoryLine: 'Sue Storm: "Force-field holding! Only valid recruits pass through our Baxter gate — and Chapter 1 is secured!"',
           analystWhy: 'Bad input breaks Pivot Tables and SUMIFS ("North " vs "North" vs "Nroth"). Analysts pair UNIQUE() with Data Validation drop-downs to make foolproof input templates and interactive dashboards.',
           formula: 'Data -> Data Validation -> List -> =$A$2:$A$5',
           anatomy: [
@@ -223,10 +227,10 @@
             { blocks: [{ label: '100% Clean Inputs', state: 'highlight' }, { arrow: true }, { label: 'Zero Broken SUMIFS!', state: 'highlight' }], caption: 'Prevention beats cleaning! Clean inputs keep every downstream report accurate.' },
           ],
           audio: [
-            { speaker: 'Leo', text: 'Why do we need a bouncer for an Excel cell?' },
-            { speaker: 'Maya', text: 'Because humans make typos! If 10 sales reps type "East", "east ", and "Est", Excel thinks those are THREE different regions.' },
-            { speaker: 'Leo', text: 'Oh! So a drop-down list forces everyone to pick the exact same spelling!' },
-            { speaker: 'Maya', text: '100%! And you can even set number rules — like Age must be between 18 and 65 — so nobody accidentally types Age 999.' },
+            { speaker: 'sue', text: 'Reed, someone tried to sneak a 15-year-old and a typo city into our recruit database! My force-field stopped them just in time.' },
+            { speaker: 'reed', text: 'That is exactly what Data Validation does in Excel, Sue — an invisible shield on the cell itself.' },
+            { speaker: 'sue', text: 'So if we test both Age >= 18 AND Age <= 65 inside an IF rule, every entry gets checked automatically?' },
+            { speaker: 'reed', text: '100%. Clean rules at the door mean zero broken reports downstream!' },
           ],
           drill: {
             prompt: 'Simulate a validation check! In cell C2, write =IF(AND(B2>=18, B2<=65), "Valid", "Invalid") to test if the age in B2 passes the 18–65 guardrail.',
@@ -261,7 +265,8 @@
           title: 'Text Surgery: LEFT, RIGHT, MID, TRIM & LEN',
           timestamp: '32:30',
           ytSeconds: 1950,
-          analogy: 'Imagine a train with letter cars: "SKU-2026-IND". LEFT(cell, 3) grabs the first 3 cars ("SKU"). RIGHT(cell, 3) grabs the last 3 cars ("IND"). MID(cell, 5, 4) jumps to car #5 and grabs 4 cars ("2026"). TRIM is a vacuum cleaner that sucks away invisible extra spaces!',
+          analogy: 'Human Torch spots a speeding cargo train of codes: "SKU-2026-IND". LEFT(cell, 3) slices the front 3 letters ("SKU"), MID(cell, 5, 4) grabs the middle 4 ("2026"), and RIGHT(cell, 3) blazes off the last 3 ("IND")! TRIM blasts away sneaky invisible spaces!',
+          victoryLine: 'Human Torch: "Flame on! Sliced that IND code right off the end — wait till Reed sees that!"',
           analystWhy: 'Product codes, order IDs, and emails hide valuable business dimensions (Country, Year, Category). Text surgery extracts them instantly so you can group and analyze them.',
           formula: '=MID(A2, 5, 4)',
           anatomy: [
@@ -276,10 +281,10 @@
             { blocks: [{ label: 'S K U' }, { label: '-' }, { label: '2 0 2 6' }, { label: '-' }, { label: 'I N D', state: 'highlight' }], caption: 'RIGHT("SKU-2026-IND", 3) grabs the last 3 letters -> "IND"!' },
           ],
           audio: [
-            { speaker: 'Leo', text: 'Why is TRIM such a big deal? Spaces are invisible!' },
-            { speaker: 'Maya', text: 'THAT is the exact trap! To human eyes, "Delhi" and "Delhi " look identical. To Excel, they are totally different words, so VLOOKUP fails!' },
-            { speaker: 'Leo', text: 'Sneaky invisible spaces! So TRIM vacuums them up, and LEFT, MID, RIGHT slice out pieces of codes?' },
-            { speaker: 'Maya', text: 'You nailed it! You can slice out the country code "IND" from 10,000 SKUs in two seconds.' },
+            { speaker: 'torch', text: 'Flame on! Hey Reed, our mystery hacker hid the country code at the very tail of "SKU-2026-IND" — and added invisible spaces!' },
+            { speaker: 'reed', text: 'Careful, Johnny — to Excel, "IND" and "IND " with a hidden space are completely different words. That is why TRIM is essential.' },
+            { speaker: 'torch', text: 'Got it: TRIM melts the sneaky spaces, and RIGHT(A2, 3) slices the last three letters straight off the end!' },
+            { speaker: 'reed', text: 'Fast and precise, Johnny. Show our recruit how to pull "IND" in two seconds flat.' },
           ],
           drill: {
             prompt: 'Extract the 3-letter country code ("IND") from the end of cell A2 ("SKU-2026-IND") into cell B2 using RIGHT.',
@@ -303,7 +308,8 @@
           title: 'Glue & Standardize: TEXTJOIN, CONCAT, UPPER/LOWER',
           timestamp: '41:36',
           ytSeconds: 2496,
-          analogy: 'If Text Surgery is scissors, TEXTJOIN is smart glue! Give it a sticker (like "-" or ", ") and it sticks whole ranges of cells together—and even skips empty boxes automatically. UPPER/LOWER/PROPER are uniform machines that make messy text neat.',
+          analogy: 'Human Torch fused two broken badge halves back together! If Text Surgery is flame scissors, TEXTJOIN is smart cosmic glue: give it a separator like "-" and it welds whole ranges together ("North-Laptop") while skipping empty cells automatically!',
+          victoryLine: 'Human Torch: "BOOM! Welded North-Laptop without a single blank glitch — Reed, give me a high five!"',
           analystWhy: 'Analysts build composite lookup keys (like "North-Laptop") to match across tables using multi-criteria lookups, and clean messy customer names before reporting.',
           formula: '=TEXTJOIN("-", TRUE, A2:B2)',
           anatomy: [
@@ -316,9 +322,10 @@
             { blocks: [{ label: 'TEXTJOIN("-", TRUE, A2:B2)', state: 'highlight' }, { arrow: true }, { label: '"North-Laptop"', state: 'highlight' }], caption: 'TEXTJOIN puts "-" neatly between every non-blank cell!' },
           ],
           audio: [
-            { speaker: 'Leo', text: 'Isn\'t CONCAT the same as TEXTJOIN?' },
-            { speaker: 'Maya', text: 'CONCAT glues words together with NO separator — so "North" and "Laptop" become "NorthLaptop". TEXTJOIN lets you pick the glue, like a dash or comma, AND skips blanks!' },
-            { speaker: 'Leo', text: 'TEXTJOIN is definitely the cooler superhero!' },
+            { speaker: 'torch', text: 'Hey Reed, why use TEXTJOIN when CONCAT already glues words together?' },
+            { speaker: 'reed', text: 'Watch what happens if you use CONCAT on "North" and "Laptop", Johnny — it smashes them into "NorthLaptop" with no dash!' },
+            { speaker: 'torch', text: 'Ohhh! TEXTJOIN lets me pick "-" as the glue AND skips blank cells if TRUE is turned on!' },
+            { speaker: 'reed', text: 'Precisely. One dash-welded key and our lookup radar locks right onto it.' },
           ],
           drill: {
             prompt: 'Build a composite key in C2 by joining A2 ("North") and B2 ("Laptop") with a dash "-" using =TEXTJOIN("-", TRUE, A2:B2).',
@@ -342,7 +349,8 @@
           title: 'Core KPI Math: SUM, AVERAGE, MAX, MIN, COUNT',
           timestamp: '49:48',
           ytSeconds: 2988,
-          analogy: 'Five playground helpers: SUM pours every coin into one giant pile. AVERAGE shares the pile equally among every kid. MAX finds the tallest kid in class. MIN finds the shortest. COUNT counts ONLY boxes with numbers inside!',
+          analogy: 'Thor brings five Asgardian power tools to the treasury table: SUM pours every gold coin into one giant vault, AVERAGE shares the coins equally across every tower, MAX finds the biggest order, MIN finds the smallest, and COUNT counts ONLY cells with real numbers!',
+          victoryLine: 'Thor: "BY ODIN! An exact Average of 200 coins — worthy of Asgard itself! Bring me another spreadsheet!"',
           analystWhy: 'Every executive dashboard starts with these 5 KPIs: Total Revenue (SUM), Average Order Value (AVERAGE), Peak Day (MAX), Worst Day (MIN), and Order Count (COUNT).',
           formula: '=AVERAGE(B2:B6)',
           anatomy: [
@@ -356,8 +364,10 @@
             { blocks: [{ label: 'SUM = 1000', state: 'highlight' }, { label: 'AVG = 250', state: 'highlight' }, { label: 'MAX = 400' }, { label: 'MIN = 100' }], caption: 'One range powers all executive headline KPIs instantly!' },
           ],
           audio: [
-            { speaker: 'Leo', text: 'What happens if one cell has the word "Pending" instead of a number?' },
-            { speaker: 'Maya', text: 'Great analyst question! SUM and AVERAGE ignore text, and COUNT skips it too — COUNT only counts real numbers. If you want to count text orders, use COUNTA!' },
+            { speaker: 'thor', text: 'Reed! One of our Bifrost supply crates says "Pending" instead of a gold number. Will AVERAGE strike it with lightning?' },
+            { speaker: 'reed', text: 'Not at all, Thor! SUM, AVERAGE, and COUNT politely skip text cells and calculate only the real numbers.' },
+            { speaker: 'thor', text: 'And if I wish to count EVERY crate — words and numbers alike?' },
+            { speaker: 'reed', text: 'Then summon COUNTA! Right now, let us find the fair Average Order Value across B2:B6.' },
           ],
           drill: {
             prompt: 'Calculate the Average Order Value (AOV) across B2:B6 in cell D2 using =AVERAGE(B2:B6).',
@@ -383,7 +393,8 @@
           title: 'Business Date Math: YEAR, MONTH, DATEDIF & NETWORKDAYS',
           timestamp: '2:35:08',
           ytSeconds: 9308,
-          analogy: 'To Excel, dates are just secret day-counter numbers! That means you can subtract two dates to find how many days a package took to arrive. NETWORKDAYS is a smart calendar that automatically skips Saturdays and Sundays!',
+          analogy: 'Sam Wilson tracks Redwing cargo flights across the globe! To Excel, dates are secret day-counter numbers — so DATEDIF(start, end, "D") counts exact calendar days in flight, while NETWORKDAYS skips Saturdays and Sundays automatically!',
+          victoryLine: 'Sam Wilson: "Eight days flat from launch to touchdown! On your left — Chapter 2 is cleared!"',
           analystWhy: 'Analysts constantly track Delivery SLA (days to ship), Customer Tenure (DATEDIF), Month-End billing deadlines (EOMONTH), and Working Days (NETWORKDAYS).',
           formula: '=NETWORKDAYS(A2, B2)',
           anatomy: [
@@ -397,8 +408,10 @@
             { blocks: [{ label: 'DATEDIF = 7 days' }, { arrow: true }, { label: 'NETWORKDAYS = 6 workdays', state: 'highlight' }], caption: 'NETWORKDAYS skips the weekend automatically for fair SLA tracking!' },
           ],
           audio: [
-            { speaker: 'Leo', text: 'Why do companies care about NETWORKDAYS instead of just counting all days?' },
-            { speaker: 'Maya', text: 'Because warehouses and banks are closed on weekends! If a customer orders Friday night and gets it Monday, that\'s only 2 business days, not a late delivery.' },
+            { speaker: 'sam', text: 'Reed, a shipment left Friday night and landed Monday morning. Our rival is claiming it was late!' },
+            { speaker: 'reed', text: 'Check it with NETWORKDAYS, Sam! Warehouses are closed Saturday and Sunday, so that is only two business days.' },
+            { speaker: 'sam', text: 'Smart! And when I need total calendar days between Order Date and Delivery Date?' },
+            { speaker: 'reed', text: 'Fire =DATEDIF(A2, B2, "D") with "D" in quotes — instant flight duration!' },
           ],
           drill: {
             prompt: 'Calculate the number of calendar days between Order Date (A2) and Delivery Date (B2) in cell C2 using =DATEDIF(A2, B2, "D").',
@@ -433,7 +446,8 @@
           title: 'Smart Math: COUNTIF, SUMIF & Analyst Upgrade SUMIFS',
           timestamp: '54:33',
           ytSeconds: 3273,
-          analogy: 'Imagine a piggy bank sorter robot! SUM adds EVERY coin. SUMIF only adds coins that match ONE secret rule ("Only North region!"). SUMIFS is the super-robot that checks MANY rules at once ("Only North region AND only Snacks!").',
+          analogy: 'Loki guides the golden strands of the TVA Logic Loom! SUM adds EVERY branch at once, SUMIF checks ONE rule, and SUMIFS is the multiverse upgrade — it totals ONLY rows that match BOTH "North" AND "Snacks" at the exact same time!',
+          victoryLine: 'Loki: "1,200 North Snacks tallied — for all timelines, always! Even I am impressed, recruit."',
           analystWhy: 'SUMIFS and COUNTIFS are the #1 most used formulas on Business Analyst desks. Every monthly P&L and KPI scorecard runs on multi-condition SUMIFS.',
           formula: '=SUMIFS(C2:C7, A2:A7, "North", B2:B7, "Snacks")',
           anatomy: [
@@ -446,8 +460,10 @@
             { blocks: [{ label: '500 + 700', state: 'highlight' }, { arrow: true }, { label: '1200', state: 'highlight' }], caption: 'Only matching rows enter the sum bucket -> 1,200!' },
           ],
           audio: [
-            { speaker: 'Leo', text: 'Wait — why does SUMIF put the sum column at the END, while SUMIFS puts it at the BEGINNING?' },
-            { speaker: 'Maya', text: 'Awesome catch! Because SUMIFS lets you keep adding rule pairs forever (2 rules, 5 rules, 10 rules), Excel puts the sum column FIRST so you never get lost. Pro tip: just use SUMIFS even for 1 rule!' },
+            { speaker: 'loki', text: 'A curious trick, Richards — why does SUMIF hide the money column at the end, while SUMIFS puts it right at the front?' },
+            { speaker: 'reed', text: 'Because SUMIFS can check two, five, or twenty timeline rules in a row, Loki! Putting the Sum column FIRST keeps it anchored.' },
+            { speaker: 'loki', text: 'Glorious purpose! Sum range first, then Region = "North", then Category = "Snacks".' },
+            { speaker: 'reed', text: 'And notice that glowing Latverian trace in the Loom — finish this formula and we trace it deeper!' },
           ],
           drill: {
             prompt: 'In cell E2, calculate TOTAL Sales (C2:C7) where Region (A2:A7) is "North" AND Category (B2:B7) is "Snacks" using SUMIFS.',
@@ -474,7 +490,8 @@
           title: 'Dynamic Filtering & Sorting: SORT & FILTER',
           timestamp: '1:22:16',
           ytSeconds: 4936,
-          analogy: 'Old Excel filters make you click buttons over and over whenever new sales arrive. Dynamic SORT and FILTER formulas are self-updating magic mirrors — add a new top customer and the leaderboard re-sorts itself automatically!',
+          analogy: 'Thor wants the mightiest warriors ranked at the top of the Asgardian board automatically! Dynamic SORT and FILTER formulas are live enchanted mirrors — pass -1 for descending and the highest sales leap straight to #1 whenever new data arrives!',
+          victoryLine: 'Thor: "900, 700, 400, 250! The champions stand in thunderous order!"',
           analystWhy: 'Analysts build dynamic Top-5 product lists and exception reports ("Show all overdue invoices > 30 days") that refresh automatically with zero manual clicking.',
           formula: '=SORT(A2:A5, 1, -1)',
           anatomy: [
@@ -486,8 +503,9 @@
             { blocks: [{ label: 'SORT(B2:B5, 1, -1)', state: 'highlight' }, { arrow: true }, { label: '900, 700, 400, 250', state: 'highlight' }], caption: '-1 sorts highest to lowest automatically!' },
           ],
           audio: [
-            { speaker: 'Leo', text: 'Why is -1 used for biggest-to-smallest?' },
-            { speaker: 'Maya', text: 'Think of a rocket countdown: +1 goes UP (1, 2, 3) and -1 counts DOWN (900, 700, 400)!' },
+            { speaker: 'thor', text: 'Reed! Why must I type minus one (-1) to put the MIGHTIEST hero at the top of the scoreboard?' },
+            { speaker: 'reed', text: 'Picture a Quinjet countdown, Thor: +1 climbs UP from smallest to biggest, and -1 counts DOWN from 900 to 250!' },
+            { speaker: 'thor', text: 'Ha! Counting down like thunderbolts from the sky! =SORT(B2:B5, 1, -1) it is!' },
           ],
           drill: {
             prompt: 'In cell D2, sort the sales numbers in B2:B5 from HIGHEST to LOWEST using =SORT(B2:B5, 1, -1).',
@@ -512,7 +530,8 @@
           title: 'Robot Decisions: IF, AND, OR & IFS',
           timestamp: '1:44:22',
           ytSeconds: 6262,
-          analogy: 'IF is a traffic light! "IF it is raining, take an umbrella, ELSE wear sunglasses." AND is a strict guard ("You need BOTH a ticket AND a parent!"). OR is a friendly guard ("Bring a bus pass OR a student ID!"). IFS handles 3+ levels cleanly without messy nested brackets!',
+          analogy: 'Sue Storm installs a dual-key security shield at the Baxter Building! IF is a two-way gate, AND requires BOTH keys to pass (Sales >= 500 AND Returns <= 2), OR opens if either key works, and IFS checks a whole ladder of tiers cleanly!',
+          victoryLine: 'Sue Storm: "Both shield locks verified! Bonus granted — zero sloppy loopholes!"',
           analystWhy: 'Sales commissions, customer tiers (Gold/Silver/Bronze), SLA Breach flags, and Risk Scoring all run on IF, AND, OR, and IFS.',
           formula: '=IFS(B2>=90,"Gold", B2>=70,"Silver", TRUE,"Bronze")',
           anatomy: [
@@ -526,8 +545,10 @@
             { blocks: [{ label: 'Score = 82' }, { arrow: true }, { label: '>=70? YES!', state: 'highlight' }, { arrow: true }, { label: '"Silver"', state: 'highlight' }], caption: 'Condition 2 is TRUE -> stops immediately and outputs "Silver"!' },
           ],
           audio: [
-            { speaker: 'Leo', text: 'Why put TRUE at the end of IFS?' },
-            { speaker: 'Maya', text: 'Think of TRUE as saying "For everybody else who didn\'t match above!" Without that safety net, IFS throws an ugly #N/A error.' },
+            { speaker: 'sue', text: 'Reed, our bonus shield needs TWO checks at once: Sales at least 500 AND Returns at most 2.' },
+            { speaker: 'reed', text: 'Wrap both rules inside AND(B2>=500, A2<=2), Sue, and hand that to IF so it prints "Bonus" or "No Bonus".' },
+            { speaker: 'sue', text: 'And when we use IFS for Gold, Silver, and Bronze tiers, why do we put TRUE at the very end?' },
+            { speaker: 'reed', text: 'TRUE is your invisible safety net for everyone else — without it, IFS throws a sharp #N/A error!' },
           ],
           drill: {
             prompt: 'In cell C2, award "Bonus" if Sales (B2) >= 500 AND Returns (A2) <= 2, otherwise "No Bonus". Use =IF(AND(B2>=500, A2<=2), "Bonus", "No Bonus").',
@@ -551,7 +572,8 @@
           title: 'Error Hunting & IFERROR Armor',
           timestamp: '3:00:05',
           ytSeconds: 10805,
-          analogy: 'Excel errors are NOT scary — they are just clues! #DIV/0! = "You tried to split 10 cookies among 0 kids!" #N/A = "Not Available — I searched and couldn\'t find it!" #NAME? = "You misspelled a formula name!" #VALUE! = "You tried to add a number + a word!" IFERROR is a soft pillow that catches any crash and prints 0 or "Not Found".',
+          analogy: 'The Thing leaps in to smash a raging #DIV/0! monster! Excel errors are just hero clues: #DIV/0! means dividing by zero, #N/A means not found, #NAME? means a formula typo. IFERROR is Ben Grimm\'s rock-solid cushion that catches the crash and returns a clean 0!',
+          victoryLine: 'The Thing: "IT\'S CLOBBERIN\' TIME! We flattened that #DIV/0! crash into a spotless zero — Chapter 3 is ours!"',
           analystWhy: 'A single #DIV/0! or #N/A breaks an entire executive SUM() total! Senior analysts wrap division and lookups in IFERROR so reports NEVER break in front of the CEO.',
           formula: '=IFERROR(A2/B2, 0)',
           anatomy: [
@@ -565,8 +587,10 @@
             { blocks: [{ label: 'IFERROR(500/0, 0)', state: 'highlight' }, { arrow: true }, { label: '0 (Safe!)', state: 'highlight' }], caption: 'IFERROR catches the crash and puts a clean 0 so totals keep working!' },
           ],
           audio: [
-            { speaker: 'Leo', text: 'If I put IFERROR everywhere, won\'t I hide real bugs?' },
-            { speaker: 'Maya', text: 'Spoken like a TRUE senior analyst! Only use IFERROR when you EXPECT zero denominators or missing lookups—and return a clear label like 0 or "New SKU", never hide formula typos!' },
+            { speaker: 'thing', text: 'Hey Stretch! Row 2 has zero units sold, and this #DIV/0! ugliness just blew up our whole dashboard!' },
+            { speaker: 'reed', text: 'Easy, Ben — wrap A2/B2 inside =IFERROR(A2/B2, 0). When the denominator is zero, it lands softly on 0.' },
+            { speaker: 'thing', text: 'Wait a second — if I slap IFERROR on everything, won\'t I accidentally hide my own typos?' },
+            { speaker: 'reed', text: 'Spoken like a true senior analyst, Ben! Only use IFERROR where zeros or missing IDs are expected — never to cover up broken formulas.' },
           ],
           drill: {
             prompt: 'Row 2 has 0 units sold, so A2/B2 crashes with #DIV/0!. Fix cell C2 using =IFERROR(A2/B2, 0).',
@@ -601,7 +625,8 @@
           title: 'VLOOKUP & The Golden FALSE Rule',
           timestamp: '2:03:16',
           ytSeconds: 7396,
-          analogy: 'Imagine a restaurant menu! You look DOWN the left column for "Pizza", then slide your finger RIGHT to column #2 to read its price "$12". Always put FALSE (or 0) at the end so the waiter gives you an EXACT match—never "close enough"!',
+          analogy: 'Cyclops locks his ruby optic visor onto Column 1 of the X-Mansion gear catalog! VLOOKUP scans straight DOWN Column 1 until it hits "P103", then slides RIGHT to Column 3 to beam back its exact price (320). Always pass FALSE at the end for an exact tactical lock!',
+          victoryLine: 'Cyclops: "Target P103 locked — price 320 confirmed! Optic precision every single time."',
           analystWhy: 'Thousands of legacy company spreadsheets still use VLOOKUP. You MUST be able to read, debug, and fix VLOOKUP (especially catching missing FALSE arguments and unlocked table ranges!).',
           formula: '=VLOOKUP(E2, $A$2:$C$5, 3, FALSE)',
           anatomy: [
@@ -615,8 +640,10 @@
             { blocks: [{ label: 'P102 (Col 1)' }, { arrow: true }, { label: 'Mouse (Col 2)' }, { arrow: true }, { label: '45 (Col 3)', state: 'highlight' }], caption: 'Slides RIGHT to Column 3 and returns 45!' },
           ],
           audio: [
-            { speaker: 'Leo', text: 'What is VLOOKUP\'s biggest weakness?' },
-            { speaker: 'Maya', text: 'Two huge ones! First, VLOOKUP can ONLY look to the RIGHT—it is blind to the left! Second, if someone inserts a new column, your hard-coded number 3 breaks. That\'s why we\'ll learn XLOOKUP right after!' },
+            { speaker: 'cyclops', text: 'Reed, my optic beam locked onto P103 using VLOOKUP, but why does Shuri keep warning us about its blind spot?' },
+            { speaker: 'reed', text: 'Two blind spots, Scott! VLOOKUP can ONLY scan to the RIGHT — never left — and inserting a new column breaks your hard-coded column number 3.' },
+            { speaker: 'cyclops', text: 'Understood. Still, half the legacy briefings in our archives run on VLOOKUP, so every recruit must know the FALSE exact-match rule.' },
+            { speaker: 'reed', text: 'Exactly. Lock the table with $A$2:$C$5, slide to column 3, and pass FALSE!' },
           ],
           drill: {
             prompt: 'Look up the Price (Column 3) of Product ID "P103" (in E2) from table A2:C5 into cell F2 using =VLOOKUP(E2, $A$2:$C$5, 3, FALSE).',
@@ -641,7 +668,8 @@
           title: 'HLOOKUP for Horizontal Rate Tables',
           timestamp: '2:10:04',
           ytSeconds: 7804,
-          analogy: 'VLOOKUP walks Vertical (down). HLOOKUP walks Horizontal (sideways across the top row) like reading months Jan, Feb, Mar across a wall calendar, then drops DOWN to row 2 to read the target!',
+          analogy: 'Yelena spreads a wide horizontal mission calendar across the Thunderbolts briefing table (Q1, Q2, Q3, Q4 across Row 1). While VLOOKUP walks Vertical (down), HLOOKUP glides Horizontal (sideways across Row 1) until it hits "Q3", then drops DOWN to Row 2!',
+          victoryLine: 'Yelena Belova: "Q3 target 15,000 locked in! Sideways scan, zero drama."',
           analystWhy: 'Finance budgets and quarterly discount schedules are often laid out horizontally (Q1, Q2, Q3, Q4 across Row 1). HLOOKUP (or XLOOKUP) pulls values cleanly from horizontal tables.',
           formula: '=HLOOKUP(B5, $B$1:$E$2, 2, FALSE)',
           anatomy: [
@@ -655,8 +683,10 @@
             { blocks: [{ label: 'Q3' }, { arrow: true }, { label: 'Drop to Row 2: 18%', state: 'highlight' }], caption: 'Drops down to Row 2 and grabs Q3\'s discount target!' },
           ],
           audio: [
-            { speaker: 'Leo', text: 'So V is for Vertical and H is for Horizontal!' },
-            { speaker: 'Maya', text: 'Super easy to remember! And wait till the next lesson — XLOOKUP replaces BOTH VLOOKUP and HLOOKUP with one cleaner tool.' },
+            { speaker: 'yelena', text: 'Okay, easy to remember: V is for Vertical, H is for Horizontal. Who even lays out Q1 to Q4 sideways like this?' },
+            { speaker: 'reed', text: 'Finance directors everywhere, Yelena! Quarterly budgets almost always run left-to-right across Row 1.' },
+            { speaker: 'yelena', text: 'So HLOOKUP glides across $B$1:$E$2 until it spots Q3, drops to Row 2, and grabs 15,000 with FALSE exact match!' },
+            { speaker: 'reed', text: 'Flawless. And wait until Shuri unveils XLOOKUP in the very next mission!' },
           ],
           drill: {
             prompt: 'Look up Q3\'s Target (Row 2) from horizontal table B1:E2 using the query in B4 ("Q3"). Put =HLOOKUP(B4, $B$1:$E$2, 2, FALSE) in C4.',
@@ -680,7 +710,8 @@
           title: 'The Modern King: XLOOKUP (Left, Right & Safe!)',
           timestamp: '2:14:55',
           ytSeconds: 8095,
-          analogy: 'XLOOKUP is a smart homing pigeon! You tell it 3 simple things: (1) What word to find, (2) Which single column to search, (3) Which single column to bring back. It flies LEFT or RIGHT, defaults to EXACT match, and even has a built-in "Not Found" message!',
+          analogy: 'Shuri activates Wakanda\'s Kimoyo XLOOKUP scanner! Our hooded rival hid the Product IDs on the LEFT side of the table to break VLOOKUP — but XLOOKUP flies LEFT or RIGHT, defaults to exact match, and even prints "Not Found" automatically!',
+          victoryLine: 'Shuri: "Looked LEFT and snagged P103 in one sweep! Wakanda tech beats old VLOOKUP every single day!"',
           analystWhy: 'Modern Business Analysts use XLOOKUP 95% of the time instead of VLOOKUP. It never breaks when columns are inserted and replaces IFERROR(VLOOKUP(...)) in one clean formula.',
           formula: '=XLOOKUP(E2, B2:B5, A2:A5, "Not Found")',
           anatomy: [
@@ -694,8 +725,10 @@
             { blocks: [{ label: 'Col B: Monitor (Row 4)', state: 'highlight' }, { arrow: true }, { label: 'Look LEFT -> Col A: P103', state: 'highlight' }], caption: 'XLOOKUP effortlessly looks LEFT and grabs P103!' },
           ],
           audio: [
-            { speaker: 'Leo', text: 'Whoa, XLOOKUP doesn\'t even need me to count column numbers like 1, 2, 3, 4?' },
-            { speaker: 'Maya', text: 'ZERO column counting! You just point at the search column and the answer column. Even if your manager inserts 5 columns tomorrow, XLOOKUP keeps working like magic.' },
+            { speaker: 'shuri', text: 'Reed, our mystery rival put the ID column on the LEFT thinking VLOOKUP could never reach it. Cute trick!' },
+            { speaker: 'reed', text: 'They underestimated Wakanda, Shuri! With XLOOKUP, we just name the lookup column B2:B5 and the return column A2:A5 — zero column counting!' },
+            { speaker: 'shuri', text: 'Plus a built-in "Not Found" fallback if an ID vanishes — so we don\'t even need IFERROR!' },
+            { speaker: 'reed', text: 'Even if someone inserts five columns tomorrow, XLOOKUP never breaks. Fire it up, recruit!' },
           ],
           drill: {
             prompt: 'Look LEFT! Find Product "Monitor" (in E2) inside B2:B5 and return its ID from A2:A5 into F2 using =XLOOKUP(E2, B2:B5, A2:A5, "Not Found").',
@@ -720,7 +753,8 @@
           title: 'Interview Favorite: INDEX + MATCH Combo',
           timestamp: 'BA Upgrade',
           ytSeconds: null,
-          analogy: 'Think of a 2-kid spy team! Spy #1 (MATCH) finds the secret locker NUMBER ("Monitor is in locker #3!"). Spy #2 (INDEX) walks straight to locker #3 in the Price cabinet and opens it!',
+          analogy: 'Reed Richards runs a classic two-agent Baxter spy sweep: Agent #1 (MATCH) finds the exact locker number where "Webcam" is hiding (Row 4), and Agent #2 (INDEX) opens locker #4 in Column A to pull out "P104" — working on EVERY Excel version ever built!',
+          victoryLine: 'Reed Richards: "MATCH found locker #4 and INDEX extracted P104! Chapter 4 is cleared — and Cyclops spotted a steel faceplate at the Final Exam gate!"',
           analystWhy: 'Why learn INDEX+MATCH when XLOOKUP exists? Because 80% of Business Analyst interviews STILL ask "How do you do a left lookup in older Excel?" — and INDEX+MATCH works in EVERY Excel version ever made.',
           formula: '=INDEX(A2:A5, MATCH(E2, B2:B5, 0))',
           anatomy: [
@@ -732,8 +766,10 @@
             { blocks: [{ label: 'INDEX(A2:A5, 4)', state: 'highlight' }, { arrow: true }, { label: '"P104"', state: 'highlight' }], caption: 'Step 2: INDEX opens box #4 in Column A and returns "P104"!' },
           ],
           audio: [
-            { speaker: 'Leo', text: 'Wait, MATCH returns a number, not the word?' },
-            { speaker: 'Maya', text: 'Yes! Think of MATCH as a GPS telling you "House number 4 on this street". Then INDEX knocks on House number 4 and grabs whatever prize is inside!' },
+            { speaker: 'cyclops', text: 'Reed, if XLOOKUP is so strong, why do we still train recruits on INDEX plus MATCH?' },
+            { speaker: 'reed', text: 'Because 80% of real Business Analyst interviews — and older company laptops — still test INDEX + MATCH for left-side lookups, Scott!' },
+            { speaker: 'cyclops', text: 'So MATCH acts like a GPS returning row position 4, and INDEX opens row 4 in Column A to pull P104?' },
+            { speaker: 'reed', text: 'Exactly! Master both XLOOKUP and INDEX+MATCH and no spreadsheet trap in the multiverse can stop you.' },
           ],
           drill: {
             prompt: 'Use the interview-favorite combo in F2 to return the ID (A2:A5) for "Webcam" (E2) searched in B2:B5: =INDEX(A2:A5, MATCH(E2, B2:B5, 0)).',
@@ -769,7 +805,8 @@
           title: 'Pivot Tables: The 4-Box Magic Sorter',
           timestamp: '3:11:53',
           ytSeconds: 11513,
-          analogy: 'Imagine dumping 500 LEGO bricks on the floor and wishing they would jump into neat buckets by Color and tell you the total weight of each bucket in 1 second! A Pivot Table has just 4 magic drop zones: ROWS (bucket labels), COLUMNS (side-by-side split), VALUES (numbers to add/count), and FILTERS (choose which data to show).',
+          analogy: 'Magneto raises one hand and pulls 10,000 scattered mission rows straight into neat magnetic Pivot Buckets! A Pivot Table has just 4 drop zones: ROWS (buckets), COLUMNS (side-by-side split), VALUES (numbers to sum/count), and FILTERS — zero formulas typed!',
+          victoryLine: 'Magneto: "17,700 for North — effortlessly magnetized into order. Impressive precision, young recruit."',
           analystWhy: 'YES — Pivot Tables ARE in the video at 3:11:53, and they are the #1 fastest way Business Analysts turn raw transaction dumps into executive insights without writing a single formula!',
           formula: 'Insert -> PivotTable -> Drag: Region (Rows) | Revenue (Values)',
           anatomy: [
@@ -784,8 +821,10 @@
             { blocks: [{ label: 'North: $17,700' }, { label: 'South: $16,300' }, { label: 'West: $12,000' }, { label: 'East: $8,000' }], caption: 'Zero formulas typed, 100% accurate executive summary!' },
           ],
           audio: [
-            { speaker: 'Leo', text: 'Wait — I thought Pivot Tables were super scary and advanced!' },
-            { speaker: 'Maya', text: 'That\'s the biggest myth in Excel! Pivot Tables are actually EASIER than formulas — you just drag words into 4 boxes. Head to the Pivot & Query Lab tab right after this drill to play with a live one!' },
+            { speaker: 'magneto', text: 'Richards, why do mortals fear Pivot Tables as if they were dark sorcery?' },
+            { speaker: 'reed', text: 'Because nobody shows them how simple they are, Erik! You just drag Region into ROWS and Revenue into VALUES — four boxes, zero formulas.' },
+            { speaker: 'magneto', text: 'Chaos pulled into instant symmetry! And under the hood, each Pivot row matches a clean SUMIF total.' },
+            { speaker: 'reed', text: 'Right — let our recruit prove North equals 17,700 here, then play with the live Pivot table in our Gadget Lab!' },
           ],
           drill: {
             prompt: 'Verify what a Pivot Table calculates under the hood! In cell D2, compute the Grand Total Revenue for Region "North" across A2:B6 using =SUMIF(A2:A6, "North", B2:B6).',
@@ -811,7 +850,8 @@
           title: 'Pivot Superpowers: % of Total, Calculated Fields & Slicers',
           timestamp: 'BA Upgrade',
           ytSeconds: null,
-          analogy: 'Raw dollars tell half the story. "% of Grand Total" slices the pizza so your boss instantly sees "North makes up 33% of our whole company!". Slicers are big clickable TV-remote buttons that filter 3 charts at once!',
+          analogy: 'Shuri upgrades Wakanda\'s executive holo-table with % of Grand Total, Slicers (big clickable filter buttons), and Pivot Calculated Fields! Profit Margin % = (Revenue - Cost) / Revenue reveals which region is truly efficient — not just big!',
+          victoryLine: 'Shuri: "0.40 — a spotless 40% Profit Margin! Wakanda Finance approves!"',
           analystWhy: 'Junior users make basic Pivot Tables. Senior Business Analysts add Calculated Fields like Profit Margin = (Revenue - Cost) / Revenue, Group Dates by Quarter, and attach Slicers so VPs can explore data live in meetings.',
           formula: 'Calculated Field: =(Revenue - Cost) / Revenue',
           anatomy: [
@@ -824,8 +864,9 @@
             { blocks: [{ label: '(1000 - 600) / 1000', state: 'highlight' }, { arrow: true }, { label: '0.40 (40% Margin)', state: 'highlight' }], caption: 'Add this once as a Pivot Calculated Field and every region shows true Margin %!' },
           ],
           audio: [
-            { speaker: 'Leo', text: 'Why shouldn\'t I just average the Margin % column in raw data?' },
-            { speaker: 'Maya', text: 'GOLD STAR QUESTION! Averaging percentages is a classic rookie mistake because a $10 order gets the same weight as a $10,000 order. A Pivot Calculated Field sums total Profit first, then divides by total Revenue — weighted and 100% accurate!' },
+            { speaker: 'shuri', text: 'Reed, I caught a rookie analyst averaging the Margin % column directly! That gives a 10-coin order the same weight as a 10,000-coin order!' },
+            { speaker: 'reed', text: 'Brilliant catch, Shuri! A Pivot Calculated Field sums total Profit first, then divides by total Revenue — properly weighted every time.' },
+            { speaker: 'shuri', text: 'So =(A2-B2)/A2 gives 0.40 — a true 40% Profit Margin! And Slicers let the whole council filter every chart with one tap!' },
           ],
           drill: {
             prompt: 'Compute true Profit Margin as a decimal in cell C2 using =(A2-B2)/A2 (Revenue=1000, Cost=600 -> 0.4).',
@@ -849,7 +890,8 @@
           title: 'Power Query ETL: Clean Once, Refresh Forever',
           timestamp: 'BA Upgrade',
           ytSeconds: null,
-          analogy: 'Imagine washing muddy LEGO bricks every Monday morning by hand. Power Query is a LEGO washing machine! You program 4 buttons ONCE (Remove Blanks -> Trim Text -> Unpivot Months -> Merge Store Names). Next month, drop the new messy CSV in the folder and click ONE button: REFRESH!',
+          analogy: 'The Thing refuses to scrub muddy CSV files by hand every Monday! Power Query ETL is Ben Grimm\'s automated Baxter Washer: record your cleaning steps ONCE (Trim spaces -> Proper case -> Unpivot wide Jan/Feb/Mar columns), then click REFRESH forever!',
+          victoryLine: 'The Thing: "Spotless \'North\' with zero crusty spaces! One-click Refresh beats scrubbin\' by hand any day!"',
           analystWhy: 'Power Query (Data -> Get & Transform) is the exact bridge between Excel and Power BI! Mastering Unpivot, Merge Queries (SQL-style Joins), and Append Queries saves analysts 5–10 hours every week.',
           formula: 'Data -> Get Data -> Transform -> Unpivot Columns -> Close & Load',
           anatomy: [
@@ -863,8 +905,10 @@
             { blocks: [{ label: 'Tall: Region | Month | Sales', state: 'highlight' }, { arrow: true }, { label: '1-Click Monthly Refresh!', state: 'highlight' }], caption: 'Unpivot transforms it into analysis-ready tabular format forever!' },
           ],
           audio: [
-            { speaker: 'Leo', text: 'What does "Unpivot" even mean? That sounds backward!' },
-            { speaker: 'Maya', text: 'Haha it IS backward—in a good way! When humans type Jan, Feb, Mar across the top, that\'s already pivoted for eyes. Unpivoting stacks them into ONE "Month" column so Pivot Tables and Power BI can slice any date cleanly!' },
+            { speaker: 'thing', text: 'Stretch, what in the world does "Unpivot" mean? Sounds like runnin\' a washing machine in reverse!' },
+            { speaker: 'reed', text: 'Actually, Ben, you nailed it! When people type Jan, Feb, Mar across the top, that is already pivoted for human eyes. Unpivot stacks them into ONE clean Month column for Pivot Tables and Power BI.' },
+            { speaker: 'thing', text: 'And nesting =PROPER(TRIM(A2)) strips off all those sneaky spaces AND fixes the capitals in one clobber!' },
+            { speaker: 'reed', text: 'Clean once, refresh forever. That is the Power Query superpower!' },
           ],
           drill: {
             prompt: 'Clean a messy raw region string in A2 ("  north  ") using nested TRIM + PROPER in cell B2: =PROPER(TRIM(A2)) — just like Power Query does automatically!',
@@ -888,7 +932,8 @@
           title: 'Structured Tables (Ctrl+T) & Goal Seek What-If',
           timestamp: 'BA Upgrade',
           ytSeconds: null,
-          analogy: 'Ctrl+T turns a plain grid into a smart elastic container—when you add row #101 tomorrow, every Pivot Table and SUMIFS stretches automatically! Goal Seek is a reverse calculator: tell Excel "I want $5,000 Profit", and it solves backward how many units you need to sell!',
+          analogy: 'Loki bends time backward with Goal Seek! First, Ctrl+T turns any plain grid into a self-expanding Excel Table so new rows never break formulas. Then Goal Seek solves profit targets in reverse: tell Excel "I want 5,000 Net Profit", and it calculates the exact Units needed in 0.1 seconds!',
+          victoryLine: 'Loki: "5,000 Net Profit locked! All 5 Infinity Data Stones are assembled — and Shuri says Reed\'s old college rival awaits behind the Final Exam doors!"',
           analystWhy: 'Ctrl+T eliminates broken range references forever, and Goal Seek answers executive pricing/break-even questions in 5 seconds during live meetings.',
           formula: 'Profit = (Price - Cost) * Units - Fixed_Cost  |  Data -> What-If -> Goal Seek',
           anatomy: [
@@ -901,8 +946,9 @@
             { blocks: [{ label: 'Goal Seek Solves...', state: 'highlight' }, { arrow: true }, { label: 'Units = 100!', state: 'highlight' }], caption: '100 units * $20 margin = $2,000 rent -> Exact Break-Even!' },
           ],
           audio: [
-            { speaker: 'Leo', text: 'So I don\'t have to guess numbers 50 times to hit my boss\'s profit target?' },
-            { speaker: 'Maya', text: 'Never guess! Open Data -> What-If Analysis -> Goal Seek, type the target profit, point at Units, and Excel solves it in 0.1 seconds! Try the interactive Goal Seek slider in the Pivot & Query Lab tab!' },
+            { speaker: 'loki', text: 'Why guess fifty different unit counts when I can bend time backward and let Excel solve the exact number?' },
+            { speaker: 'reed', text: 'That is Goal Seek, Loki! Build =(B1-B2)*B3-B4 for Net Profit, set your target to 5,000, and Goal Seek instantly solves Units Sold.' },
+            { speaker: 'loki', text: 'And once this final mission falls, all five Infinity Data Stones are complete — and the masked sorcerer behind the Final Exam doors has nowhere left to hide!' },
           ],
           drill: {
             prompt: 'Build the Profit formula in cell B5 so Goal Seek can solve it! Profit = (Price - UnitCost) * Units - FixedCost => =(B1-B2)*B3-B4.',

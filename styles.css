@@ -2398,3 +2398,102 @@ button, input, select { font-family: inherit; }
 @media print {
   .play-bar, .stage-top, .btn { display: none !important; }
 }
+
+/* =========================================================
+   REAL MARVEL COMIC DIALOGUE CARDS (Mission Briefing & Cutscenes)
+   ========================================================= */
+.story-line-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 8px 10px;
+  background: #FFFFFF;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+.story-line-row:last-of-type { margin-bottom: 0; }
+.story-line-row p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: var(--ink);
+  font-weight: 600;
+}
+.story-line-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.comic-script-card {
+  background: #FFFFFF;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  box-shadow: 0 5px 0 var(--ink);
+}
+.comic-script-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.comic-script-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.comic-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.comic-line.is-reed {
+  flex-direction: row-reverse;
+}
+.comic-line-bubble {
+  flex: 1;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 9px 12px;
+}
+.comic-line.is-reed .comic-line-bubble {
+  background: #E6F0FD;
+}
+.comic-line-who {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.comic-line-bubble p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.42;
+  color: var(--ink);
+  font-weight: 600;
+}
+.comic-analogy-bar {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--mint);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
