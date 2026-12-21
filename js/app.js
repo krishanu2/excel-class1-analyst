@@ -265,16 +265,16 @@
           <h4>Next Worlds &bull; Coming Soon</h4>
           <p style="font-size:0.78rem;color:var(--ink-2);margin-bottom:8px;">Your 3-month Business Analyst track after Excel:</p>
           <div class="upcoming-row" onclick="App.navigate('roadmap')">
-            <span style="display:inline-flex;align-items:center;gap:8px;">${QuestVisuals.ICONS.database} SQL</span>
-            <span class="badge badge-amber">${QuestVisuals.ICONS.lock} Soon</span>
+            <span style="display:inline-flex;align-items:center;gap:10px;"><img src="assets/unit-3-logic.jpg" alt="" class="upcoming-thumb" /> SQL</span>
+            <span class="badge badge-sky">Soon</span>
           </div>
           <div class="upcoming-row" onclick="App.navigate('roadmap')">
-            <span style="display:inline-flex;align-items:center;gap:8px;">${QuestVisuals.ICONS.chart} Power BI</span>
-            <span class="badge badge-amber">${QuestVisuals.ICONS.lock} Soon</span>
+            <span style="display:inline-flex;align-items:center;gap:10px;"><img src="assets/unit-5-pivot.jpg" alt="" class="upcoming-thumb" /> Power BI</span>
+            <span class="badge badge-sky">Soon</span>
           </div>
           <div class="upcoming-row" onclick="App.navigate('roadmap')">
-            <span style="display:inline-flex;align-items:center;gap:8px;">${QuestVisuals.ICONS.grid} Tableau</span>
-            <span class="badge badge-amber">${QuestVisuals.ICONS.lock} Soon</span>
+            <span style="display:inline-flex;align-items:center;gap:10px;"><img src="assets/unit-4-lookup.jpg" alt="" class="upcoming-thumb" /> Tableau</span>
+            <span class="badge badge-sky">Soon</span>
           </div>
         </div>
 
@@ -293,18 +293,22 @@
     const audit = CurriculumData.VIDEO_AUDIT;
 
     return `
-      <div class="path-intro">
+      <header class="path-hero">
         <div>
-          <h1>2-Day Analyst Excel Path</h1>
-          <p>Tap any glowing stepping stone. 4 calm micro-steps per skill, zero fluff.</p>
+          <div class="path-hero-kicker">01 &mdash; 2-Day Business Analyst Sprint</div>
+          <h1>Master analyst Excel, <span class="serif-accent">one calm step</span> at a time.</h1>
+          <p>Zero color-coding fluff. 5 visual units, 20 live formula drills, and a 100-mark mastery exam.</p>
+          <div style="margin-top:16px;">
+            <button class="btn btn-signal btn-sm" onclick="App.startQuest('${nextLesson.id}')">
+              Resume Quest ${QuestVisuals.ICONS.arrowRight}
+            </button>
+          </div>
         </div>
-        <button class="btn btn-emerald btn-sm" onclick="App.startQuest('${nextLesson.id}')">
-          Jump to Current ${QuestVisuals.ICONS.arrowRight}
-        </button>
-      </div>
+        <img src="assets/mascot-robot.jpg" alt="ExcelClass1 Guide" class="hero-mascot" />
+      </header>
 
       ${state.showAuditModal ? `
-        <div class="card" style="max-width:580px;margin:0 auto 28px;">
+        <div class="card" style="max-width:680px;margin:0 auto 32px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
             <h3>Source Video Audit (4hv6R3aUSjs)</h3>
             <button class="btn btn-ghost btn-sm" onclick="App.toggleAuditModal()">Close</button>
@@ -319,40 +323,43 @@
 
       ${CurriculumData.UNITS.map((u) => {
         const uDone = u.lessons.filter((l) => state.completedLessons[l.id]).length;
-        const side = u.number % 2 === 1 ? 'right' : 'left';
+        const isCurrentUnit = u.number === nextLesson.unitNumber;
+        const flip = u.number % 2 === 0;
         return `
           <section class="unit-section">
-            <div class="unit-banner u${u.number}">
+            <div class="unit-banner ${isCurrentUnit ? 'is-active-unit' : ''}">
               <div>
-                <div class="unit-banner-kicker">Unit ${u.number} &bull; ${u.day}</div>
+                <div class="unit-banner-kicker">Unit 0${u.number} &bull; ${u.day}</div>
                 <h2>${u.title}</h2>
               </div>
               <div class="unit-banner-count">${uDone}/${u.lessons.length}</div>
             </div>
 
-            <div class="unit-corridor">
-              <!-- Borderless 3D matte-clay sculpture floating right on pure white! -->
-              <div class="corridor-sculpture ${side}" aria-hidden="true">
-                <img src="${QuestVisuals.getUnitArtPath(u.number)}" alt="" />
+            <div class="unit-stage ${flip ? 'flip' : ''}">
+              <div class="corridor-stones">
+                ${u.lessons.map((l, idx) => {
+                  const isDone = !!state.completedLessons[l.id];
+                  const isCurrent = l.id === nextLesson.id;
+                  const btnState = isDone ? 'done' : (isCurrent ? 'active' : 'upcoming');
+                  return `
+                    <div class="stone-row pos-${idx % 4}">
+                      <div class="stone-ring ${isCurrent ? 'is-current' : ''}">
+                        ${isCurrent ? '<div class="start-callout">START</div>' : ''}
+                        <button class="stone-btn ${btnState}" onclick="App.startQuest('${l.id}')" title="${esc(l.title)}">
+                          ${isDone ? QuestVisuals.ICONS.check : (isCurrent ? NAV_ICONS.star : `0${u.number}.${idx + 1}`)}
+                        </button>
+                      </div>
+                      <div class="stone-label">${l.title}</div>
+                      <div class="stone-sub">${isDone ? 'Mastered &bull; +50 XP' : (isCurrent ? 'Active Quest' : '4 steps')}</div>
+                    </div>
+                  `;
+                }).join('')}
               </div>
 
-              ${u.lessons.map((l, idx) => {
-                const isDone = !!state.completedLessons[l.id];
-                const isCurrent = l.id === nextLesson.id;
-                const btnState = isDone ? 'done' : (isCurrent ? `u${u.number}` : 'upcoming');
-                return `
-                  <div class="stone-row pos-${idx % 4}">
-                    <div class="stone-ring ${isCurrent ? 'is-current' : ''}">
-                      ${isCurrent ? '<div class="start-callout">START</div>' : ''}
-                      <button class="stone-btn ${btnState}" onclick="App.startQuest('${l.id}')" title="${esc(l.title)}">
-                        ${isDone ? QuestVisuals.ICONS.check : (isCurrent ? NAV_ICONS.star : `${u.number}.${idx + 1}`)}
-                      </button>
-                    </div>
-                    <div class="stone-label">${l.title}</div>
-                    <div class="stone-sub">${isDone ? 'Mastered &bull; +50 XP' : (isCurrent ? 'Active Quest &bull; 4 mins' : '4 bite-sized steps')}</div>
-                  </div>
-                `;
-              }).join('')}
+              <div class="corridor-art" aria-hidden="true">
+                <img src="${QuestVisuals.getUnitArtPath(u.number)}" alt="" />
+                <div class="corridor-art-caption">Unit 0${u.number} &mdash; ${u.day.split(' — ')[0]}</div>
+              </div>
             </div>
           </section>
         `;
@@ -361,14 +368,14 @@
       <!-- Final Boss Crown Milestone -->
       <section class="boss-finish">
         <img src="assets/boss-crown.jpg" alt="Mastery Crown" class="boss-crown-img" />
-        <span class="badge badge-amber">Day 2 Finale &bull; 100 Marks</span>
-        <h2 style="font-size:1.65rem;margin:8px 0 6px;">Business Analyst Boss Exam</h2>
-        <p style="font-size:0.92rem;color:var(--ink-2);max-width:420px;margin:0 auto 18px;">
+        <span class="badge badge-ink">Day 02 Finale &bull; 100 Marks</span>
+        <h2 style="font-size:1.75rem;margin:10px 0 8px;">Business Analyst <span class="serif-accent">Mastery</span> Exam</h2>
+        <p style="font-size:0.92rem;color:var(--ink-2);max-width:440px;margin:0 auto 20px;">
           25 Analyst MCQs (50m) + 10 Live Spreadsheet Formula Challenges (50m).
-          ${state.bestExamScore !== null ? `Best Score: <strong>${state.bestExamScore}/100</strong>.` : 'Score 80+ for your Mastery Certificate.'}
+          ${state.bestExamScore !== null ? `Best Score: <strong>${state.bestExamScore}/100</strong>.` : 'Score 80+ for your official Certificate.'}
         </p>
-        <button class="btn btn-gold" onclick="App.navigate('exam')">
-          ${state.bestExamScore !== null ? 'Retake 100-Mark Exam' : 'Enter 100-Mark Boss Exam'} ${QuestVisuals.ICONS.arrowRight}
+        <button class="btn btn-ink" onclick="App.navigate('exam')">
+          ${state.bestExamScore !== null ? 'Retake 100-Mark Exam' : 'Enter 100-Mark Exam'} ${QuestVisuals.ICONS.arrowRight}
         </button>
       </section>
     `;
@@ -568,7 +575,7 @@
         ? `<strong style="font-size:0.9rem;">${esc(state.puzzleMsg)}</strong>`
         : `<div style="display:flex;gap:8px;"><button class="btn btn-ghost btn-sm" onclick="App.setQuestStep(2)">Back</button><button class="btn btn-ghost btn-sm" onclick="App.resetPuzzle()">Reset Tiles</button></div>`;
       rightAction = state.puzzlePassed
-        ? `<button class="btn btn-emerald" onclick="App.setQuestStep(4)">Live Excel Check ${QuestVisuals.ICONS.arrowRight}</button>`
+        ? `<button class="btn btn-forest" onclick="App.setQuestStep(4)">Live Excel Check ${QuestVisuals.ICONS.arrowRight}</button>`
         : `<button class="btn btn-ink" onclick="App.checkPuzzle()">Check Puzzle ${QuestVisuals.ICONS.check}</button>`;
     } else {
       const ev = ExcelEngine.evaluateSheet(state.lessonGrid);
@@ -620,10 +627,10 @@
         ? `<strong style="font-size:0.9rem;">${esc(state.lessonFeedback.msg)}</strong>`
         : `<div style="display:flex;gap:8px;"><button class="btn btn-ghost btn-sm" onclick="App.setQuestStep(3)">Puzzle</button><button class="btn btn-ghost btn-sm" onclick="App.toggleLessonHint()">${state.lessonShowHint ? 'Hide Hint' : 'Hint'}</button></div>`;
       rightAction = !state.lessonJustWon
-        ? `<button class="btn btn-emerald" onclick="App.verifyLessonDrill()">Check Formula ${QuestVisuals.ICONS.check}</button>`
+        ? `<button class="btn btn-signal" onclick="App.verifyLessonDrill()">Check Formula ${QuestVisuals.ICONS.check}</button>`
         : (nextL
-          ? `<button class="btn btn-emerald" onclick="App.startQuest('${nextL.id}')">Next Quest ${QuestVisuals.ICONS.arrowRight}</button>`
-          : `<button class="btn btn-gold" onclick="App.navigate('exam')">Enter 100-Mark Exam ${QuestVisuals.ICONS.arrowRight}</button>`);
+          ? `<button class="btn btn-forest" onclick="App.startQuest('${nextL.id}')">Next Quest ${QuestVisuals.ICONS.arrowRight}</button>`
+          : `<button class="btn btn-ink" onclick="App.navigate('exam')">Enter 100-Mark Exam ${QuestVisuals.ICONS.arrowRight}</button>`);
     }
 
     return `
@@ -905,8 +912,8 @@
             ${passed ? `
               <div class="certificate-card">
                 <span class="badge badge-ink">Certificate of Analyst Excel Mastery</span>
-                <h2 style="font-size:2rem;margin:12px 0 6px;">${esc(state.studentName)}</h2>
-                <p style="color:var(--ink-2);max-width:500px;margin:0 auto 16px;">Mastered the 2-Day, 5-Unit Business Analyst Excel Quest with a verified score of <strong>${res.total} / 100</strong>.</p>
+                <h2 class="serif-accent" style="font-size:2.6rem;margin:14px 0 8px;">${esc(state.studentName)}</h2>
+                <p style="color:var(--ink-2);max-width:500px;margin:0 auto 18px;">Mastered the 2-Day, 5-Unit Business Analyst Excel Quest with a verified score of <strong>${res.total} / 100</strong>.</p>
                 <button class="btn btn-ink btn-sm" onclick="window.print()">Print / Save Certificate PDF</button>
               </div>
             ` : ''}
@@ -1054,7 +1061,7 @@
                   ${mod.topics.slice(0, 4).map((t) => `<li><strong style="color:${live ? 'var(--u1)' : 'var(--gold)'};">&bull;</strong> ${t}</li>`).join('')}
                 </ul>
                 ${live
-                  ? `<button class="btn btn-emerald btn-sm" onclick="App.navigate('map')">Continue Excel Path (${done}/${all.length}) ${QuestVisuals.ICONS.arrowRight}</button>`
+                  ? `<button class="btn btn-forest btn-sm" onclick="App.navigate('map')">Continue Excel Path (${done}/${all.length}) ${QuestVisuals.ICONS.arrowRight}</button>`
                   : `<button class="btn btn-sm ${saved ? 'btn-ink' : 'btn-ghost'}" onclick="App.toggleRoadmapNotify('${mod.id}')">${saved ? 'Queued Next' : 'Notify Me When Live'}</button>`}
               </div>
             `;
