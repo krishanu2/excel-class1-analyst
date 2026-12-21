@@ -10,17 +10,17 @@
   const STORAGE_KEY = 'excelclass1_gamified_v2';
 
   const CHAPTER_META = {
-    1: { name: 'Stark Tower Vault',     stone: 'Lock Stone',   short: 'LOCK',  blurb: 'Train with Iron Man, Black Widow, Cap & Hulk to lock prices and scrub villain files!' },
-    2: { name: 'Queens Slicer Lab',     stone: 'Slicer Stone', short: 'SLICE', blurb: 'Web-slice secret codes with Spider-Man, Thor & Cap!' },
-    3: { name: 'Sanctum Logic Core',    stone: 'Logic Stone',  short: 'LOGIC', blurb: 'Master mystic IF/SUMIFS & crash shields with Doctor Strange, Thor, Black Panther & Hulk!' },
-    4: { name: 'Avengers Radar Tower',  stone: 'Seeker Stone', short: 'SEEK',  blurb: 'Track any clue left or right with Hawkeye, Black Widow, Black Panther & Iron Man!' },
-    5: { name: 'Helicarrier Command',   stone: 'Pivot Stone',  short: 'PIVOT', blurb: 'Command 10,000 mission logs with Captain America, Iron Man, Hulk & Doctor Strange!' },
+    1: { name: 'Baxter & Avengers Vault', stone: 'Lock Stone',   short: 'LOCK',  blurb: 'Train with Sam Wilson, Reed Richards, Yelena, Bucky & Sue to lock prices and scrub messy files!' },
+    2: { name: 'Flame Slicer Lab',        stone: 'Slicer Stone', short: 'SLICE', blurb: 'Slice secret codes & hop dates with Human Torch, Thor & Sam Wilson!' },
+    3: { name: 'TVA Logic Loom',          stone: 'Logic Stone',  short: 'LOGIC', blurb: 'Keep timelines balanced with Loki, Thor, Sue Storm & The Thing!' },
+    4: { name: 'X-Mansion Radar',         stone: 'Seeker Stone', short: 'SEEK',  blurb: 'Track hidden clues left or right with Cyclops, Yelena, Shuri & Reed Richards!' },
+    5: { name: 'Wakanda Command',         stone: 'Pivot Stone',  short: 'PIVOT', blurb: 'Command 10,000 mission logs with Shuri, Magneto, The Thing & Loki!' },
   };
 
   const BEEP_QUOTES = [
-    'Welcome to the Initiative, recruit! A mysterious masked villain in a green cloak is behind the Final Exam!',
-    'I assembled 9 Avengers to coach every mission — collect all 5 Classified Clues to unmask the Final Boss!',
-    'Every scary Excel formula is just a 3-step hero gadget. Tap any HQ island to deploy!',
+    'Welcome! I am Reed Richards. Someone in a green cloak scrambled the multiverse spreadsheets!',
+    'I united the Fantastic Four, Avengers, X-Men & Thunderbolts to coach every mission — collect all 5 clues!',
+    'Every scary Excel formula is just a 3-step hero gadget. Tap any HQ island to launch!',
     'No boring color-coding chores here — only real Business Analyst superpowers for the Final Exam!',
   ];
 
@@ -159,9 +159,9 @@
     state.view = view;
     if (global.HeroWalker) {
       if (view === 'exam') HeroWalker.setScene('exam', 'doom');
-      else if (view === 'arcade') HeroWalker.setScene('arcade', 'cap');
-      else if (view === 'soon') HeroWalker.setScene('soon', 'fury');
-      else HeroWalker.setScene('world', HeroCast.UNIT_HERO[state.selectedChapter] || 'ironman');
+      else if (view === 'arcade') HeroWalker.setScene('arcade', 'magneto');
+      else if (view === 'soon') HeroWalker.setScene('soon', 'reed');
+      else HeroWalker.setScene('world', HeroCast.UNIT_HERO[state.selectedChapter] || 'sam');
     }
     render();
     if (view === 'exam' && !state.examStarted && global.StoryMode && typeof StoryMode.playBossReveal === 'function') {
@@ -173,7 +173,7 @@
   function pokeBeep() {
     if (global.SoundFX) SoundFX.coin();
     state.beepQuoteIdx = (state.beepQuoteIdx + 1) % BEEP_QUOTES.length;
-    if (global.HeroWalker) HeroWalker.tapHero('fury');
+    if (global.HeroWalker) HeroWalker.tapHero('reed');
     render();
   }
 
@@ -190,7 +190,7 @@
     if (global.SoundFX) SoundFX.pop();
     state.selectedChapter = ch;
     if (global.HeroWalker) {
-      HeroWalker.setScene('world', ch === 'boss' ? 'doom' : (HeroCast.UNIT_HERO[ch] || 'ironman'));
+      HeroWalker.setScene('world', ch === 'boss' ? 'doom' : (HeroCast.UNIT_HERO[ch] || 'sam'));
     }
     render();
     if (typeof document !== 'undefined') {
@@ -242,7 +242,7 @@
       <header class="play-bar">
         <div class="play-bar-inner">
           <div class="play-brand" onclick="App.navigate('world')">
-            ${HeroCast.renderAvatar('fury', { size: 42 })}
+            ${HeroCast.renderAvatar('reed', { size: 42 })}
             <span class="marvel-logo">AVENGERS: EXCEL INITIATIVE</span>
           </div>
 
@@ -312,8 +312,8 @@
         <div class="chapter-spotlight room-boss">
           <div class="vs-faceoff">
             <div class="vs-fighter">
-              ${HeroCast.renderAvatar('fury', { size: 84, mood: crownWon ? 'cheer' : 'idle' })}
-              <strong>Nick Fury</strong>
+              ${HeroCast.renderAvatar('reed', { size: 84, mood: crownWon ? 'cheer' : 'idle' })}
+              <strong>Reed Richards</strong>
             </div>
             <div class="vs-badge">VS</div>
             <div class="vs-fighter">
@@ -347,7 +347,7 @@
           <div class="spotlight-boss-bar" style="margin-top:12px;">
             <div>
               <strong style="font-size:1rem;">${state.bestExamScore !== null ? `Your Best Score: ${state.bestExamScore}/100` : 'Ready to unmask the boss?'}</strong>
-              <div style="font-size:0.84rem;color:var(--ink-2);">25 Hero Quizzes (50m) + 10 Live HQ Grids (50m) with Nick Fury hints available throughout!</div>
+              <div style="font-size:0.84rem;color:var(--ink-2);">25 Hero Quizzes (50m) + 10 Live HQ Grids (50m) with Reed Richards hints available throughout!</div>
             </div>
             <button class="btn btn-gold" onclick="App.navigate('exam')">Enter Final Exam &amp; Unmask &rarr;</button>
           </div>
@@ -424,16 +424,16 @@
                 <div class="icb-bot">100 PTS</div>
               </div>
               <div>
-                <span class="comic-kicker">STORY-MODE ACADEMY &bull; GUIDED BY DIRECTOR NICK FURY</span>
+                <span class="comic-kicker">STORY-MODE ACADEMY &bull; ORCHESTRATED BY REED RICHARDS</span>
                 <h1 class="comic-hero-title" style="margin-top:6px;">Save Avengers HQ with <span class="serif">Excel</span>!</h1>
               </div>
             </div>
             <div class="beep-row">
-              <button class="beep-avatar-btn" onclick="App.pokeBeep()" title="Tap Director Nick Fury to talk!">
-                ${HeroCast.renderAvatar('fury', { size: 84, mood: doneCount > 0 ? 'cheer' : 'idle' })}
-                <span>Tap Fury!</span>
+              <button class="beep-avatar-btn" onclick="App.pokeBeep()" title="Tap Reed Richards to talk!">
+                ${HeroCast.renderAvatar('reed', { size: 84, mood: doneCount > 0 ? 'cheer' : 'idle' })}
+                <span>Tap Reed!</span>
               </button>
-              <div class="comic-bubble"><strong>Director Nick Fury:</strong> "${BEEP_QUOTES[state.beepQuoteIdx]}"</div>
+              <div class="comic-bubble"><strong>Reed Richards:</strong> "${BEEP_QUOTES[state.beepQuoteIdx]}"</div>
             </div>
             <div class="comic-cta-row">
               <button class="btn btn-orange" onclick="App.playMission('${nextL.id}')">
@@ -578,11 +578,11 @@
       state.audioCaption = info.playing ? info.line : null;
       const bar = document.getElementById('stage-audio-bar');
       const btn = document.getElementById('stage-audio-btn');
-      if (btn) btn.textContent = info.playing ? 'Stop Voice' : `Hear Nick Fury & ${hero.name}`;
+      if (btn) btn.textContent = info.playing ? 'Stop Voice' : `Hear Reed & ${hero.name}`;
       if (bar) {
         bar.style.display = info.playing && info.line ? 'flex' : 'none';
         if (info.playing && info.line) {
-          bar.innerHTML = `<span><strong style="color:#F7B917;">${info.line.speaker === 'Leo' ? hero.name : 'Director Fury'}:</strong> ${esc(info.line.text)}</span>`;
+          bar.innerHTML = `<span><strong style="color:#F7B917;">${info.line.speaker === 'Leo' ? hero.name : 'Reed Richards'}:</strong> ${esc(info.line.text)}</span>`;
         }
       }
     });
@@ -748,8 +748,8 @@
         ${bannerHtml}
         <div class="ctrl-guide"><strong>HOW TO PLAY:</strong> Tap or slide the objects inside the toy box below &mdash; no typing needed!</div>
         <div class="beep-dialogue" style="margin:14px 0;">
-          ${HeroCast.renderAvatar('fury', { size: 68, mood: cpaDone ? 'cheer' : 'idle' })}
-          <p><strong>Director Nick Fury:</strong> "${cpaDone ? `BAM! ${hero.name} says: Gadget mastered — now grab the Secret Hero Formula!` : lesson.analogy}"</p>
+          ${HeroCast.renderAvatar('reed', { size: 68, mood: cpaDone ? 'cheer' : 'idle' })}
+          <p><strong>Reed Richards:</strong> "${cpaDone ? `BAM! ${hero.name} says: Gadget mastered — now grab the Secret Hero Formula!` : lesson.analogy}"</p>
         </div>
         ${global.CPAGames ? CPAGames.renderGame(lesson.id) : ''}
         <div class="stage-footer">
@@ -917,7 +917,7 @@
             }).join('')}
           </div>
           <button class="btn btn-ink btn-sm" id="stage-audio-btn" onclick="App.toggleVoice()">
-            ${AudioTutor.isPlaying() ? 'Stop Voice' : `Hear Nick Fury &amp; ${hero.name}`}
+            ${AudioTutor.isPlaying() ? 'Stop Voice' : `Hear Reed &amp; ${hero.name}`}
           </button>
         </div>
 
@@ -936,8 +936,8 @@
   function setArcadeTab(t) {
     if (global.SoundFX) SoundFX.pop();
     state.arcadeTab = t;
-    const labHosts = { pivot: 'cap', pq: 'hulk', goalseek: 'strange', free: 'ironman' };
-    if (global.HeroWalker) HeroWalker.setScene('arcade', labHosts[t] || 'cap');
+    const labHosts = { pivot: 'magneto', pq: 'thing', goalseek: 'loki', free: 'reed' };
+    if (global.HeroWalker) HeroWalker.setScene('arcade', labHosts[t] || 'magneto');
     render();
   }
   function selectFreeCell(id) { state.freeSelectedCell = id; render(); }
@@ -959,14 +959,14 @@
     const ev = ExcelEngine.evaluateSheet(state.freeGrid);
     const sel = state.freeSelectedCell;
     const raw = state.freeGrid[sel] !== undefined ? String(state.freeGrid[sel]) : '';
-    const labHosts = { pivot: 'cap', pq: 'hulk', goalseek: 'strange', free: 'ironman' };
+    const labHosts = { pivot: 'magneto', pq: 'thing', goalseek: 'loki', free: 'reed' };
     const labTips = {
-      pivot: 'Slice 10 mission rows into neat squad buckets in 1 click!',
-      pq: 'HULK SMASH blank rows and messy text with Power Query!',
-      goalseek: 'Bend time backward with the Reverse Profit Calculator!',
-      free: 'Test any Stark-level formula right here on the live grid!',
+      pivot: 'Magnetize 10 mission rows into neat squad buckets in 1 click!',
+      pq: "It's clobberin' time for blank rows and messy text with Power Query!",
+      goalseek: 'Bend timelines backward with the Reverse Profit Calculator!',
+      free: 'Test any Baxter-level formula right here on the live grid!',
     };
-    const host = HeroCast.HEROES[labHosts[state.arcadeTab] || 'cap'];
+    const host = HeroCast.HEROES[labHosts[state.arcadeTab] || 'magneto'];
     return `
       <div class="world-wrap">
         <div class="view-banner" style="--room-tint:var(--lavender);">
@@ -1151,8 +1151,8 @@
             </div>
             <div class="vs-faceoff" style="margin:14px 0;">
               <div class="vs-fighter">
-                ${HeroCast.renderFullBody('fury', { mood: 'cheer', facing: 'right' })}
-                <strong>Nick Fury</strong>
+                ${HeroCast.renderFullBody('reed', { mood: 'cheer', facing: 'right' })}
+                <strong>Reed Richards</strong>
               </div>
               <div class="vs-badge">VS</div>
               <div class="vs-fighter">
@@ -1165,7 +1165,7 @@
               <strong>Doctor Doom:</strong> "You followed my emerald sparks, green cloak, Latverian magic, and iron mask all the way here — now face <strong>DOCTOR DOOM</strong> in the 100-Mark Final Exam!"
             </div>
             <p style="font-size:0.96rem;color:var(--ink-2);max-width:520px;margin:0 auto 18px;">
-              25 Hero Detective Quizzes (50 marks) + 10 Live HQ Grids (50 marks). Score <strong>80+</strong> to defeat Doctor Doom — and tap <strong>Need Nick Fury's Hint?</strong> anytime!
+              25 Hero Detective Quizzes (50 marks) + 10 Live HQ Grids (50 marks). Score <strong>80+</strong> to defeat Doctor Doom — and tap <strong>Need Reed's Hint?</strong> anytime!
             </p>
             <div style="max-width:340px;margin:0 auto 22px;text-align:left;">
               <label style="display:block;font-size:0.82rem;font-weight:800;margin-bottom:6px;">Your Champion Name:</label>
@@ -1210,9 +1210,9 @@
 
             ${weak.length ? `
               <div class="hero-coach-strip" style="margin-top:16px;background:var(--peach);">
-                ${HeroCast.renderAvatar('fury', { size: 62, mood: 'think' })}
+                ${HeroCast.renderAvatar('reed', { size: 62, mood: 'think' })}
                 <div>
-                  <strong>Director Nick Fury</strong>
+                  <strong>Reed Richards</strong>
                   <p>Train in Chapter${weak.length > 1 ? 's' : ''} ${weak.join(', ')} to turn every bar green and defeat Doctor Doom!</p>
                   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
                     ${weak.map((u) => `<button class="btn btn-teal btn-sm" onclick="App.playMission('${CurriculumData.UNITS[u - 1].lessons[0].id}')">Train Chapter ${u}</button>`).join('')}
@@ -1226,7 +1226,7 @@
                 <img src="assets/boss-crown.jpg" alt="" style="width:88px;height:88px;object-fit:contain;mix-blend-mode:multiply;margin-bottom:8px;" />
                 <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:var(--gold-dark);">Official Avenger Data Analyst Certificate</div>
                 <h2 class="serif" style="font-size:2.8rem;margin:10px 0 6px;">${esc(state.studentName)}</h2>
-                <p style="color:var(--ink-2);max-width:480px;margin:0 auto 14px;">Cleared Director Nick Fury's 2-Day Avengers: Excel Initiative Academy and defeated Doctor Doom with <strong>${res.total} / 100</strong>!</p>
+                <p style="color:var(--ink-2);max-width:480px;margin:0 auto 14px;">Cleared Reed Richards's 2-Day Avengers: Excel Initiative Academy and defeated Doctor Doom with <strong>${res.total} / 100</strong>!</p>
                 ${HeroCast.renderSquadStrip(null)}
                 <div style="margin-top:16px;">
                   <button class="btn btn-ink btn-sm" onclick="window.print()">Print / Save Certificate PDF</button>
@@ -1325,11 +1325,11 @@
       ? (() => {
           const q = ExamData.MCQS[state.examIndex];
           const meta = CHAPTER_META[q.unit] || CHAPTER_META[1];
-          return `Director Fury's Hint (Chapter ${q.unit} &mdash; ${meta.stone}): Think carefully about how <strong>${meta.name}</strong> prevents errors or automates reports &mdash; eliminate any option about manual colors or doing it by hand!`;
+          return `Reed Richards's Hint (Chapter ${q.unit} &mdash; ${meta.stone}): Think carefully about how <strong>${meta.name}</strong> prevents errors or automates reports &mdash; eliminate any option about manual colors or doing it by hand!`;
         })()
       : (() => {
           const p = ExamData.PROBLEMS[state.examIndex - ExamData.MCQS.length];
-          return `Director Fury's Hint: Put your formula in cell <strong>${p.targetCell}</strong>, start with <code>=</code>, and make sure you use: <strong>${esc(p.mustContain.join(' and '))}</strong>!`;
+          return `Reed Richards's Hint: Put your formula in cell <strong>${p.targetCell}</strong>, start with <code>=</code>, and make sure you use: <strong>${esc(p.mustContain.join(' and '))}</strong>!`;
         })();
 
     return `
@@ -1347,14 +1347,14 @@
           ${body}
           ${state.examShowHint ? `
             <div class="exam-hint-box">
-              ${HeroCast.renderAvatar('fury', { size: 54, mood: 'think' })}
+              ${HeroCast.renderAvatar('reed', { size: 54, mood: 'think' })}
               <p>${activeHintHtml}</p>
             </div>
           ` : ''}
           <div class="stage-footer">
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="btn btn-soft btn-sm" ${state.examIndex === 0 ? 'disabled' : ''} onclick="App.setExamIndex(${state.examIndex - 1})">&larr; Previous</button>
-              <button class="btn btn-soft btn-sm" onclick="App.toggleExamHint()">${state.examShowHint ? 'Hide Hint' : "Need Nick Fury's Hint?"}</button>
+              <button class="btn btn-soft btn-sm" onclick="App.toggleExamHint()">${state.examShowHint ? 'Hide Hint' : "Need Reed's Hint?"}</button>
             </div>
             ${state.examIndex < totalQ - 1
               ? `<button class="btn btn-orange" onclick="App.setExamIndex(${state.examIndex + 1})">Next Round &rarr;</button>`
@@ -1378,12 +1378,12 @@
 
   function renderSoon() {
     const modHero = {
-      'ba-excel': 'fury',
-      'ba-stats': 'strange',
-      'ba-sql': 'panther',
-      'ba-powerbi': 'ironman',
-      'ba-tableau': 'spiderman',
-      'ba-core': 'widow',
+      'ba-excel': 'reed',
+      'ba-stats': 'loki',
+      'ba-sql': 'shuri',
+      'ba-powerbi': 'cyclops',
+      'ba-tableau': 'torch',
+      'ba-core': 'sam',
     };
     return `
       <div class="world-wrap">
@@ -1391,10 +1391,10 @@
           <div>
             <span class="comic-kicker" style="background:var(--hero-gold);">PHASE 2 MULTIVERSE &bull; 3-MONTH ROADMAP</span>
             <h1 style="font-size:2.1rem;margin-top:4px;">Phase 2 Multiverse &mdash; <span class="serif">Coming Soon!</span></h1>
-            <p style="font-size:0.94rem;color:var(--ink-2);margin-top:4px;"><strong>Director Nick Fury:</strong> "Master Excel in 2 days first — then unlock SQL, Power BI, Tableau &amp; BA Storytelling!"</p>
+            <p style="font-size:0.94rem;color:var(--ink-2);margin-top:4px;"><strong>Reed Richards:</strong> "Master Excel in 2 days first — then unlock SQL, Power BI, Tableau &amp; BA Storytelling!"</p>
           </div>
           <div class="spotlight-dual-art">
-            ${HeroCast.renderAvatar('fury', { size: 84, mood: 'idle' })}
+            ${HeroCast.renderAvatar('reed', { size: 84, mood: 'idle' })}
             <div class="view-banner-art map-thumb" style="width:76px;height:76px;">
               <img src="assets/map-bg.jpg" alt="" />
             </div>
@@ -1404,7 +1404,7 @@
           ${RoadmapData.ROADMAP_MODULES.map((mod) => {
             const live = mod.status === 'LIVE';
             const saved = !!state.roadmapNotify[mod.id];
-            const hId = modHero[mod.id] || 'fury';
+            const hId = modHero[mod.id] || 'reed';
             const h = HeroCast.HEROES[hId];
             return `
               <div class="card" style="${live ? 'border-color:var(--ink);background:var(--mint);' : ''}">

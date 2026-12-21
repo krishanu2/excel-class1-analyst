@@ -1,6 +1,8 @@
 /* =========================================================
    js/storyMode.js
    AVENGERS: EXCEL INITIATIVE — Story-Mode Cutscenes & Tour
+   Orchestrator: Reed Richards (Mister Fantastic)
+   Cast: Fantastic Four, Avengers, X-Men & Thunderbolts
    1) Cinematic 3-panel Opening Story (first visit + replay)
    2) 6-Stop Interactive Spotlight Controls Tour
    3) 5 Chapter Intro & Stone-Unlock Story Cutscenes
@@ -13,8 +15,8 @@
   const SEEN_KEY = 'excel_story_seen_v1';
 
   const s = {
-    mode: null,       // null | 'cutscene' | 'tour'
-    cutsceneType: '', // 'intro' | 'chapter' | 'clear' | 'boss'
+    mode: null,
+    cutsceneType: '',
     scenes: [],
     sceneIdx: 0,
     tourIdx: 0,
@@ -53,24 +55,24 @@
     const name = getName();
     return [
       {
-        tag: 'ACT 1 • HELICARRIER BRIDGE',
+        tag: 'ACT 1 • BAXTER LAB & HELICARRIER BRIDGE',
         title: 'Welcome Aboard, Recruit!',
-        heroes: [{ id: 'fury', mood: 'idle', facing: 'right' }],
-        speaker: 'fury',
-        speakerName: 'Director Nick Fury',
-        text: `Welcome to the S.H.I.E.L.D. Helicarrier! Last night, a mysterious masked hacker broke into Avengers HQ and scrambled ALL our mission spreadsheets!`,
+        heroes: [{ id: 'reed', mood: 'idle', facing: 'right' }],
+        speaker: 'reed',
+        speakerName: 'Reed Richards (Mister Fantastic)',
+        text: `Welcome! I am Reed Richards — Mister Fantastic. Last night, a mysterious rival scrambled the multiverse's mission spreadsheets, and we assembled the Fantastic Four, Avengers, X-Men, and Thunderbolts to fix them!`,
         ctaNext: 'Assemble the Heroes →',
       },
       {
         tag: 'ACT 2 • HEROES ASSEMBLE',
         title: 'Enter Your Hero Codename!',
         heroes: [
-          { id: 'ironman', mood: 'idle', facing: 'right' },
-          { id: 'spiderman', mood: 'cheer', facing: 'left' },
+          { id: 'sam', mood: 'idle', facing: 'right' },
+          { id: 'torch', mood: 'cheer', facing: 'left' },
         ],
-        speaker: 'spiderman',
-        speakerName: 'Spider-Man & Iron Man',
-        text: `Iron Man found broken price locks in Stark Tower, and my spider-sense spotted glowing EMERALD SPARKS on the floor! Tell us your Hero Codename so we can brief you:`,
+        speaker: 'torch',
+        speakerName: 'Sam Wilson & Human Torch',
+        text: `Sam Wilson found broken price locks in the Vault, and I spotted glowing EMERALD SPARKS on the floor! Type your Hero Codename so the whole squad can brief you:`,
         askName: true,
         ctaNext: 'Briefing & Controls →',
       },
@@ -78,12 +80,12 @@
         tag: 'ACT 3 • HOW YOUR MISSION WORKS',
         title: `Suit Up, ${name}!`,
         heroes: [
-          { id: 'fury', mood: 'cheer', facing: 'right' },
-          { id: 'cap', mood: 'idle', facing: 'left' },
+          { id: 'reed', mood: 'cheer', facing: 'right' },
+          { id: 'sue', mood: 'idle', facing: 'left' },
         ],
-        speaker: 'fury',
-        speakerName: 'Director Nick Fury',
-        text: `Your 2-day mission: collect 5 Infinity Data Stones across 5 Chapters. Every single skill takes 3 easy steps: (1) Play a Toy Gadget, (2) Snap the Formula Magnets, (3) Fire it on the Live Excel Grid. Follow the 5 clues to unmask the Mystery Final Exam Boss!`,
+        speaker: 'reed',
+        speakerName: 'Reed Richards & Sue Storm',
+        text: `Your 2-day mission: collect 5 Infinity Data Stones across 5 Chapters. Every single skill takes 3 easy steps: (1) Play a Toy Gadget, (2) Snap the Formula Magnets, (3) Fire it on the Live Excel Grid. Follow the 5 clues to unmask our Final Exam rival!`,
         isIntroEnd: true,
       },
     ];
@@ -92,82 +94,82 @@
   const CHAPTER_STORIES = {
     1: [
       {
-        tag: 'CHAPTER 1 • STARK TOWER VAULT',
+        tag: 'CHAPTER 1 • BAXTER & AVENGERS VAULT',
         title: 'The Leaking Tax Vault!',
-        heroes: [{ id: 'ironman', mood: 'think', facing: 'right' }, { id: 'fury', mood: 'idle', facing: 'left' }],
-        speaker: 'ironman', speakerName: 'Iron Man',
-        text: 'Someone unlocked our Tax Rate shelf and filled our toy logs with messy underscores and duplicate cities! Help me, Black Widow, Cap, and Hulk lock it down!',
+        heroes: [{ id: 'sam', mood: 'think', facing: 'right' }, { id: 'reed', mood: 'idle', facing: 'left' }],
+        speaker: 'sam', speakerName: 'Sam Wilson (Captain America)',
+        text: 'Someone unlocked our Tax Rate shelf and stuffed our logs with messy underscores and duplicate cities! Help Reed, Yelena, Bucky, Sue, and me lock it down!',
       },
       {
         tag: 'CLASSIFIED CLUE DETECTED',
         title: 'Clue #1: Emerald Sparks',
-        heroes: [{ id: 'ironman', mood: 'idle', facing: 'right' }, { id: 'widow', mood: 'think', facing: 'left' }],
-        speaker: 'widow', speakerName: 'Black Widow',
-        text: 'Wait — look at the vault floor! Whoever broke in left crackling EMERALD GREEN sparks behind. Master all 4 missions to secure the Lock Stone!',
+        heroes: [{ id: 'yelena', mood: 'idle', facing: 'right' }, { id: 'bucky', mood: 'think', facing: 'left' }],
+        speaker: 'yelena', speakerName: 'Yelena Belova & Bucky Barnes',
+        text: 'Look at the vault floor — whoever broke in left crackling EMERALD GREEN sparks! Reed recognizes that energy signature. Clear all 4 missions for the Lock Stone!',
       },
     ],
     2: [
       {
-        tag: 'CHAPTER 2 • QUEENS SLICER LAB',
+        tag: 'CHAPTER 2 • FLAME SLICER LAB',
         title: 'Scrambled Secret Codes!',
-        heroes: [{ id: 'spiderman', mood: 'idle', facing: 'right' }, { id: 'thor', mood: 'cheer', facing: 'left' }],
-        speaker: 'spiderman', speakerName: 'Spider-Man',
-        text: 'Whoa! Our shipping codes and coin totals are all tangled up! Let us web-slice them with RIGHT, glue them with CONCAT, share AVERAGE coins, and hop dates!',
+        heroes: [{ id: 'torch', mood: 'idle', facing: 'right' }, { id: 'thor', mood: 'cheer', facing: 'left' }],
+        speaker: 'torch', speakerName: 'Human Torch',
+        text: 'Flame on! Our shipping codes and coin totals are all tangled up! Slice them with RIGHT, glue with CONCAT, share AVERAGE coins, and hop flight dates!',
       },
       {
         tag: 'CLASSIFIED CLUE DETECTED',
         title: 'Clue #2: The Green Cloak',
-        heroes: [{ id: 'spiderman', mood: 'think', facing: 'right' }, { id: 'cap', mood: 'idle', facing: 'left' }],
-        speaker: 'spiderman', speakerName: 'Spider-Man',
-        text: 'My spider-sense just tingled — I spotted a heavy DARK GREEN CLOAK vanishing right outside the Slicer Lab! Who wears a dark green cloak?!',
+        heroes: [{ id: 'torch', mood: 'think', facing: 'right' }, { id: 'sam', mood: 'idle', facing: 'left' }],
+        speaker: 'torch', speakerName: 'Human Torch',
+        text: 'Hey Reed — I just spotted a heavy DARK GREEN CLOAK vanishing right outside the Flame Slicer Lab!',
       },
     ],
     3: [
       {
-        tag: 'CHAPTER 3 • SANCTUM LOGIC CORE',
-        title: 'Portal of Logic!',
-        heroes: [{ id: 'strange', mood: 'idle', facing: 'right' }, { id: 'hulk', mood: 'cheer', facing: 'left' }],
-        speaker: 'strange', speakerName: 'Doctor Strange',
-        text: 'Dangerous #DIV/0! crashes are tearing open the Sanctum! Together with Thor, Black Panther, and Hulk, we will forge SUMIFS, IFS, AND, and IFERROR shields!',
+        tag: 'CHAPTER 3 • TVA LOGIC LOOM',
+        title: 'Branches Out of Balance!',
+        heroes: [{ id: 'loki', mood: 'idle', facing: 'right' }, { id: 'thing', mood: 'cheer', facing: 'left' }],
+        speaker: 'loki', speakerName: 'Loki',
+        text: 'Dangerous #DIV/0! crashes are tearing open the Logic Loom! With Thor, Sue Storm, and The Thing, we will forge SUMIFS, IFS, AND, and IFERROR shields!',
       },
       {
         tag: 'CLASSIFIED CLUE DETECTED',
         title: 'Clue #3: Latverian Magic',
-        heroes: [{ id: 'strange', mood: 'think', facing: 'right' }, { id: 'panther', mood: 'idle', facing: 'left' }],
-        speaker: 'strange', speakerName: 'Doctor Strange',
-        text: 'This is not ordinary hacking — I sense ancient sorcery mixed with tech from a kingdom called LATVERIA!',
+        heroes: [{ id: 'loki', mood: 'think', facing: 'right' }, { id: 'sue', mood: 'idle', facing: 'left' }],
+        speaker: 'loki', speakerName: 'Loki',
+        text: 'This sorcery is tangled with advanced tech straight from a kingdom called LATVERIA!',
       },
     ],
     4: [
       {
-        tag: 'CHAPTER 4 • AVENGERS RADAR TOWER',
+        tag: 'CHAPTER 4 • X-MANSION RADAR',
         title: 'Track Every Hidden Clue!',
-        heroes: [{ id: 'hawkeye', mood: 'idle', facing: 'right' }, { id: 'panther', mood: 'idle', facing: 'left' }],
-        speaker: 'hawkeye', speakerName: 'Hawkeye',
-        text: 'The villain hid our secret item IDs on the LEFT side of the table! With VLOOKUP, HLOOKUP, XLOOKUP, and INDEX+MATCH, we never miss a single row!',
+        heroes: [{ id: 'cyclops', mood: 'idle', facing: 'right' }, { id: 'shuri', mood: 'idle', facing: 'left' }],
+        speaker: 'cyclops', speakerName: 'Cyclops',
+        text: 'Our rival hid secret IDs on the LEFT side of the table! With VLOOKUP, HLOOKUP, XLOOKUP, and INDEX+MATCH, our X-Men & Wakanda radar never misses a row!',
       },
       {
         tag: 'CLASSIFIED CLUE DETECTED',
         title: 'Clue #4: The Iron Mask',
-        heroes: [{ id: 'hawkeye', mood: 'think', facing: 'right' }, { id: 'widow', mood: 'idle', facing: 'left' }],
-        speaker: 'hawkeye', speakerName: 'Hawkeye',
-        text: 'Got a visual on the radar! A shiny METAL FACEPLATE is watching the Final Exam gates right now!',
+        heroes: [{ id: 'cyclops', mood: 'think', facing: 'right' }, { id: 'yelena', mood: 'idle', facing: 'left' }],
+        speaker: 'cyclops', speakerName: 'Cyclops',
+        text: 'Optic visor locked! A shiny brushed-steel METAL FACEPLATE is watching the Final Exam gates right now!',
       },
     ],
     5: [
       {
-        tag: 'CHAPTER 5 • HELICARRIER COMMAND',
+        tag: 'CHAPTER 5 • WAKANDA COMMAND',
         title: 'Command 10,000 Mission Logs!',
-        heroes: [{ id: 'cap', mood: 'idle', facing: 'right' }, { id: 'ironman', mood: 'cheer', facing: 'left' }],
-        speaker: 'cap', speakerName: 'Captain America',
-        text: 'This is it, soldier! One final push with Pivot Buckets, Profit Margin %, Power Query Washing Machine, and Goal Seek reverse math!',
+        heroes: [{ id: 'shuri', mood: 'idle', facing: 'right' }, { id: 'magneto', mood: 'cheer', facing: 'left' }],
+        speaker: 'shuri', speakerName: 'Shuri (Black Panther)',
+        text: 'Time to assemble everything! Pivot Buckets with Magneto, Profit Margin %, Power Query with The Thing, and Goal Seek reverse math with Loki!',
       },
       {
         tag: 'CLASSIFIED CLUE DETECTED',
-        title: 'Clue #5: Final Warning!',
-        heroes: [{ id: 'cap', mood: 'think', facing: 'right' }, { id: 'fury', mood: 'idle', facing: 'left' }],
-        speaker: 'cap', speakerName: 'Captain America',
-        text: 'Green hood, Latverian magic, steel mask… Fury, whoever sabotaged Avengers HQ is waiting behind the 100-Mark Final Exam doors!',
+        title: 'Clue #5: Reed’s Old Rival!',
+        heroes: [{ id: 'shuri', mood: 'think', facing: 'right' }, { id: 'reed', mood: 'think', facing: 'left' }],
+        speaker: 'shuri', speakerName: 'Shuri',
+        text: 'Green cloak, Latverian magic, steel faceplate… Reed, it is your old college rival waiting behind the 100-Mark Final Exam doors!',
       },
     ],
   };
@@ -176,7 +178,7 @@
     {
       selector: '.play-nav',
       step: 1,
-      title: 'Your 4 Helicarrier Decks',
+      title: 'Your 4 Multiverse Decks',
       text: 'Jump anytime between Hero Map (all 5 chapters), Gadget Lab (interactive Pivot/ETL toys), Final Exam (100-mark boss fight), and Phase 2 (SQL, Power BI & Tableau coming soon)!',
     },
     {
@@ -207,7 +209,7 @@
       selector: '.hw-dock',
       step: 6,
       title: 'Live Walking Patrol Deck!',
-      text: 'Click ANY spot on the deck floor to walk Nick Fury there! Tap any character to make them jump and talk out loud, press "Call Avenger!" to swap heroes, or tap "Intel Clue!" for a hint.',
+      text: 'Click ANY spot on the deck floor to walk Reed Richards there! Tap any character to make them jump and talk out loud, press "Call Avenger!" to swap heroes, or tap "Intel Clue!" for a hint.',
       isLast: true,
     },
   ];
@@ -266,7 +268,7 @@
                   ? `<button class="btn btn-soft btn-sm" onclick="StoryMode.skip()">Jump to Map</button>
                      <button class="btn btn-teal" onclick="StoryMode.startTour()">Start Guided HQ Tour &rarr;</button>`
                   : (isLast
-                    ? `<button class="btn btn-teal" onclick="StoryMode.skip()">${esc(sc.ctaNext || 'Let\'s Go! →')}</button>`
+                    ? `<button class="btn btn-teal" onclick="StoryMode.skip()">${esc(sc.ctaNext || "Let's Go! →")}</button>`
                     : `<button class="btn btn-orange" onclick="StoryMode.nextScene()">${esc(sc.ctaNext || 'Next →')}</button>`)}
               </div>
             </div>
@@ -296,7 +298,7 @@
             <button class="story-skip-btn" onclick="StoryMode.finishTour()">Skip Tour</button>
           </div>
           <div class="tour-card-body">
-            ${global.HeroCast ? HeroCast.renderAvatar('fury', { size: 64, mood: 'cheer' }) : ''}
+            ${global.HeroCast ? HeroCast.renderAvatar('reed', { size: 64, mood: 'cheer' }) : ''}
             <div>
               <h3>${esc(stop.title)}</h3>
               <p>${esc(stop.text)}</p>
@@ -307,7 +309,7 @@
             ${stop.isLast
               ? `<div style="display:flex;gap:8px;flex-wrap:wrap;">
                   <button class="btn btn-soft btn-sm" onclick="StoryMode.finishTour()">Explore Map</button>
-                  <button class="btn btn-orange btn-sm" onclick="StoryMode.finishTour(); if(globalThis.App) App.playMission('u1-l1');">Launch Mission 1 &rarr;</button>
+                  <button class="btn btn-orange btn-sm" onclick="StoryMode.finishTour(); if(globalThis.App) App.playMission('u1-l1');">Launch Mission 1 with Reed &rarr;</button>
                 </div>`
               : `<button class="btn btn-teal btn-sm" onclick="StoryMode.nextTourStep()">Next Control &rarr;</button>`}
           </div>
@@ -340,7 +342,7 @@
     s.tourIdx = 0;
     if (global.SoundFX) SoundFX.pop();
     renderOverlay();
-    speakHero('fury', `${TOUR_STOPS[0].title}. ${TOUR_STOPS[0].text}`);
+    speakHero('reed', `${TOUR_STOPS[0].title}. ${TOUR_STOPS[0].text}`);
   }
 
   function nextScene() {
@@ -396,20 +398,20 @@
       tag: `INFINITY DATA STONE #${unitNum} SECURED!`,
       title: `Chapter ${unitNum} Complete!`,
       heroes: [
-        { id: lead ? lead.id : 'ironman', mood: 'cheer', facing: 'right' },
-        { id: 'fury', mood: 'cheer', facing: 'left' },
+        { id: lead ? lead.id : 'sam', mood: 'cheer', facing: 'right' },
+        { id: 'reed', mood: 'cheer', facing: 'left' },
       ],
-      speaker: 'fury',
-      speakerName: 'Director Nick Fury',
+      speaker: 'reed',
+      speakerName: 'Reed Richards',
       text: clue
-        ? `Outstanding work, ${name}! You unlocked Stone #${unitNum}! New intel: ${clue.title} — ${clue.text}`
-        : `Outstanding work, ${name}! You secured Stone #${unitNum}!`,
+        ? `Brilliant work, ${name}! You unlocked Stone #${unitNum}! New intel: ${clue.title} — ${clue.text}`
+        : `Brilliant work, ${name}! You secured Stone #${unitNum}!`,
       ctaNext: 'Continue Mission →',
     }];
     s.sceneIdx = 0;
     if (global.SoundFX) SoundFX.fanfare();
     renderOverlay();
-    speakHero('fury', s.scenes[0].text);
+    speakHero('reed', s.scenes[0].text);
   }
 
   function playBossReveal(force) {
@@ -423,24 +425,24 @@
         tag: 'CLASSIFIED ALERT • FINAL EXAM DOORS OPEN',
         title: 'Who Was Behind It All?',
         heroes: [
-          { id: 'fury', mood: 'think', facing: 'right' },
+          { id: 'reed', mood: 'think', facing: 'right' },
           { id: 'shadow', mood: 'idle', facing: 'left' },
         ],
         speaker: 'shadow',
-        speakerName: '??? Hooded Villain',
-        text: `Emerald sparks… a green cloak… Latverian magic… and a shiny metal faceplate. You followed EVERY single clue, ${name}. Now witness my true face!`,
+        speakerName: '??? Hooded Rival',
+        text: `Emerald sparks… a green cloak… Latverian magic… and a shiny steel faceplate. You followed EVERY single clue, ${name}. Now witness my true face!`,
         ctaNext: 'UNMASK THE BOSS →',
       },
       {
         tag: 'FINAL EXAM BOSS UNMASKED!',
         title: 'IT IS DOCTOR DOOM!',
         heroes: [
-          { id: 'fury', mood: 'cheer', facing: 'right' },
+          { id: 'reed', mood: 'cheer', facing: 'right' },
           { id: 'doom', mood: 'idle', facing: 'left' },
         ],
         speaker: 'doom',
         speakerName: 'Doctor Doom',
-        text: `HA! I AM DOCTOR DOOM! Defeat my 100-Mark Final Exam if you dare! (And Nick Fury whispers: tap "Need Nick Fury's Hint?" on any round if you want backup!)`,
+        text: `AT LAST, RICHARDS — AND YOUR RECRUIT ${name}! I AM DOCTOR DOOM! Defeat my 100-Mark Final Exam if you dare! (Reed whispers: tap "Need Reed's Hint?" on any round for backup!)`,
         ctaNext: 'Face Doctor Doom →',
       },
     ];
@@ -455,7 +457,7 @@
       s.tourIdx += 1;
       if (global.SoundFX) SoundFX.pop();
       renderOverlay();
-      speakHero('fury', `${TOUR_STOPS[s.tourIdx].title}. ${TOUR_STOPS[s.tourIdx].text}`);
+      speakHero('reed', `${TOUR_STOPS[s.tourIdx].title}. ${TOUR_STOPS[s.tourIdx].text}`);
     } else {
       finishTour();
     }

@@ -1,14 +1,14 @@
 /* =========================================================
    js/heroWalker.js
    Persistent Live Helicarrier Hero Patrol Deck (#hero-stage-root)
-   Full-body walking, talking, click-to-walk & tap-to-talk
-   Marvel characters powered by Web Speech API + CSS stride!
+   Orchestrator: Reed Richards + Fantastic Four, Avengers, X-Men & Thunderbolts
+   Doctor Doom stays hidden until the Final Exam scene!
    ========================================================= */
 
 (function (global) {
   'use strict';
 
-  const BACKUP_IDS = ['ironman', 'spiderman', 'strange', 'hawkeye', 'cap', 'hulk', 'thor', 'widow', 'panther'];
+  const BACKUP_IDS = ['sam', 'sue', 'torch', 'thing', 'thor', 'loki', 'shuri', 'cyclops', 'magneto', 'yelena', 'bucky'];
   const BURSTS = ['BAM!', 'POW!', 'ZAP!', 'BOOM!', 'YES!'];
 
   const deck = {
@@ -17,9 +17,9 @@
     backupIdx: 0,
     clueIdx: 0,
     actors: [
-      { id: 'fury', x: 16, targetX: 24, facing: 'right', walking: false, talking: false, cheering: false, mood: 'idle', bubble: '', burst: '', lineIdx: 0 },
-      { id: 'ironman', x: 46, targetX: 46, facing: 'right', walking: false, talking: false, cheering: false, mood: 'idle', bubble: '', burst: '', lineIdx: 0 },
-      { id: 'spiderman', x: 78, targetX: 74, facing: 'left', walking: false, talking: false, cheering: false, mood: 'idle', bubble: '', burst: '', lineIdx: 0 },
+      { id: 'reed', x: 16, targetX: 24, facing: 'right', walking: false, talking: false, cheering: false, mood: 'idle', bubble: '', burst: '', lineIdx: 0 },
+      { id: 'sam', x: 46, targetX: 46, facing: 'right', walking: false, talking: false, cheering: false, mood: 'idle', bubble: '', burst: '', lineIdx: 0 },
+      { id: 'torch', x: 78, targetX: 74, facing: 'left', walking: false, talking: false, cheering: false, mood: 'idle', bubble: '', burst: '', lineIdx: 0 },
     ],
     timerId: null,
   };
@@ -32,7 +32,7 @@
     const hero = (global.HeroCast && HeroCast.HEROES[heroId]) || null;
     const muted = global.SoundFX ? SoundFX.isMuted() : false;
     if (muted || typeof window === 'undefined' || !('speechSynthesis' in window) || !text) {
-      setTimeout(() => { if (onDone) onDone(); }, Math.min(3400, Math.max(1800, text.length * 42)));
+      setTimeout(() => { if (onDone) onDone(); }, Math.min(3400, Math.max(1800, String(text || '').length * 42)));
       return;
     }
     try {
@@ -45,7 +45,6 @@
       u.onend = () => { if (onDone) onDone(); };
       u.onerror = () => { if (onDone) onDone(); };
       window.speechSynthesis.speak(u);
-      // Safety fallback in case browser skips onend
       setTimeout(() => { if (onDone) onDone(); }, 5500);
     } catch (_) {
       setTimeout(() => { if (onDone) onDone(); }, 2200);
@@ -65,14 +64,13 @@
       root.innerHTML = `
         <div class="hw-dock hw-collapsed">
           <button class="btn btn-teal btn-sm" onclick="HeroWalker.toggleDeck()">
-            Show Squad Patrol (${HeroCast.HEROES[lead.id].name} &amp; Fury)
+            Show Squad Patrol (${HeroCast.HEROES[lead.id].name} &amp; Reed)
           </button>
         </div>
       `;
       return;
     }
 
-    const active = deck.actors[1] || deck.actors[0];
     root.innerHTML = `
       <div class="hw-dock">
         <div class="hw-header">
@@ -92,7 +90,7 @@
         </div>
         <div class="hw-runway" onclick="HeroWalker.onRunwayClick(event)">
           ${deck.actors.map((a) => {
-            const h = HeroCast.HEROES[a.id] || HeroCast.HEROES.fury;
+            const h = HeroCast.HEROES[a.id] || HeroCast.HEROES.reed;
             const cls = [
               'hw-actor',
               a.walking ? 'is-walking' : '',
@@ -141,7 +139,7 @@
 
   function talkActor(actor, customLine, mood = 'idle', burst = '', autoSpeak = true) {
     if (!actor || !global.HeroCast) return;
-    const h = HeroCast.HEROES[actor.id] || HeroCast.HEROES.fury;
+    const h = HeroCast.HEROES[actor.id] || HeroCast.HEROES.reed;
     const line = customLine || h.lines[actor.lineIdx % h.lines.length];
     actor.lineIdx = (actor.lineIdx + 1) % h.lines.length;
     actor.talking = true;
@@ -244,11 +242,11 @@
       deck.actors[2].id = 'doom';
       deck.actors[2].facing = 'left';
       if (prevScene !== 'exam') {
-        talkActor(deck.actors[2], 'AT LAST! You followed every clue to the Final Exam — I AM DOCTOR DOOM!', 'idle', 'DOOM!', true);
+        talkActor(deck.actors[2], 'AT LAST, RICHARDS! You followed every clue to the Final Exam — I AM DOCTOR DOOM!', 'idle', 'DOOM!', true);
       }
     } else {
       if (deck.actors[2].id === 'doom') {
-        deck.actors[2].id = (heroId === 'spiderman' ? 'thor' : 'spiderman');
+        deck.actors[2].id = (heroId === 'torch' ? 'thor' : 'torch');
         deck.actors[2].bubble = '';
         deck.actors[2].burst = '';
         deck.actors[2].mood = 'idle';
@@ -289,12 +287,12 @@
           }, 3800);
         }
       } else {
-        const fury = getActor('fury');
-        if (fury && fury !== actor) {
-          fury.bubble = 'Another clue toward the Final Exam Boss!';
-          fury.mood = 'idle';
+        const reed = getActor('reed');
+        if (reed && reed !== actor) {
+          reed.bubble = 'Another clue toward the Final Exam Boss!';
+          reed.mood = 'idle';
           setTimeout(() => {
-            fury.bubble = '';
+            reed.bubble = '';
             renderDeck();
           }, 3800);
         }
@@ -307,6 +305,10 @@
     renderDeck();
   }
 
+  function speakLine(heroId, text) {
+    speak(heroId, text, null);
+  }
+
   function getState() {
     return deck;
   }
@@ -316,10 +318,6 @@
     if (!deck.timerId && typeof window !== 'undefined') {
       deck.timerId = setInterval(tick, 3200);
     }
-  }
-
-  function speakLine(heroId, text) {
-    speak(heroId, text, null);
   }
 
   global.HeroWalker = {
