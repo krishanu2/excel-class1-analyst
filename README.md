@@ -15,6 +15,6 @@ Calm, gamified, Class-1-simple interactive web app for mastering **Business Anal
 ## Run Locally
 Double-click `index.html` or run:
 ```bash
-node server.mjs
+node scripts/dev-server.mjs
 ```
 Then open `http://127.0.0.1:4173`.
