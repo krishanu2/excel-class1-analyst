@@ -2,7 +2,7 @@
    AVENGERS: EXCEL INITIATIVE — Story-Mode Academy
    Obsidian Steel + Latverian Emerald + Bold Comic Ink
    Walking, Talking Full-Body Marvel Patrol Deck
-   Strict 2-Font Pair: Bebas Neue + Helvetica Neue
+   Strict 2-Font Pair: Anton + Roboto (Avengers Blockbuster Pair)
    ========================================================= */
 
 :root {
@@ -54,8 +54,8 @@
   --forest: #0A6E41;
   --signal: #E62429;
 
-  --font-sans: 'Helvetica Neue', Helvetica, Arial, -apple-system, sans-serif;
-  --font-serif: 'Bebas Neue', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-sans: 'Roboto', sans-serif;
+  --font-serif: 'Anton', sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -74,8 +74,9 @@ html, body {
 h1, h2, h3 {
   font-family: var(--font-serif);
   font-weight: 400;
-  letter-spacing: 0.04em;
-  line-height: 1.04;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.06;
   color: var(--ink);
 }
 
@@ -3499,7 +3500,7 @@ body {
 }
 
 /* =========================================================
-   TYPOGRAPHY REFINEMENT — BEBAS NEUE + HELVETICA NEUE ONLY
+   TYPOGRAPHY REFINEMENT — ONLY AVENGERS PAIR (ANTON + ROBOTO)
    ========================================================= */
 code, pre, .excel-formula-input, .recipe-code {
   font-family: var(--font-sans);
@@ -3508,22 +3509,25 @@ code, pre, .excel-formula-input, .recipe-code {
 }
 .lp-title {
   font-family: var(--font-serif);
-  font-size: clamp(2.4rem, 4.4vw, 3.4rem);
-  letter-spacing: 0.035em;
-  line-height: 0.98;
+  text-transform: uppercase;
+  font-size: clamp(2.2rem, 4.1vw, 3.15rem);
+  letter-spacing: 0.025em;
+  line-height: 1.02;
 }
 .story-rail-head h2,
 .ep-sheet-title,
 .story-modal-title,
 .theater-banner h1 {
   font-family: var(--font-serif);
-  letter-spacing: 0.035em;
-  line-height: 1.02;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.06;
 }
 .brand-title {
   font-family: var(--font-serif);
-  letter-spacing: 0.05em;
-  font-size: 1.38rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 1.32rem;
 }
 .ep-name,
 .ep-m-info strong,
@@ -3532,5 +3536,5 @@ code, pre, .excel-formula-input, .recipe-code {
 .btn,
 .play-nav-btn {
   font-family: var(--font-sans);
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
