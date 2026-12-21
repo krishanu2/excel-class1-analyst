@@ -250,7 +250,7 @@
         <div class="dock-box">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
             <h4 style="margin:0;">2-Day Excel Goal</h4>
-            <span style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--u1-dark);">${done}/${all.length}</span>
+            <span style="font-family:var(--font-sans);font-size:0.78rem;font-weight:700;color:var(--u1-dark);">${done}/${all.length}</span>
           </div>
           <div class="progress-bar"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
           <p style="font-size:0.8rem;color:var(--ink-2);margin:10px 0 14px;">
@@ -549,7 +549,7 @@
         ${MotionViz.renderMotionLesson(lesson.id, lesson.motion)}
         <div style="background:var(--ink);color:#fff;border-radius:14px;padding:16px 20px;margin-top:16px;text-align:center;">
           <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:#9CA3AF;font-weight:700;margin-bottom:4px;">Formula Pattern</div>
-          <code style="font-family:var(--font-mono);font-size:1.02rem;color:#6EE7B7;font-weight:700;">${esc(lesson.formula)}</code>
+          <code style="font-family:var(--font-sans);font-size:1.02rem;color:#6EE7B7;font-weight:700;">${esc(lesson.formula)}</code>
         </div>
       `;
       leftAction = `<button class="btn btn-ghost btn-sm" onclick="App.setQuestStep(1)">${QuestVisuals.ICONS.arrowLeft} Story</button>`;
@@ -846,17 +846,17 @@
         <div class="grid-3" style="text-align:left;margin-bottom:24px;">
           <div class="card-soft">
             <span class="badge badge-sky">Section A</span>
-            <strong style="display:block;font-family:var(--font-display);font-size:1.15rem;margin-top:6px;">25 MCQs (50m)</strong>
+            <strong style="display:block;font-family:var(--font-sans);font-size:1.15rem;margin-top:6px;">25 MCQs (50m)</strong>
             <span style="font-size:0.78rem;color:var(--ink-2);">5 per Unit &times; 2 marks</span>
           </div>
           <div class="card-soft">
             <span class="badge badge-amber">Section B</span>
-            <strong style="display:block;font-family:var(--font-display);font-size:1.15rem;margin-top:6px;">10 Live Grids (50m)</strong>
+            <strong style="display:block;font-family:var(--font-sans);font-size:1.15rem;margin-top:6px;">10 Live Grids (50m)</strong>
             <span style="font-size:0.78rem;color:var(--ink-2);">2 per Unit &times; 5 marks</span>
           </div>
           <div class="card-soft">
             <span class="badge badge-emerald">Guarantee</span>
-            <strong style="display:block;font-family:var(--font-display);font-size:1.15rem;margin-top:6px;">80+ Certified</strong>
+            <strong style="display:block;font-family:var(--font-sans);font-size:1.15rem;margin-top:6px;">80+ Certified</strong>
             <span style="font-size:0.78rem;color:var(--ink-2);">Targeted re-drill if &lt;80</span>
           </div>
         </div>
@@ -885,7 +885,7 @@
           <header class="focus-header">
             <div class="focus-header-inner">
               <button class="close-x" onclick="App.exitExam()">&times;</button>
-              <strong style="font-family:var(--font-display);">100-Mark Exam Report Card</strong>
+              <strong style="font-family:var(--font-sans);">100-Mark Exam Report Card</strong>
               <button class="btn btn-ink btn-sm" style="margin-left:auto;" onclick="App.startExam(${state.examTimed})">Retake Exam</button>
             </div>
           </header>

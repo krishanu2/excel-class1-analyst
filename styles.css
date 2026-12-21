@@ -1,6 +1,6 @@
 /* =========================================================
    ExcelClass1 — Swiss Editorial x Tactile 3D Game Path
-   Typography: Helvetica Neue + Instrument Serif + IBM Plex Mono
+   Strict 2-Font Pair: Helvetica Neue + Instrument Serif
    Palette: Pure White, Alabaster, Carbon Ink, Signal Orange, Forest Emerald
    ========================================================= */
 
@@ -30,7 +30,11 @@
 
   --font-sans: 'Helvetica Neue', Helvetica, Arial, -apple-system, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+code, pre, .excel-table td, .excel-formula-input, .excel-cell-ref, .puzzle-tile, .m-block, .dock-stat, .q-dot {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -185,7 +189,7 @@ a:hover { color: var(--signal); }
   gap: 5px;
   padding: 9px 8px;
   border-radius: 10px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.76rem;
   font-weight: 600;
   border: 1px solid var(--line);
@@ -266,7 +270,7 @@ a:hover { color: var(--signal); }
 }
 
 .path-hero-kicker {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -323,7 +327,7 @@ a:hover { color: var(--signal); }
 }
 
 .unit-banner-kicker {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -343,7 +347,7 @@ a:hover { color: var(--signal); }
 .unit-banner.is-active-unit h2 { color: var(--white); }
 
 .unit-banner-count {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 600;
   padding: 6px 12px;
@@ -401,7 +405,7 @@ a:hover { color: var(--signal); }
 }
 
 .corridor-art-caption {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -436,7 +440,7 @@ a:hover { color: var(--signal); }
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.92rem;
   font-weight: 700;
   transition: transform 0.1s ease, box-shadow 0.1s ease;
@@ -493,7 +497,7 @@ a:hover { color: var(--signal); }
   transform: translateX(-50%);
   background: var(--ink);
   color: var(--white);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -532,7 +536,7 @@ a:hover { color: var(--signal); }
 }
 
 .stone-sub {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.69rem;
   color: var(--ink-3);
   margin-top: 3px;
@@ -659,7 +663,7 @@ a:hover { color: var(--signal); }
 @keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
 .step-kicker {
-  display: inline-block; font-family: var(--font-mono); font-size: 0.7rem;
+  display: inline-block; font-family: var(--font-sans); font-size: 0.7rem;
   font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em; color: var(--signal); margin-bottom: 10px;
 }
 
@@ -694,7 +698,7 @@ a:hover { color: var(--signal); }
 .puzzle-bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin: 18px 0; }
 
 .puzzle-tile {
-  font-family: var(--font-mono); font-size: 0.88rem; font-weight: 600;
+  font-family: var(--font-sans); font-size: 0.88rem; font-weight: 600;
   padding: 10px 15px; border-radius: 10px; border: 1.5px solid var(--line-strong);
   background: var(--white); color: var(--ink); cursor: pointer;
   box-shadow: 0 3px 0 var(--line); transition: transform 0.1s ease, border-color 0.12s ease;
@@ -712,7 +716,7 @@ a:hover { color: var(--signal); }
 .motion-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 .motion-stage { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 22px 16px; min-height: 144px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
 .motion-blocks { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
-.m-block { padding: 9px 14px; border-radius: 9px; border: 1.5px solid var(--line-strong); background: var(--white); font-family: var(--font-mono); font-size: 0.84rem; font-weight: 600; transition: all 0.25s ease; }
+.m-block { padding: 9px 14px; border-radius: 9px; border: 1.5px solid var(--line-strong); background: var(--white); font-family: var(--font-sans); font-size: 0.84rem; font-weight: 600; transition: all 0.25s ease; }
 .m-block.highlight { border-color: var(--forest); background: var(--forest-soft); color: var(--forest-dark); transform: scale(1.05); }
 .m-block.warn      { border-color: var(--signal); background: var(--signal-soft); color: var(--signal-dark); }
 .m-block.dim       { opacity: 0.3; }
@@ -721,14 +725,14 @@ a:hover { color: var(--signal); }
 
 .excel-formula-bar { display: flex; align-items: center; gap: 10px; background: var(--alabaster); border: 1.5px solid var(--line-strong); border-radius: 12px; padding: 8px 13px; margin: 14px 0; }
 .excel-formula-bar:focus-within { border-color: var(--ink); background: var(--white); }
-.excel-cell-ref { font-family: var(--font-mono); font-weight: 700; font-size: 0.8rem; background: var(--white); border: 1px solid var(--line-strong); border-radius: 7px; padding: 4px 10px; }
+.excel-cell-ref { font-family: var(--font-sans); font-weight: 700; font-size: 0.8rem; background: var(--white); border: 1px solid var(--line-strong); border-radius: 7px; padding: 4px 10px; }
 .excel-fx { font-family: var(--font-serif); font-style: italic; font-size: 1.15rem; color: var(--forest); }
-.excel-formula-input { flex: 1; font-family: var(--font-mono); font-size: 0.92rem; font-weight: 600; border: none; background: transparent; outline: none; color: var(--ink); }
+.excel-formula-input { flex: 1; font-family: var(--font-sans); font-size: 0.92rem; font-weight: 600; border: none; background: transparent; outline: none; color: var(--ink); }
 
 .excel-grid-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--line-strong); margin: 14px 0; }
 .excel-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-.excel-table th { background: var(--alabaster); color: var(--ink-2); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; border: 1px solid var(--line); padding: 7px 10px; text-align: center; }
-.excel-table td { border: 1px solid var(--line); padding: 9px 11px; font-family: var(--font-mono); font-size: 0.83rem; background: var(--white); cursor: pointer; }
+.excel-table th { background: var(--alabaster); color: var(--ink-2); font-family: var(--font-sans); font-size: 0.72rem; font-weight: 600; border: 1px solid var(--line); padding: 7px 10px; text-align: center; }
+.excel-table td { border: 1px solid var(--line); padding: 9px 11px; font-family: var(--font-sans); font-size: 0.83rem; background: var(--white); cursor: pointer; }
 .excel-table td.row-hdr { background: var(--alabaster); color: var(--ink-3); text-align: center; font-weight: 600; width: 34px; cursor: default; }
 .excel-table td.hdr-cell { background: #FAFAF8; font-family: var(--font-sans); font-weight: 700; color: var(--ink); }
 .excel-table td.target-cell { background: var(--signal-soft); border: 2px dashed var(--signal); font-weight: 700; color: var(--signal-dark); }
@@ -749,12 +753,12 @@ a:hover { color: var(--signal); }
 .opt-key {
   width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--line-strong);
   display: inline-flex; align-items: center; justify-content: center;
-  font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; flex-shrink: 0;
+  font-family: var(--font-sans); font-size: 0.76rem; font-weight: 700; flex-shrink: 0;
 }
 .mcq-opt.selected .opt-key { background: var(--ink); border-color: var(--ink); color: #fff; }
 
 .q-jumper { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px; background: var(--alabaster); border-radius: 12px; border: 1px solid var(--line); margin-bottom: 18px; }
-.q-dot { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--white); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+.q-dot { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--white); font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600; cursor: pointer; }
 .q-dot.current  { border-color: var(--ink); background: var(--ink); color: #fff; }
 .q-dot.answered { border-color: var(--forest); background: var(--forest-soft); color: var(--forest-dark); }
 
@@ -763,7 +767,7 @@ a:hover { color: var(--signal); }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 
-.badge { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.04em; text-transform: uppercase; }
+.badge { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-sans); font-size: 0.68rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.04em; text-transform: uppercase; }
 .badge-emerald { background: var(--forest-soft); color: var(--forest-dark); }
 .badge-amber   { background: var(--signal-soft); color: var(--signal-dark); }
 .badge-sky     { background: var(--alabaster); color: var(--ink-2); border: 1px solid var(--line); }
@@ -776,13 +780,13 @@ a:hover { color: var(--signal); }
 
 .pivot-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
 .pivot-box { background: var(--alabaster); border: 1px solid var(--line); border-radius: 10px; padding: 11px; }
-.pivot-box label { display: block; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600; text-transform: uppercase; color: var(--ink-3); margin-bottom: 5px; }
+.pivot-box label { display: block; font-family: var(--font-sans); font-size: 0.66rem; font-weight: 600; text-transform: uppercase; color: var(--ink-3); margin-bottom: 5px; }
 .pivot-box select { width: 100%; padding: 7px 9px; border-radius: 7px; border: 1px solid var(--line-strong); background: #fff; font-weight: 600; font-size: 0.83rem; }
 
 .bar-visual-row { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 0.84rem; }
 .bar-label { width: 96px; font-weight: 600; text-align: right; flex-shrink: 0; }
 .bar-track { flex: 1; background: var(--stone); height: 22px; border-radius: 999px; overflow: hidden; }
-.bar-fill { height: 100%; background: var(--forest); display: flex; align-items: center; padding-left: 10px; color: #fff; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; transition: width 0.35s ease; }
+.bar-fill { height: 100%; background: var(--forest); display: flex; align-items: center; padding-left: 10px; color: #fff; font-family: var(--font-sans); font-size: 0.72rem; font-weight: 600; transition: width 0.35s ease; }
 
 .certificate-card { border: 2px solid var(--ink); border-radius: 18px; padding: 38px 32px; text-align: center; margin: 24px 0; background: var(--white); }
 

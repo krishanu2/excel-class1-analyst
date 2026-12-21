@@ -171,7 +171,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
           <div>
             <span class="badge badge-emerald">Interactive Live Pivot Table Builder</span>
-            <h3 style="margin-top:6px;font-family:var(--font-play);font-size:1.25rem;">Toy-Bucket Sorter: Slice 10 Sales Rows Instantly</h3>
+            <h3 style="margin-top:6px;font-family:var(--font-sans);font-size:1.25rem;">Toy-Bucket Sorter: Slice 10 Sales Rows Instantly</h3>
           </div>
           <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.84rem;font-weight:700;cursor:pointer;">
             <input type="checkbox" ${pivotCfg.showPct ? 'checked' : ''} onchange="MotionViz.updatePivot('${containerId}','showPct',this.checked)" />
@@ -331,7 +331,7 @@
     el.innerHTML = `
       <div class="card">
         <span class="badge badge-cobalt">Power Query ETL Robot</span>
-        <h3 style="margin:6px 0 4px;font-family:var(--font-play);font-size:1.25rem;">Clean Messy Data Once &rarr; Click Refresh Forever</h3>
+        <h3 style="margin:6px 0 4px;font-family:var(--font-sans);font-size:1.25rem;">Clean Messy Data Once &rarr; Click Refresh Forever</h3>
         <p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:14px;">
           Class-1 Analogy: Imagine a LEGO washing machine. You drop dirty bricks in, set 3 buttons once, and next month you just press <strong>Refresh</strong>!
         </p>
@@ -377,27 +377,27 @@
     el.innerHTML = `
       <div class="card">
         <span class="badge badge-amber">What-If Analysis: Goal Seek</span>
-        <h3 style="margin:6px 0 4px;font-family:var(--font-play);font-size:1.25rem;">The Reverse Calculator (Boss Asks: "How Many Units to Hit Profit?")</h3>
+        <h3 style="margin:6px 0 4px;font-family:var(--font-sans);font-size:1.25rem;">The Reverse Calculator (Boss Asks: "How Many Units to Hit Profit?")</h3>
         <p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:14px;">
           Price = <strong>$50</strong> | Cost per Toy = <strong>$30</strong> | Shop Rent = <strong>$2,000</strong>. Slide your boss's profit goal and watch Goal Seek solve backward!
         </p>
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
-          <label style="font-weight:800;font-size:0.9rem;">Target Profit: <span style="color:var(--emerald);font-family:var(--font-mono);">$${Number(targetProfit).toLocaleString()}</span></label>
-          <input type="range" min="0" max="20000" step="500" value="${targetProfit}" style="flex:1;min-width:200px;accent-color:var(--emerald);"
+          <label style="font-weight:800;font-size:0.9rem;">Target Profit: <span style="color:var(--forest);font-family:var(--font-sans);">$${Number(targetProfit).toLocaleString()}</span></label>
+          <input type="range" min="0" max="20000" step="500" value="${targetProfit}" style="flex:1;min-width:200px;accent-color:var(--forest);"
             oninput="MotionViz.renderGoalSeekLab('${containerId}', Number(this.value))" />
         </div>
         <div class="grid-3">
           <div class="card-soft">
             <div style="font-size:0.75rem;font-weight:800;color:var(--ink-subtle);text-transform:uppercase;">Solved Units Needed</div>
-            <div style="font-size:1.6rem;font-family:var(--font-mono);font-weight:800;color:var(--emerald);">${requiredUnits.toLocaleString()} units</div>
+            <div style="font-size:1.6rem;font-family:var(--font-sans);font-weight:800;color:var(--forest);">${requiredUnits.toLocaleString()} units</div>
           </div>
           <div class="card-soft">
             <div style="font-size:0.75rem;font-weight:800;color:var(--ink-subtle);text-transform:uppercase;">Required Revenue</div>
-            <div style="font-size:1.6rem;font-family:var(--font-mono);font-weight:800;color:var(--cobalt);">$${revenue.toLocaleString()}</div>
+            <div style="font-size:1.6rem;font-family:var(--font-sans);font-weight:800;color:var(--ink);">$${revenue.toLocaleString()}</div>
           </div>
           <div class="card-soft">
             <div style="font-size:0.75rem;font-weight:800;color:var(--ink-subtle);text-transform:uppercase;">Break-Even Point ($0 Profit)</div>
-            <div style="font-size:1.6rem;font-family:var(--font-mono);font-weight:800;color:var(--amber);">100 units</div>
+            <div style="font-size:1.6rem;font-family:var(--font-sans);font-weight:800;color:var(--signal);">100 units</div>
           </div>
         </div>
       </div>
