@@ -287,21 +287,18 @@
       const uDone = u.lessons.filter((l) => state.completedLessons[l.id]).length;
       const isSel = selCh === u.number;
       const cleared = uDone === u.lessons.length;
-      const lead = HeroCast.getHeroForUnit(u.number);
       return `
-        <button class="map-island room-${u.number} ${isSel ? 'selected' : ''} ${cleared ? 'cleared' : ''}" onclick="App.selectChapter(${u.number})">
-          <div class="island-top">
-            <span class="island-realm-pill">${meta.realm}</span>
-            <span class="island-stars" aria-label="${uDone} of 4 done">${u.lessons.map((l) => state.completedLessons[l.id] ? '&#9733;' : '&#9734;').join('')}</span>
+        <button class="ep-poster room-${u.number} ${isSel ? 'selected' : ''} ${cleared ? 'cleared' : ''}" onclick="App.selectChapter(${u.number})">
+          <div class="ep-poster-art">
+            <img src="${QuestVisuals.getUnitArtPath(u.number)}" alt="${meta.name}" />
+            <span class="ep-num-badge">EP 0${u.number}</span>
+            <span class="ep-prog-badge">${uDone}/4</span>
           </div>
-          <div class="island-hero-stage">
-            <div class="island-art-3d">
-              <img src="${QuestVisuals.getUnitArtPath(u.number)}" alt="${meta.name}" />
-            </div>
+          <div class="ep-poster-body">
+            <span class="ep-realm">${meta.realm}</span>
+            <strong class="ep-name">${meta.name.split(':').pop().trim()}</strong>
+            <span class="ep-stars">${u.lessons.map((l) => state.completedLessons[l.id] ? '&#9733;' : '&#9734;').join('')}</span>
           </div>
-          <div class="island-hero-tag">${lead.name}</div>
-          <div class="island-name">${meta.name}</div>
-          <div class="island-sub">${cleared ? 'Stone Secured!' : `${uDone}/4 missions`}</div>
         </button>
       `;
     }
@@ -360,156 +357,122 @@
       const doneInUnit = unit.lessons.filter((l) => state.completedLessons[l.id]).length;
       const clue = HeroCast.DOOM_CLUES[unit.number - 1];
       spotlightHtml = `
-        <div class="chapter-spotlight room-${unit.number}">
-          <div class="spotlight-head">
-            <div class="spotlight-head-text">
-              <span class="room-tag">${meta.realm} &bull; Chapter ${unit.number} &bull; ${meta.stone} &bull; ${doneInUnit}/4 Done</span>
-              <h2>${meta.name}</h2>
-              <p><strong>${lead.name}:</strong> "${lead.quote}"</p>
-              <button class="btn btn-soft btn-sm" style="margin-top:8px;" onclick="StoryMode.playChapterIntro(${unit.number})">Watch Chapter Story &rarr;</button>
+        <section class="episode-sheet room-${unit.number}">
+          <div class="ep-brief-col">
+            <div class="ep-brief-banner">
+              <img src="${QuestVisuals.getUnitArtPath(unit.number)}" alt="${meta.name}" />
+              <span class="ep-num-badge">EPISODE 0${unit.number} &bull; ${meta.realm}</span>
             </div>
-            <div class="spotlight-dual-art">
-              ${HeroCast.renderAvatar(lead.id, { size: 84, mood: doneInUnit === 4 ? 'cheer' : 'idle' })}
-              <div class="spotlight-art" style="width:76px;height:76px;border-radius:18px;">
-                <img src="${QuestVisuals.getUnitArtPath(unit.number)}" alt="" style="width:62px;height:62px;" />
-              </div>
-            </div>
-          </div>
-          <div class="spotlight-missions">
-            ${unit.lessons.map((l, idx) => {
-              const done = !!state.completedLessons[l.id];
-              const lHero = HeroCast.getHeroForLesson(l.id);
-              const parts = l.title.split(':');
-              const shortLabel = parts[0];
-              const fullName = parts.slice(1).join(':').trim() || shortLabel;
-              const recipePreview = String(l.formula || '').split(' ')[0];
-              return `
-                <button class="spotlight-card ${done ? 'done' : ''}" onclick="App.playMission('${l.id}')">
-                  <div class="sc-top">
-                    <div class="sc-hero-row">
-                      ${HeroCast.renderAvatar(lHero.id, { size: 40, mood: done ? 'cheer' : 'idle' })}
-                      <span class="sc-hero-name">${lHero.name}</span>
-                    </div>
-                    <span class="sc-status">${done ? '&#10003; DONE' : 'PLAY &rarr;'}</span>
-                  </div>
-                  <div class="sc-title">${esc(shortLabel)}</div>
-                  <div class="sc-desc">${esc(fullName)}</div>
-                  <code class="sc-formula">${esc(recipePreview)}</code>
-                </button>
-              `;
-            }).join('')}
-          </div>
-          ${clue ? `
-            <div class="clue-strip">
-              <div>
-                <span class="clue-tag">${esc(clue.title)}</span>
-                <span class="clue-text"><strong>${esc(clue.finder)} reports:</strong> "${esc(clue.text)}"</span>
-              </div>
+            <h2 class="ep-sheet-title">${meta.name}</h2>
+            <p class="ep-sheet-story">${esc(meta.blurb)}</p>
+            <div class="ep-sheet-actions">
+              <button class="btn btn-soft btn-sm" onclick="StoryMode.playChapterIntro(${unit.number})">&#9654; Watch Episode Cutscene</button>
               <button class="btn btn-soft btn-sm" onclick="HeroWalker.dropClue()">Hear Clue</button>
             </div>
-          ` : ''}
-        </div>
+            ${clue ? `
+              <div class="ep-clue-box">
+                <span class="clue-tag">${esc(clue.title)}</span>
+                <p><strong>${esc(clue.finder)}:</strong> "${esc(clue.text)}"</p>
+              </div>
+            ` : ''}
+          </div>
+          <div class="ep-missions-col">
+            <div class="ep-missions-head">
+              <h3>4 Story Missions (${doneInUnit}/4 Done)</h3>
+              <span class="ep-stone-pill">${meta.stone}</span>
+            </div>
+            <div class="ep-mission-list">
+              ${unit.lessons.map((l, idx) => {
+                const done = !!state.completedLessons[l.id];
+                const parts = l.title.split(':');
+                const shortLabel = parts[0];
+                const recipePreview = String(l.formula || '').split(' ')[0];
+                const lHero = HeroCast.getHeroForLesson(l.id);
+                return `
+                  <button class="ep-mission-row ${done ? 'done' : ''}" onclick="App.playMission('${l.id}')">
+                    <span class="ep-m-num">0${idx + 1}</span>
+                    <div class="ep-m-info">
+                      <strong>${esc(shortLabel)}</strong>
+                      <span>With ${esc(lHero.name)} &bull; <code>${esc(recipePreview)}</code></span>
+                    </div>
+                    <span class="ep-m-cta">${done ? '&#10003; Done' : 'Play &rarr;'}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </section>
       `;
     }
 
     return `
       <div class="world-wrap">
-        <!-- ZONE A: Clean 3D Hero Launchpad (Zero Clutter — Instant What / Why / How!) -->
-        <section class="launchpad-3d">
-          <div class="lp-main">
-            <div class="lp-head">
-              <div class="lp-avatar-3d">
-                ${HeroCast.renderAvatar('sam', { size: 96, mood: doneCount > 0 ? 'cheer' : 'idle' })}
+        <!-- ZONE A: Widescreen Cinematic Story-Mode Stage -->
+        <section class="cinema-stage launchpad-3d">
+          <img src="assets/map-bg.jpg" alt="Multiverse Realms Backdrop" class="cinema-bg-img" />
+          <div class="cinema-scrim"></div>
+          <div class="cinema-grid">
+            <div class="cinema-left">
+              <span class="lp-pill-3d">3-MONTH BUSINESS ANALYST SAGA &bull; ACT I: 2-DAY EXCEL</span>
+              <h1 class="lp-title">Stop the Incursion. <span class="serif">Master Excel.</span></h1>
+              <p class="lp-sub">Play the full story from Logan, Deadpool &amp; OG Spider-Man’s First Incursion to Loki, Steve’s Family &amp; the Stark Solution — then unlock SQL, Power BI, Tableau &amp; land your Business Analyst job in 3 months.</p>
+
+              <div class="how-3-strip" aria-label="How every lesson works">
+                <div class="how-3-card"><span class="how-num">1</span><div><strong>Play a Toy</strong><span>See WHY it works</span></div></div>
+                <div class="how-3-card"><span class="how-num">2</span><div><strong>Snap Blocks</strong><span>Build the formula</span></div></div>
+                <div class="how-3-card"><span class="how-num">3</span><div><strong>Run Live</strong><span>Solve real Excel</span></div></div>
               </div>
-              <div class="lp-copy">
-                <span class="lp-pill-3d">3-MONTH JOB-READY BUSINESS ANALYST SAGA &bull; ACT I: EXCEL (2 DAYS)</span>
-                <h1 class="lp-title">Master Excel in <span class="serif">3 Easy Steps</span></h1>
-                <p class="lp-sub">From the First Incursion (Logan, Deadpool &amp; OG Spider-Man) to Loki, Steve’s Family &amp; the Stark Solution — master Excel in 2 days, then unlock SQL, Power BI, Tableau &amp; land your BA job in 3 months!</p>
+
+              <div class="lp-cta-row">
+                <button class="btn btn-teal btn-3d-xl" onclick="App.playMission('${nextL.id}')">
+                  &#9654; ${doneCount > 0 ? `Continue Mission ${doneCount + 1}` : `Start Episode 1: ${nextL.title.split(':')[0]}`}
+                </button>
+                <button class="btn btn-soft btn-sm" onclick="StoryMode.openIntro()">Watch Full Story</button>
+                <button class="btn btn-soft btn-sm" onclick="StoryMode.startTour()">Controls Tour</button>
               </div>
             </div>
 
-            <div class="how-3-strip" aria-label="How every lesson works">
-              <div class="how-3-card">
-                <span class="how-num">1</span>
-                <div><strong>Play a Toy</strong><span>Learn WHY it works (no typing!)</span></div>
+            <aside class="cinema-poster-card lp-vault-3d">
+              <div class="cinema-hero-portrait">
+                <img src="assets/hero-sam-3d.jpg" alt="Sam Wilson 3D Hero Guide" />
+                <span class="cinema-portrait-tag">SAM WILSON &bull; MISSION LEAD</span>
               </div>
-              <div class="how-3-card">
-                <span class="how-num">2</span>
-                <div><strong>Snap Blocks</strong><span>Build the formula like LEGO</span></div>
+              <div class="cinema-progress-box">
+                <div class="trophy-head">
+                  <h3 style="color:#FFFFFF;font-size:1rem;">Saga Progress</h3>
+                  <span class="tabular trophy-pct" style="color:#00D084;">${doneCount}/${all.length}</span>
+                </div>
+                <div class="progress-rail" aria-label="Mission progress">
+                  <div class="progress-fill" style="width:${Math.max(5, pctDone)}%;"></div>
+                </div>
+                <div style="font-size:0.78rem;color:#94A3B8;margin-top:4px;">${doneCount === 0 ? 'Complete 5 Episodes to unlock the 100-Mark Battleworld Final Exam!' : `${pctDone}% complete — keep advancing the story!`}</div>
               </div>
-              <div class="how-3-card">
-                <span class="how-num">3</span>
-                <div><strong>Run It Live</strong><span>Watch Excel solve it for real!</span></div>
-              </div>
-            </div>
-
-            <div class="lp-cta-row">
-              <button class="btn btn-teal btn-3d-xl" onclick="App.playMission('${nextL.id}')">
-                ${doneCount > 0 ? `Continue Mission ${doneCount + 1}: ${nextL.title.split(':')[0]}` : `Start Mission 1: ${nextL.title.split(':')[0]}`} &rarr;
-              </button>
-              <button class="btn btn-soft btn-sm" onclick="StoryMode.openIntro()">Watch Story</button>
-              <button class="btn btn-soft btn-sm" onclick="StoryMode.startTour()">Quick Tour</button>
-            </div>
+            </aside>
           </div>
-
-          <aside class="lp-vault-3d">
-            <div class="trophy-head">
-              <h3>Your 5 Data Stones</h3>
-              <span class="tabular trophy-pct">${doneCount}/${all.length}</span>
-            </div>
-            <div class="progress-rail" aria-label="Mission progress">
-              <div class="progress-fill" style="width:${Math.max(5, pctDone)}%;"></div>
-            </div>
-            <div class="trophy-sub">${doneCount === 0 ? 'Finish 4 missions in any realm to unlock its 3D Stone!' : `${pctDone}% complete — keep going!`}</div>
-            <div class="sticker-grid-6">
-              ${CurriculumData.UNITS.map((u) => {
-                const cleared = u.lessons.every((l) => state.completedLessons[l.id]);
-                return `
-                  <button class="sticker-slot ${cleared ? 'unlocked' : ''}" onclick="App.selectChapter(${u.number})" title="Chapter ${u.number}: ${CHAPTER_META[u.number].name}">
-                    <img src="${QuestVisuals.getUnitArtPath(u.number)}" alt="" />
-                    <span>${CHAPTER_META[u.number].short}</span>
-                  </button>
-                `;
-              }).join('')}
-              <button class="sticker-slot ${crownWon ? 'unlocked' : ''}" onclick="App.selectChapter('boss')" title="Final Exam (100 Marks)">
-                <img src="assets/boss-crown.jpg" alt="" />
-                <span>BOSS</span>
-              </button>
-            </div>
-          </aside>
         </section>
 
-        <!-- ZONE B: 2.5D Elevated Multiverse World Map -->
-        <section class="adventure-board board-3d">
-          <div class="map-banner-art map-3d-frame">
-            <img src="assets/map-bg.jpg" alt="Multiverse Realms Map" />
-            <div class="map-banner-overlay">
-              <span class="lp-pill-3d" style="background:#00D084;color:#0B1018;">PICK A REALM BELOW</span>
-              <strong>Tap any 3D realm card to see its 4 missions</strong>
+        <!-- ZONE B: Connected Horizontal 6-Episode Story Timeline -->
+        <section class="story-rail-section map-3d-frame">
+          <div class="story-rail-head">
+            <div>
+              <span class="lp-pill-3d" style="margin-bottom:4px;">STORY CHAPTER SELECT</span>
+              <h2>Follow the 6-Episode Multiverse Saga</h2>
             </div>
+            <span class="story-rail-hint">Tap any episode poster to open its 4 missions below &darr;</span>
           </div>
-
-          <div class="day-divider"><span>DAY 1 &bull; CORE EXCEL SUPERPOWERS</span></div>
-          <div class="map-trail-row">
-            ${day1Units.map(renderIsland).join('')}
-          </div>
-
-          <div class="day-divider" style="margin-top:22px;"><span>DAY 2 &bull; ANALYST MASTERY &amp; FINAL EXAM</span></div>
-          <div class="map-trail-row">
-            ${day2Units.map(renderIsland).join('')}
-            <button class="map-island room-boss ${selCh === 'boss' ? 'selected' : ''} ${crownWon ? 'cleared' : ''}" onclick="App.selectChapter('boss')">
-              <div class="island-top">
-                <span class="island-realm-pill">FINAL BOSS</span>
-                <span class="island-stars">${crownWon ? '&#9733;&#9733;&#9733;' : '100M'}</span>
+          <div class="story-rail">
+            ${CurriculumData.UNITS.map(renderIsland).join('')}
+            <button class="ep-poster room-boss ${selCh === 'boss' ? 'selected' : ''} ${crownWon ? 'cleared' : ''}" onclick="App.selectChapter('boss')">
+              <div class="ep-poster-art">
+                <img src="assets/boss-crown.jpg" alt="Final Exam Crown" />
+                <span class="ep-num-badge boss-badge">FINALE</span>
+                <span class="ep-prog-badge">100M</span>
               </div>
-              <div class="island-hero-stage">
-                <div class="island-art-3d">
-                  <img src="assets/boss-crown.jpg" alt="Final Exam Crown" />
-                </div>
+              <div class="ep-poster-body">
+                <span class="ep-realm">BATTLEWORLD</span>
+                <strong class="ep-name">??? Final Exam</strong>
+                <span class="ep-stars">${state.bestExamScore !== null ? `${state.bestExamScore}/100` : 'Unmask Boss'}</span>
               </div>
-              <div class="island-hero-tag">Secret Rival</div>
-              <div class="island-name">??? Final Exam</div>
-              <div class="island-sub">${state.bestExamScore !== null ? `Best: ${state.bestExamScore}/100` : 'Unmask at 100 Marks'}</div>
             </button>
           </div>
         </section>

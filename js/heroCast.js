@@ -12,7 +12,7 @@
     reed: {
       id: 'reed', name: 'Reed Richards', short: 'REED', role: 'Mister Fantastic • Guide',
       unit: null, accent: '#2563EB', depth: '#1E3A8A', glow: '#60A5FA',
-      crest: '4', img: null,
+      crest: '4', img: 'assets/unit-1-lock.jpg',
       voice: { pitch: 0.96, rate: 1.02 },
       quote: 'Every Excel formula is just a 3-step gadget — let us solve it together!',
       lines: [
@@ -24,7 +24,7 @@
     sue: {
       id: 'sue', name: 'Sue Storm', short: 'SUE', role: 'Invisible Woman • Earth-828',
       unit: 1, accent: '#0284C7', depth: '#075985', glow: '#38BDF8',
-      crest: '4', img: null,
+      crest: '4', img: 'assets/unit-1-lock.jpg',
       voice: { pitch: 1.24, rate: 1.02 },
       quote: 'Data Validation acts like an invisible force-field that blocks typos!',
       lines: [
@@ -35,7 +35,7 @@
     torch: {
       id: 'torch', name: 'Human Torch', short: 'TORCH', role: 'Slicer Stone Lead • Rift',
       unit: 2, accent: '#EA580C', depth: '#9A3412', glow: '#FB923C',
-      crest: 'F', img: null,
+      crest: 'F', img: 'assets/unit-2-slice.jpg',
       voice: { pitch: 1.28, rate: 1.12 },
       quote: 'Flame on! Slice secret codes with RIGHT and weld keys with TEXTJOIN!',
       lines: [
@@ -46,7 +46,7 @@
     thing: {
       id: 'thing', name: 'The Thing', short: 'THING', role: 'Ben Grimm • Earth-828',
       unit: 3, accent: '#D97706', depth: '#92400E', glow: '#FBBF24',
-      crest: 'B', img: null,
+      crest: 'B', img: 'assets/unit-3-logic.jpg',
       voice: { pitch: 0.66, rate: 0.88 },
       quote: "It's clobberin' time for #DIV/0! crashes and messy spaces!",
       lines: [
@@ -68,7 +68,7 @@
     thor: {
       id: 'thor', name: 'Thor', short: 'THOR', role: 'Thunder Analyst • Avengers',
       unit: 2, accent: '#1D4ED8', depth: '#1E3A8A', glow: '#93C5FD',
-      crest: '⚡', img: null,
+      crest: '⚡', img: 'assets/unit-2-slice.jpg',
       voice: { pitch: 0.76, rate: 0.95 },
       quote: 'AVERAGE shares coins equally, and SORT(-1) puts the mightiest at #1!',
       lines: [
@@ -79,7 +79,7 @@
     loki: {
       id: 'loki', name: 'Loki', short: 'LOKI', role: 'Logic Stone Lead • TVA',
       unit: 3, accent: '#059669', depth: '#064E3B', glow: '#34D399',
-      crest: 'L', img: null,
+      crest: 'L', img: 'assets/unit-3-logic.jpg',
       voice: { pitch: 0.88, rate: 0.96 },
       quote: 'SUMIFS balances every timeline rule, and Goal Seek solves profit backward!',
       lines: [
@@ -90,7 +90,7 @@
     shuri: {
       id: 'shuri', name: 'Shuri', short: 'SHURI', role: 'Pivot Stone Lead • Wakanda',
       unit: 5, accent: '#7C3AED', depth: '#4C1D95', glow: '#A78BFA',
-      crest: 'W', img: null,
+      crest: 'W', img: 'assets/unit-5-pivot.jpg',
       voice: { pitch: 1.28, rate: 1.08 },
       quote: 'XLOOKUP looks left or right cleanly, and Profit Margin = (Rev - Cost) / Rev!',
       lines: [
@@ -101,7 +101,7 @@
     cyclops: {
       id: 'cyclops', name: 'Cyclops', short: 'CYCLOPS', role: 'Seeker Stone Lead • Earth-10005',
       unit: 4, accent: '#E11D48', depth: '#881337', glow: '#FB7185',
-      crest: 'X', img: null,
+      crest: 'X', img: 'assets/unit-4-lookup.jpg',
       voice: { pitch: 0.94, rate: 1.02 },
       quote: 'Lock onto Column 1 with VLOOKUP and always pass FALSE for exact match!',
       lines: [
@@ -112,7 +112,7 @@
     magneto: {
       id: 'magneto', name: 'Magneto', short: 'MAGNETO', role: 'Master of Pivots • Earth-10005',
       unit: 5, accent: '#991B1B', depth: '#450A0A', glow: '#F87171',
-      crest: 'M', img: null,
+      crest: 'M', img: 'assets/unit-5-pivot.jpg',
       voice: { pitch: 0.68, rate: 0.9 },
       quote: 'Pull 10,000 scattered rows into clean magnetic Pivot Buckets in 1 drag!',
       lines: [
@@ -123,7 +123,7 @@
     yelena: {
       id: 'yelena', name: 'Yelena Belova', short: 'YELENA', role: 'Data Cleaner • Thunderbolts',
       unit: 1, accent: '#475569', depth: '#1E293B', glow: '#94A3B8',
-      crest: 'Y', img: null,
+      crest: 'Y', img: 'assets/unit-1-lock.jpg',
       voice: { pitch: 1.18, rate: 1.04 },
       quote: 'Scrub messy underscores with SUBSTITUTE and scan sideways with HLOOKUP!',
       lines: [
@@ -134,7 +134,7 @@
     bucky: {
       id: 'bucky', name: 'Bucky Barnes', short: 'BUCKY', role: 'Duplicate Hunter • Thunderbolts',
       unit: 1, accent: '#334155', depth: '#0F172A', glow: '#94A3B8',
-      crest: '★', img: null,
+      crest: '★', img: 'assets/unit-1-lock.jpg',
       voice: { pitch: 0.82, rate: 0.95 },
       quote: 'Use UNIQUE so every city is counted once without deleting raw data!',
       lines: [
@@ -145,7 +145,7 @@
     logan: {
       id: 'logan', name: 'Logan (Wolverine)', short: 'LOGAN', role: 'Incursion Survivor • Earth-10005',
       unit: 4, accent: '#EAB308', depth: '#713F12', glow: '#FDE047',
-      crest: 'W', img: null,
+      crest: 'W', img: 'assets/unit-4-lookup.jpg',
       voice: { pitch: 0.68, rate: 0.92 },
       quote: 'We survived the first Incursion on Earth-10005 — now help us build the Stark Solution!',
       lines: [
@@ -156,7 +156,7 @@
     deadpool: {
       id: 'deadpool', name: 'Deadpool', short: 'POOL', role: 'Rift Scout • Earth-10005',
       unit: 4, accent: '#DC2626', depth: '#7F1D1D', glow: '#F87171',
-      crest: 'DP', img: null,
+      crest: 'DP', img: 'assets/unit-4-lookup.jpg',
       voice: { pitch: 1.18, rate: 1.1 },
       quote: 'Maximum effort! Learn Excel in 2 days and land that Business Analyst job in 3 months!',
       lines: [
@@ -167,7 +167,7 @@
     spidey_og: {
       id: 'spidey_og', name: 'OG Spider-Man', short: 'SPIDEY', role: 'Earth-96283 Defender',
       unit: 2, accent: '#DC2626', depth: '#1E3A8A', glow: '#60A5FA',
-      crest: 'S', img: null,
+      crest: 'S', img: 'assets/unit-2-slice.jpg',
       voice: { pitch: 1.12, rate: 1.04 },
       quote: 'With great data comes great responsibility — protect every Earth without hurting anyone!',
       lines: [
@@ -178,7 +178,7 @@
     steve: {
       id: 'steve', name: 'Steve Rogers', short: 'STEVE', role: 'Earth-828 Protector • Family',
       unit: 1, accent: '#1D4ED8', depth: '#1E3A8A', glow: '#93C5FD',
-      crest: '★', img: null,
+      crest: '★', img: 'assets/hero-sam-3d.jpg',
       voice: { pitch: 0.88, rate: 0.98 },
       quote: 'Loki hid Peggy, James, and me on Earth-828 — now we stand together to finish the Stark Solution!',
       lines: [
@@ -189,7 +189,7 @@
     shadow: {
       id: 'shadow', name: 'Mystery Boss ???', short: '???', role: 'Classified Final Exam Boss',
       unit: 'boss', accent: '#00B86B', depth: '#064E3B', glow: '#34D399',
-      crest: '?', img: null,
+      crest: '?', img: 'assets/boss-crown.jpg',
       voice: { pitch: 0.68, rate: 0.9 },
       quote: 'Collect all 5 clues and open the Final Exam… if you dare!',
       lines: [
@@ -200,7 +200,7 @@
     doom: {
       id: 'doom', name: 'Doctor Doom', short: 'DOOM', role: 'Battleworld Final Exam Boss',
       unit: 'boss', accent: '#00B86B', depth: '#022C22', glow: '#34D399',
-      crest: 'D', img: null,
+      crest: 'D', img: 'assets/boss-crown.jpg',
       voice: { pitch: 0.64, rate: 0.86 },
       quote: 'At last, Richards! Face my 100-Mark Battleworld Final Exam!',
       lines: [
@@ -234,24 +234,21 @@
     return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  /* 3D Sculpted Metallic Medallion / 3D Portrait Token (ZERO 2D SVG!) */
+  /* 3D Framed Art Medallion (ZERO clipped letters, ZERO 2D SVGs!) */
   function renderAvatar(id, opts = {}) {
     const h = HEROES[id] || HEROES.reed;
     const size = opts.size || 68;
     const mood = opts.mood || 'idle';
-    const isPhoto = !!h.img;
+    const artSrc = h.img || 'assets/hero-sam-3d.jpg';
     return `
-      <div class="token-3d mood-${mood} hero-${h.id} ${isPhoto ? 'has-3d-img' : ''}"
+      <div class="token-3d mood-${mood} hero-${h.id} has-3d-img"
            style="width:${size}px;height:${size}px;--tok-accent:${h.accent};--tok-depth:${h.depth};--tok-glow:${h.glow};"
            role="img" aria-label="${esc(h.name)}">
         <div class="token-3d-rim"></div>
         <div class="token-3d-face">
-          ${isPhoto
-            ? `<img src="${h.img}" alt="${esc(h.name)}" class="token-3d-photo" />`
-            : `<span class="token-3d-crest">${esc(h.crest)}</span>
-               <span class="token-3d-mini">${esc(h.short)}</span>`}
+          <img src="${artSrc}" alt="${esc(h.name)}" class="token-3d-photo" />
         </div>
-        <div class="token-3d-shine"></div>
+        <span class="token-3d-tag">${esc(h.short)}</span>
         ${mood === 'cheer' ? '<div class="token-3d-spark" aria-hidden="true">&#10022;</div>' : ''}
       </div>
     `;
