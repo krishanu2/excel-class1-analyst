@@ -28,6 +28,7 @@
     view: 'world', // world | stage | arcade | exam | soon
     beepQuoteIdx: 0,
     showAudit: false,
+    showScience: false,
 
     completedLessons: {},
     xp: 0,
@@ -35,9 +36,10 @@
     roadmapNotify: {},
     studentName: 'Super Analyst',
 
-    // Active Mission Stage (1..4)
+    // Active Mission Stage (3-Stage Bruner CPA Loop: 1 Concrete | 2 Pictorial | 3 Abstract)
     activeLessonId: 'u1-l1',
     step: 1,
+    showMotion: false,
     audioCaption: null,
     puzzleBank: [],
     puzzleSnapped: [],
@@ -167,6 +169,8 @@
   }
 
   function toggleAudit() { state.showAudit = !state.showAudit; render(); }
+  function toggleScience() { state.showScience = !state.showScience; render(); }
+  function toggleMotion() { state.showMotion = !state.showMotion; render(); }
 
   function playMission(lessonId) {
     if (global.SoundFX) SoundFX.pop();
@@ -176,6 +180,8 @@
     const lesson = all.find((l) => l.id === lessonId) || all[0];
     state.activeLessonId = lesson.id;
     state.step = 1;
+    state.showMotion = false;
+    if (global.CPAGames) CPAGames.resetGame(lesson.id);
     state.lessonGrid = { ...lesson.drill.grid };
     state.lessonSelectedCell = lesson.drill.targetCell;
     state.lessonFeedback = null;
@@ -252,10 +258,34 @@
                 ${doneCount > 0 ? `Play Next: ${nextL.title.split(':')[0]}` : 'Start Chapter 1 Adventure'} &rarr;
               </button>
               <button class="btn btn-soft btn-sm" onclick="App.navigate('arcade')">Play Pivot &amp; ETL Games</button>
+              <button class="btn btn-soft btn-sm" onclick="App.toggleScience()">${state.showScience ? 'Hide' : 'Learning Science (CPA + Zero-Stress)'}</button>
               <button class="btn btn-soft btn-sm" onclick="App.toggleAudit()">${state.showAudit ? 'Hide' : 'Parent / Analyst Audit'}</button>
             </div>
           </div>
         </section>
+
+        ${state.showScience ? `
+          <div class="card" style="margin-bottom:24px;border-color:var(--cobalt);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h3>Why Kids Actually Master Excel Here (Zero-Stress Learning Science)</h3>
+              <button class="btn btn-soft btn-sm" onclick="App.toggleScience()">Close</button>
+            </div>
+            <div class="grid-3">
+              <div class="card-soft">
+                <strong>1. Bruner's CPA Loop</strong>
+                <p style="font-size:0.84rem;color:var(--ink-2);margin-top:4px;">Every single topic starts with a <strong>Concrete</strong> playable toy (no typing!), bridges to a <strong>Pictorial</strong> fridge-magnet recipe, then unlocks the <strong>Abstract</strong> live Excel grid.</p>
+              </div>
+              <div class="card-soft">
+                <strong>2. Sweller's Low Cognitive Load</strong>
+                <p style="font-size:0.84rem;color:var(--ink-2);margin-top:4px;">One single topic at a time. Calm matte Montessori canvas, big tactile targets, and progressive disclosure so a Class 1–2 learner never feels overwhelmed.</p>
+              </div>
+              <div class="card-soft">
+                <strong>3. Zero Color-Coding Fluff</strong>
+                <p style="font-size:0.84rem;color:var(--ink-2);margin-top:4px;">Audited against <code>4hv6R3aUSjs</code>: every cosmetic formatting chapter was cut so 100% of energy builds real Business Analyst fluency.</p>
+              </div>
+            </div>
+          </div>
+        ` : ''}
 
         ${state.showAudit ? `
           <div class="card" style="margin-bottom:24px;">
@@ -492,47 +522,49 @@
 
     let body = '';
     if (state.step === 1) {
+      const cpaDone = global.CPAGames ? CPAGames.isCompleted(lesson.id) : true;
       body = `
         <div style="text-align:center;">
-          <span class="room-tag" style="--room-color:var(--orange);--room-tint:var(--peach);">Part 1 of 4 &bull; Story Time</span>
+          <span class="room-tag" style="--room-color:var(--orange);--room-tint:var(--peach);">Step 1 of 3 &bull; Concrete Play</span>
           <h1 style="font-size:1.95rem;margin-bottom:8px;">${lesson.title}</h1>
         </div>
-        <img src="${QuestVisuals.getUnitArtPath(lesson.unitNumber)}" alt="" class="theater-hero-art" />
-        <div class="beep-dialogue">
-          <img src="assets/mascot-robot.jpg" alt="Beep" />
+        <div class="beep-dialogue" style="margin:12px 0;">
+          <img src="${QuestVisuals.getUnitArtPath(lesson.unitNumber)}" alt="" />
           <p>"${lesson.analogy}"</p>
         </div>
-        <div class="card-soft" style="font-size:0.9rem;color:var(--ink-2);">
-          <strong style="color:var(--ink);">Why real Business Analysts love this:</strong> ${lesson.analystWhy}
-        </div>
+        ${global.CPAGames ? CPAGames.renderGame(lesson.id) : ''}
         <div class="stage-footer">
           <button class="btn btn-soft btn-sm" onclick="App.navigate('world')">&larr; Back to World</button>
-          <button class="btn btn-orange" onclick="App.setStep(2)">Watch Beep Do It &rarr;</button>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            ${!cpaDone ? `<button class="btn btn-soft btn-sm" onclick="App.setStep(2)">Skip to Recipe &rarr;</button>` : ''}
+            <button class="btn ${cpaDone ? 'btn-teal' : 'btn-orange'}" onclick="App.setStep(2)">Aha! See the Excel Recipe &rarr;</button>
+          </div>
         </div>
       `;
     } else if (state.step === 2) {
-      body = `
-        <div style="text-align:center;margin-bottom:10px;">
-          <span class="room-tag" style="--room-color:var(--cobalt);--room-tint:#EEF3FF;">Part 2 of 4 &bull; Watch It Move</span>
-          <h1 style="font-size:1.8rem;">Watch How the Magic Works!</h1>
-        </div>
-        ${MotionViz.renderMotionLesson(lesson.id, lesson.motion)}
-        <div style="background:var(--ink);color:#fff;border-radius:18px;padding:16px 20px;text-align:center;margin-top:14px;">
-          <div style="font-size:0.74rem;text-transform:uppercase;color:#A1A1AA;font-weight:700;margin-bottom:4px;">Beep's Secret Recipe</div>
-          <code style="font-size:1.08rem;font-weight:800;color:#6EE7B7;">${esc(lesson.formula)}</code>
-        </div>
-        <div class="stage-footer">
-          <button class="btn btn-soft btn-sm" onclick="App.setStep(1)">&larr; Story</button>
-          <button class="btn btn-orange" onclick="App.setStep(3)">Play Magnet Puzzle &rarr;</button>
-        </div>
-      `;
-    } else if (state.step === 3) {
       const snappedIds = new Set(state.puzzleSnapped.map((s) => s.id));
       body = `
         <div style="text-align:center;">
-          <span class="room-tag" style="--room-color:var(--violet);--room-tint:var(--lavender);">Part 3 of 4 &bull; Fridge-Magnet Game (+10 Coins)</span>
-          <h1 style="font-size:1.8rem;">${pz.title}</h1>
-          <p style="font-size:0.95rem;color:var(--ink-2);margin-top:4px;">Tap the colorful magnets in order to build Beep's formula!</p>
+          <span class="room-tag" style="--room-color:var(--cobalt);--room-tint:var(--lavender);">Step 2 of 3 &bull; Pictorial Bridge (+10 Coins)</span>
+          <h1 style="font-size:1.8rem;">Turn the Toy into an Excel Recipe!</h1>
+        </div>
+
+        <div style="background:var(--ink);color:#fff;border-radius:18px;padding:16px 20px;text-align:center;margin:14px 0;">
+          <div style="font-size:0.74rem;text-transform:uppercase;color:#B8B2A6;font-weight:700;margin-bottom:4px;">Beep's Secret Recipe</div>
+          <code style="font-size:1.08rem;font-weight:800;color:#8CE0B5;">${esc(lesson.formula)}</code>
+          <div style="font-size:0.82rem;color:#E7DFCE;margin-top:6px;">${lesson.analystWhy}</div>
+        </div>
+
+        <div style="text-align:center;margin-bottom:10px;">
+          <button class="btn btn-soft btn-sm" onclick="App.toggleMotion()">
+            ${state.showMotion ? 'Hide Step-by-Step Animation' : 'Watch Step-by-Step Animation'}
+          </button>
+        </div>
+        ${state.showMotion ? MotionViz.renderMotionLesson(lesson.id, lesson.motion) : ''}
+
+        <div style="text-align:center;margin-top:16px;">
+          <h3 style="font-size:1.15rem;">${pz.title}</h3>
+          <p style="font-size:0.9rem;color:var(--ink-2);margin-top:2px;">Tap the magnets in order to build Beep's formula!</p>
         </div>
 
         <div class="magnet-board ${state.puzzlePassed ? 'pass' : ''}">
@@ -549,11 +581,11 @@
 
         <div class="stage-footer">
           <div style="display:flex;gap:8px;">
-            <button class="btn btn-soft btn-sm" onclick="App.setStep(2)">&larr; Back</button>
+            <button class="btn btn-soft btn-sm" onclick="App.setStep(1)">&larr; Play Toy Again</button>
             <button class="btn btn-soft btn-sm" onclick="App.resetMagnets()">Clear Magnets</button>
           </div>
           ${state.puzzlePassed
-            ? `<button class="btn btn-teal" onclick="App.setStep(4)">Play Live Toy-Box Excel &rarr;</button>`
+            ? `<button class="btn btn-teal" onclick="App.setStep(3)">Play Live Toy-Box Excel &rarr;</button>`
             : `<button class="btn btn-orange" onclick="App.checkMagnets()">Check Magnets &#10003;</button>`}
         </div>
       `;
@@ -563,7 +595,7 @@
       const raw = state.lessonGrid[sel] !== undefined ? String(state.lessonGrid[sel]) : '';
       body = `
         <div style="text-align:center;">
-          <span class="room-tag" style="--room-color:var(--teal);--room-tint:var(--mint);">Part 4 of 4 &bull; Live Toy-Box Excel (+50 Coins!)</span>
+          <span class="room-tag" style="--room-color:var(--teal);--room-tint:var(--mint);">Step 3 of 3 &bull; Abstract Mastery (+50 Coins!)</span>
           <h1 style="font-size:1.75rem;">Your Turn on the Real Grid!</h1>
           <p style="font-size:0.98rem;font-weight:700;color:var(--ink-2);margin-top:6px;">${esc(lesson.drill.prompt)}</p>
         </div>
@@ -608,7 +640,7 @@
 
         <div class="stage-footer">
           <div style="display:flex;gap:8px;">
-            <button class="btn btn-soft btn-sm" onclick="App.setStep(3)">&larr; Magnets</button>
+            <button class="btn btn-soft btn-sm" onclick="App.setStep(2)">&larr; Recipe</button>
             <button class="btn btn-soft btn-sm" onclick="App.toggleHint()">${state.lessonShowHint ? 'Hide Clue' : 'Need a Clue?'}</button>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -628,7 +660,7 @@
         <div class="stage-top">
           <button class="btn btn-soft btn-sm" onclick="App.navigate('world')">&larr; World</button>
           <div class="stage-steps">
-            ${[1, 2, 3, 4].map((n) => `<div class="step-pip ${n < state.step ? 'done' : (n === state.step ? 'current' : '')}"></div>`).join('')}
+            ${[1, 2, 3].map((n) => `<div class="step-pip ${n < state.step ? 'done' : (n === state.step ? 'current' : '')}"></div>`).join('')}
           </div>
           <button class="btn btn-ink btn-sm" id="stage-audio-btn" onclick="App.toggleVoice()">
             ${AudioTutor.isPlaying() ? 'Stop Voice' : 'Hear Beep & Ms. Maya'}
@@ -1046,6 +1078,9 @@
     pokeBeep,
     toggleMute,
     toggleAudit,
+    toggleScience,
+    toggleMotion,
+    rerenderStage: render,
     playMission,
     setStep,
     toggleVoice,
