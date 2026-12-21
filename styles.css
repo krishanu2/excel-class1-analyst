@@ -2069,6 +2069,96 @@ button, input, select { font-family: inherit; }
   pointer-events: none;
 }
 
+/* Classified Doom Mystery Clues, Reveal Banner & Exam Hint Box */
+.clue-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: var(--doom-tint);
+  border: 2px solid var(--doom-green-dark);
+  border-left: 7px solid var(--doom-green);
+  border-radius: 16px;
+}
+.clue-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--ink);
+  color: var(--doom-green);
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-right: 8px;
+}
+.clue-text {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.clue-dossier {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 14px 16px;
+  background: var(--ink);
+  border: 2.5px solid var(--doom-green);
+  border-radius: 18px;
+}
+.clue-dossier-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  color: var(--doom-green);
+}
+.clue-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #1A2320;
+  border: 1.5px solid #2D3D36;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 0.84rem;
+  color: #E2EAE5;
+}
+.clue-item.unlocked {
+  border-color: var(--doom-green);
+  background: #122E22;
+}
+
+.reveal-banner {
+  background: var(--ink);
+  color: #FFFFFF;
+  border: 3px solid var(--doom-green);
+  border-radius: 18px;
+  padding: 12px 18px;
+  margin-bottom: 12px;
+  box-shadow: 4px 4px 0 var(--doom-green);
+}
+
+.exam-hint-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-left: 7px solid var(--hero-gold);
+  border-radius: 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 880px) {
   .comic-hero { grid-template-columns: 1fr; }

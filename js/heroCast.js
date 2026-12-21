@@ -18,11 +18,11 @@
       unit: null, bgColor: '#1E2422', accent: '#00B86B',
       voice: { pitch: 0.78, rate: 0.98 },
       suit: { body: '#171A19', trim: '#2E3432', boot: '#111111', glove: '#1E2220', cape: '#171A19', emblem: 'fury' },
-      quote: 'Focus, recruit! Every Doom-Grid falls to one clean formula.',
+      quote: 'Focus, recruit! Every messed-up grid hides a clue to the Final Exam Boss.',
       lines: [
-        'Listen up, recruit! Doctor Doom messed up our data. Let us fix it with Excel!',
+        'Listen up, recruit! Someone in a green cloak jammed our data. Follow the 5 clues!',
         'Click anywhere on the deck and I will patrol right over!',
-        'One step at a time: Gadget, Formula, then HQ Console. You got this!',
+        'One step at a time: Gadget, Formula, then HQ Console. Unmask the boss at the end!',
       ],
     },
     ironman: {
@@ -33,7 +33,7 @@
       quote: 'Lock that cell tight with $ signs — just like locking an arc reactor!',
       lines: [
         'Genius tip: add dollar signs to lock a cell before copying down!',
-        'Jarvis says Doctor Doom hates clean formulas. Let us build one!',
+        'Jarvis found emerald green sparks on our vault — someone is hiding behind the Final Exam!',
         'Tap me again anytime you need a Stark-tech pep talk!',
       ],
     },
@@ -93,7 +93,7 @@
       quote: 'HULK SMASH bad inputs, blank rows, and #DIV/0! crashes!',
       lines: [
         'HULK SMASH MESSY SPACES! TRIM makes text super clean!',
-        'Doctor Doom tiny villain! Hulk squash bad formulas!',
+        'Who is Mystery Boss in green cloak?! Hulk ready to smash Final Exam!',
         'Good job puny smart hero! Keep smashing Excel missions!',
       ],
     },
@@ -118,7 +118,7 @@
       lines: [
         'Find and Replace cleans 1,000 sneaky typos in a single blink.',
         'HLOOKUP sweeps right across the top row like a stealth scan.',
-        'Sharp eyes, rookie. Doctor Doom never saw that coming!',
+        'Sharp eyes, rookie. That masked villain never saw us coming!',
       ],
     },
     panther: {
@@ -131,6 +131,18 @@
         'XLOOKUP looks left or right — no column counting ever needed.',
         'Combine AND rules like a Wakandan shield gate!',
         'Data forever! Keep training hard, young analyst.',
+      ],
+    },
+    shadow: {
+      id: 'shadow', name: 'Mystery Boss ???', short: '???', role: 'Classified Final Exam Boss',
+      unit: 'boss', bgColor: '#16241E', accent: '#00B86B',
+      voice: { pitch: 0.68, rate: 0.9 },
+      suit: { body: '#0D1110', trim: '#00B86B', boot: '#0D1110', glove: '#1E2925', cape: '#0A6E41', emblem: 'shadow' },
+      quote: 'Follow all 5 clues to the Final Exam… if you dare discover who I am!',
+      lines: [
+        'You found another clue… wait until you open the Final Exam doors!',
+        'Emerald sparks, a green cloak, a metal mask… do you know my name yet?',
+        'Master all 5 Data Stones first. I will be waiting in the 100-Mark Final Exam!',
       ],
     },
     doom: {
@@ -178,6 +190,14 @@
     'u5-l3': 'hulk',
     'u5-l4': 'strange',
   };
+
+  const DOOM_CLUES = [
+    { unit: 1, finder: 'Iron Man', title: 'Clue #1: Emerald Sparks', text: 'Whoever jammed our Stark Tower tax vault left crackling EMERALD GREEN sparks behind…' },
+    { unit: 2, finder: 'Spider-Man', title: 'Clue #2: The Green Cloak', text: 'My spider-sense spotted a heavy DARK GREEN CLOAK vanishing outside the Slicer Lab!' },
+    { unit: 3, finder: 'Doctor Strange', title: 'Clue #3: Latverian Magic', text: 'Ancient sorcery mixed with tech from a kingdom called LATVERIA is scrambling our IF formulas…' },
+    { unit: 4, finder: 'Hawkeye', title: 'Clue #4: The Iron Mask', text: 'My radar locked onto a shiny METAL FACEPLATE watching the Final Exam gates!' },
+    { unit: 5, finder: 'Captain America', title: 'Clue #5: Final Warning', text: 'Green hood, Latverian magic, steel mask… Fury, the Final Exam Boss is waiting behind those doors!' },
+  ];
 
   const SQUAD_ORDER = [
     'fury', 'ironman', 'spiderman', 'strange', 'hawkeye',
@@ -344,6 +364,19 @@
           <path class="hw-mouth" d="M51,71 Q60,76 69,71" fill="none" stroke="#A855F7" stroke-width="2.4" stroke-linecap="round"/>
         `;
 
+      case 'shadow':
+        return `
+          <!-- Mysterious Hooded Silhouette -->
+          <path d="M22,78 C18,32 34,12 60,12 C86,12 102,32 98,78 L92,90 L28,90 Z" fill="#0D1110" stroke="#00B86B" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M32,78 C30,38 42,22 60,22 C78,22 90,38 88,78 Z" fill="#16241E"/>
+          <!-- Glowing Emerald Eye Slits -->
+          <polygon points="41,49 55,52 53,56 41,55" fill="#00B86B"/>
+          <polygon points="79,49 65,52 67,56 79,55" fill="#00B86B"/>
+          <!-- Subtle Question-Mark Curve drawn with paths -->
+          <path class="hw-mouth" d="M54,67 C54,62 66,62 66,67 C66,70 60,71 60,75" fill="none" stroke="#00B86B" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="60" cy="81" r="2.2" fill="#00B86B"/>
+        `;
+
       case 'doom':
       default:
         return `
@@ -386,6 +419,8 @@
         return '<polygon points="55,95 65,95 60,102 65,109 55,109 60,102" fill="#E62429" stroke="#0D1110" stroke-width="1.4"/>';
       case 'panther':
         return '<path d="M44,90 Q60,104 76,90" fill="none" stroke="#CBD5E1" stroke-width="3.5" stroke-linecap="round"/>';
+      case 'shadow':
+        return '<circle cx="60" cy="100" r="6" fill="#00B86B" stroke="#0D1110" stroke-width="2"/>';
       case 'doom':
         return '<circle cx="44" cy="91" r="5" fill="#F7B917" stroke="#0D1110" stroke-width="2"/><circle cx="76" cy="91" r="5" fill="#F7B917" stroke="#0D1110" stroke-width="2"/><line x1="49" y1="91" x2="71" y2="91" stroke="#F7B917" stroke-width="3"/>';
       default:
@@ -504,6 +539,7 @@
     HEROES,
     UNIT_HERO,
     LESSON_HERO,
+    DOOM_CLUES,
     SQUAD_ORDER,
     getHeroForUnit,
     getHeroForLesson,

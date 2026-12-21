@@ -15,10 +15,11 @@
     collapsed: false,
     scene: 'world',
     backupIdx: 0,
+    clueIdx: 0,
     actors: [
       { id: 'fury', x: 16, targetX: 24, facing: 'right', walking: false, talking: false, cheering: false, mood: 'idle', bubble: '', burst: '', lineIdx: 0 },
       { id: 'ironman', x: 46, targetX: 46, facing: 'right', walking: false, talking: false, cheering: false, mood: 'idle', bubble: '', burst: '', lineIdx: 0 },
-      { id: 'doom', x: 80, targetX: 74, facing: 'left', walking: false, talking: false, cheering: false, mood: 'idle', bubble: '', burst: '', lineIdx: 0 },
+      { id: 'spiderman', x: 78, targetX: 74, facing: 'left', walking: false, talking: false, cheering: false, mood: 'idle', bubble: '', burst: '', lineIdx: 0 },
     ],
     timerId: null,
   };
@@ -83,7 +84,9 @@
           <div class="hw-controls">
             <button class="hw-btn" onclick="HeroWalker.talkNow()">Talk!</button>
             <button class="hw-btn hw-btn-blue" onclick="HeroWalker.summonBackup()">Call Avenger!</button>
-            <button class="hw-btn hw-btn-doom" onclick="HeroWalker.tapHero('doom')">Taunt Doom!</button>
+            ${deck.scene === 'exam'
+              ? `<button class="hw-btn hw-btn-doom" onclick="HeroWalker.tapHero('doom')">Taunt Doom!</button>`
+              : `<button class="hw-btn hw-btn-doom" onclick="HeroWalker.dropClue()">Intel Clue!</button>`}
             <button class="hw-btn" onclick="HeroWalker.toggleDeck()" title="Minimize deck">&minus;</button>
           </div>
         </div>
@@ -226,17 +229,38 @@
     tapHero(slot.id);
   }
 
+  function dropClue() {
+    if (!global.HeroCast || !HeroCast.DOOM_CLUES || !HeroCast.DOOM_CLUES.length) return;
+    const clue = HeroCast.DOOM_CLUES[deck.clueIdx % HeroCast.DOOM_CLUES.length];
+    deck.clueIdx = (deck.clueIdx + 1) % HeroCast.DOOM_CLUES.length;
+    if (global.SoundFX) SoundFX.doomZap();
+    talkActor(deck.actors[0], `${clue.title}: ${clue.text}`, 'think', 'CLUE!', true);
+  }
+
   function setScene(scene, heroId) {
+    const prevScene = deck.scene;
     deck.scene = scene || 'world';
-    if (heroId && global.HeroCast && HeroCast.HEROES[heroId]) {
-      const slot = deck.actors[1];
-      if (heroId === 'doom') {
-        talkActor(deck.actors[2], 'Ready to face my Doomsday Exam?', 'idle', 'DOOM!', false);
-      } else if (slot.id !== heroId) {
-        slot.id = heroId;
-        slot.facing = 'right';
-        slot.mood = 'idle';
-        slot.bubble = '';
+    if (deck.scene === 'exam') {
+      deck.actors[2].id = 'doom';
+      deck.actors[2].facing = 'left';
+      if (prevScene !== 'exam') {
+        talkActor(deck.actors[2], 'AT LAST! You followed every clue to the Final Exam — I AM DOCTOR DOOM!', 'idle', 'DOOM!', true);
+      }
+    } else {
+      if (deck.actors[2].id === 'doom') {
+        deck.actors[2].id = (heroId === 'spiderman' ? 'thor' : 'spiderman');
+        deck.actors[2].bubble = '';
+        deck.actors[2].burst = '';
+        deck.actors[2].mood = 'idle';
+      }
+      if (heroId && heroId !== 'doom' && heroId !== 'shadow' && global.HeroCast && HeroCast.HEROES[heroId]) {
+        const slot = deck.actors[1];
+        if (slot.id !== heroId) {
+          slot.id = heroId;
+          slot.facing = 'right';
+          slot.mood = 'idle';
+          slot.bubble = '';
+        }
       }
     }
     renderDeck();
@@ -253,15 +277,27 @@
     const burst = mood === 'cheer' ? 'BOOM!' : '';
     talkActor(actor, line, mood || 'idle', burst, autoSpeak);
     if (mood === 'cheer' && actor.id !== 'doom') {
-      const doom = getActor('doom');
-      if (doom) {
-        doom.bubble = 'NOOO! My Doom-Grid!';
-        doom.mood = 'think';
-        setTimeout(() => {
-          doom.bubble = '';
-          doom.mood = 'idle';
-          renderDeck();
-        }, 3800);
+      if (deck.scene === 'exam') {
+        const doom = getActor('doom');
+        if (doom) {
+          doom.bubble = 'NOOO! My Doom-Grid!';
+          doom.mood = 'think';
+          setTimeout(() => {
+            doom.bubble = '';
+            doom.mood = 'idle';
+            renderDeck();
+          }, 3800);
+        }
+      } else {
+        const fury = getActor('fury');
+        if (fury && fury !== actor) {
+          fury.bubble = 'Another clue toward the Final Exam Boss!';
+          fury.mood = 'idle';
+          setTimeout(() => {
+            fury.bubble = '';
+            renderDeck();
+          }, 3800);
+        }
       }
     }
   }
@@ -291,6 +327,7 @@
     onRunwayClick,
     summonBackup,
     talkNow,
+    dropClue,
     toggleDeck,
     getState,
   };

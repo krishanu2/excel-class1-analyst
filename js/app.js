@@ -18,10 +18,10 @@
   };
 
   const BEEP_QUOTES = [
-    'Welcome to the Initiative, recruit! I am Director Nick Fury. Collect all 5 Infinity Data Stones in 2 days!',
-    'I assembled Iron Man, Spider-Man, Cap, Strange, Hulk, Thor, Widow, Hawkeye & Panther to coach every mission!',
-    'Every scary Excel formula is just a 3-step hero gadget. Tap any HQ island on the map to deploy!',
-    'No boring color-coding chores here — only real Business Analyst superpowers to defeat Doctor Doom!',
+    'Welcome to the Initiative, recruit! A mysterious masked villain in a green cloak is behind the Final Exam!',
+    'I assembled 9 Avengers to coach every mission — collect all 5 Classified Clues to unmask the Final Boss!',
+    'Every scary Excel formula is just a 3-step hero gadget. Tap any HQ island to deploy!',
+    'No boring color-coding chores here — only real Business Analyst superpowers for the Final Exam!',
   ];
 
   const state = {
@@ -73,6 +73,7 @@
     examSecondsLeft: 3600,
     examTimerId: null,
     examIndex: 0,
+    examShowHint: false,
     examMcqAnswers: {},
     examProbFormulas: {},
     examResult: null,
@@ -311,26 +312,39 @@
             </div>
             <div class="vs-badge">VS</div>
             <div class="vs-fighter">
-              ${HeroCast.renderAvatar('doom', { size: 84, mood: crownWon ? 'think' : 'idle' })}
-              <strong>Doctor Doom</strong>
+              ${HeroCast.renderAvatar('shadow', { size: 84, mood: 'idle' })}
+              <strong>??? Boss</strong>
             </div>
           </div>
           <div class="spotlight-head" style="margin-top:12px;">
             <div class="spotlight-head-text">
-              <span class="room-tag">Doomsday Finale &bull; 100 Marks</span>
-              <h2>Beat Doctor Doom! The 100-Mark Doomsday Exam</h2>
-              <p>25 Hero Detective Quizzes (50 marks) + 10 Live HQ Spreadsheets (50 marks). Score 80+ to stop Doctor Doom and earn your Official Avenger Data Analyst Certificate!</p>
+              <span class="room-tag">Classified Final Exam &bull; 100 Marks</span>
+              <h2>??? Final Exam — Unmask the Mystery Boss!</h2>
+              <p>Collect clues across all 5 Chapters to discover who is waiting behind the 100-Mark Final Exam doors. Open the exam whenever you are ready for the Grand Reveal!</p>
             </div>
             <div class="spotlight-art">
               <img src="assets/boss-crown.jpg" alt="" />
             </div>
           </div>
-          <div class="spotlight-boss-bar">
+          <div class="clue-dossier">
+            <div class="clue-dossier-title">S.H.I.E.L.D. Classified Intel Dossier (5 Clues)</div>
+            ${HeroCast.DOOM_CLUES.map((c) => {
+              const unitObj = CurriculumData.UNITS.find((u) => u.number === c.unit);
+              const unlocked = unitObj ? unitObj.lessons.some((l) => state.completedLessons[l.id]) : false;
+              return `
+                <div class="clue-item ${unlocked ? 'unlocked' : ''}">
+                  <span class="clue-tag">${unlocked ? 'UNLOCKED' : 'INTEL'} &bull; CH ${c.unit}</span>
+                  <div><strong>${esc(c.title)}</strong> (${esc(c.finder)}): ${esc(c.text)}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="spotlight-boss-bar" style="margin-top:12px;">
             <div>
-              <strong style="font-size:1rem;">${state.bestExamScore !== null ? `Your Best Score: ${state.bestExamScore}/100` : 'Ready, Avenger?'}</strong>
-              <div style="font-size:0.84rem;color:var(--ink-2);">${crownWon ? 'Doctor Doom defeated! Replay to set a new high score.' : 'Secure all 5 Data Stones or jump straight in to train.'}</div>
+              <strong style="font-size:1rem;">${state.bestExamScore !== null ? `Your Best Score: ${state.bestExamScore}/100` : 'Ready to unmask the boss?'}</strong>
+              <div style="font-size:0.84rem;color:var(--ink-2);">25 Hero Quizzes (50m) + 10 Live HQ Grids (50m) with Nick Fury hints available throughout!</div>
             </div>
-            <button class="btn btn-gold" onclick="App.navigate('exam')">Enter Doomsday &rarr;</button>
+            <button class="btn btn-gold" onclick="App.navigate('exam')">Enter Final Exam &amp; Unmask &rarr;</button>
           </div>
         </div>
       `;
@@ -339,6 +353,7 @@
       const meta = CHAPTER_META[unit.number];
       const lead = HeroCast.getHeroForUnit(unit.number);
       const doneInUnit = unit.lessons.filter((l) => state.completedLessons[l.id]).length;
+      const clue = HeroCast.DOOM_CLUES[unit.number - 1];
       spotlightHtml = `
         <div class="chapter-spotlight room-${unit.number}">
           <div class="spotlight-head">
@@ -378,6 +393,15 @@
               `;
             }).join('')}
           </div>
+          ${clue ? `
+            <div class="clue-strip">
+              <div>
+                <span class="clue-tag">${esc(clue.title)}</span>
+                <span class="clue-text"><strong>${esc(clue.finder)} reports:</strong> "${esc(clue.text)}"</span>
+              </div>
+              <button class="btn btn-soft btn-sm" onclick="HeroWalker.dropClue()">Hear Clue</button>
+            </div>
+          ` : ''}
         </div>
       `;
     }
@@ -395,7 +419,7 @@
               </div>
               <div>
                 <span class="comic-kicker">AVENGERS: DOOMSDAY &bull; GUIDED BY DIRECTOR NICK FURY</span>
-                <h1 class="comic-hero-title" style="margin-top:6px;">Stop <span class="serif">Doctor Doom</span> with Excel!</h1>
+                <h1 class="comic-hero-title" style="margin-top:6px;">Crack the <span class="serif">Doomsday</span> Mystery with Excel!</h1>
               </div>
             </div>
             <div class="beep-row">
@@ -461,18 +485,18 @@
             ${day2Units.map(renderIsland).join('')}
             <button class="map-island room-boss ${selCh === 'boss' ? 'selected' : ''} ${crownWon ? 'cleared' : ''}" onclick="App.selectChapter('boss')">
               <div class="island-top">
-                <span class="island-ch-pill">DOOMSDAY</span>
+                <span class="island-ch-pill">CLASSIFIED</span>
                 <span class="island-stars">${crownWon ? '&#9733;&#9733;&#9733;' : '100M'}</span>
               </div>
               <div class="island-hero-stage">
-                ${HeroCast.renderAvatar('doom', { size: 78, mood: crownWon ? 'think' : 'idle' })}
-                <div class="island-relic-mini" title="Doomsday Crown">
+                ${HeroCast.renderAvatar('shadow', { size: 78, mood: 'idle' })}
+                <div class="island-relic-mini" title="Final Exam Crown">
                   <img src="assets/boss-crown.jpg" alt="" />
                 </div>
               </div>
-              <div class="island-hero-tag">Doctor Doom</div>
-              <div class="island-name">Beat Doctor Doom!</div>
-              <div class="island-sub">${state.bestExamScore !== null ? `Best: ${state.bestExamScore}/100` : '100-Mark Exam'}</div>
+              <div class="island-hero-tag">???</div>
+              <div class="island-name">??? Final Exam</div>
+              <div class="island-sub">${state.bestExamScore !== null ? `Best: ${state.bestExamScore}/100` : '100-Mark Boss Reveal'}</div>
             </button>
           </div>
         </section>
@@ -657,7 +681,7 @@
       };
       if (global.HeroWalker && global.HeroCast) {
         const lh = HeroCast.getHeroForLesson(lesson.id);
-        HeroWalker.react(lh.id, 'cheer', "BOOM! You smashed Doctor Doom's grid! +50 Coins!", true);
+        HeroWalker.react(lh.id, 'cheer', 'BOOM! Mission cleared! Another clue toward unmasking the Final Exam Boss!', true);
       }
       saveState();
       QuestVisuals.launchConfetti();
@@ -832,6 +856,14 @@
 
         ${state.lessonShowHint ? `<div class="cheer-banner warn"><strong>${hero.name}'s Clue:</strong> ${esc(lesson.drill.hint)}</div>` : ''}
         ${state.lessonFeedback ? `<div class="cheer-banner ${state.lessonFeedback.ok ? 'ok' : 'warn'}">${esc(state.lessonFeedback.msg)}</div>` : ''}
+        ${state.lessonWon && global.HeroCast && HeroCast.DOOM_CLUES[lesson.unitNumber - 1] ? `
+          <div class="clue-strip">
+            <div>
+              <span class="clue-tag">CLUE UNLOCKED &bull; ${esc(HeroCast.DOOM_CLUES[lesson.unitNumber - 1].title)}</span>
+              <span class="clue-text">${esc(HeroCast.DOOM_CLUES[lesson.unitNumber - 1].text)}</span>
+            </div>
+          </div>
+        ` : ''}
 
         <div class="stage-footer">
           <div style="display:flex;gap:8px;">
@@ -844,7 +876,7 @@
               : (nextL
                 ? `<button class="btn btn-soft btn-sm" onclick="App.navigate('world')">Hero Map</button>
                    <button class="btn btn-orange" onclick="App.playMission('${nextL.id}')">Next Mission &rarr;</button>`
-                : `<button class="btn btn-gold" onclick="App.navigate('exam')">All 20 Done! Face Doctor Doom &rarr;</button>`)}
+                : `<button class="btn btn-gold" onclick="App.navigate('exam')">All 20 Done! Unmask the Final Boss &rarr;</button>`)}
           </div>
         </div>
       `;
@@ -983,9 +1015,11 @@
     state.examTimed = timed;
     state.examSecondsLeft = 3600;
     state.examIndex = 0;
+    state.examShowHint = false;
     state.examMcqAnswers = {};
     state.examProbFormulas = {};
     state.examResult = null;
+    if (global.HeroWalker) HeroWalker.setScene('exam', 'doom');
     if (timed) {
       state.examTimerId = setInterval(() => {
         state.examSecondsLeft--;
@@ -1009,8 +1043,15 @@
     if (global.SoundFX) SoundFX.pop();
     const tot = ExamData.MCQS.length + ExamData.PROBLEMS.length;
     state.examIndex = Math.max(0, Math.min(tot - 1, i));
+    state.examShowHint = false;
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleExamHint() {
+    if (global.SoundFX) SoundFX.pop();
+    state.examShowHint = !state.examShowHint;
+    render();
   }
 
   function answerMcq(qId, oIdx) {
@@ -1076,7 +1117,11 @@
       return `
         <div class="stage-shell">
           <article class="story-theater" style="text-align:center;">
-            <div class="vs-faceoff" style="margin-bottom:14px;">
+            <div class="reveal-banner">
+              <span class="clue-tag" style="background:var(--marvel-red);color:#FFFFFF;">UNMASKED! FINAL EXAM BOSS REVEAL</span>
+              <div style="font-family:var(--font-serif);font-size:1.55rem;letter-spacing:0.05em;margin-top:4px;">IT WAS DOCTOR DOOM ALL ALONG!</div>
+            </div>
+            <div class="vs-faceoff" style="margin:14px 0;">
               <div class="vs-fighter">
                 ${HeroCast.renderFullBody('fury', { mood: 'cheer', facing: 'right' })}
                 <strong>Nick Fury</strong>
@@ -1087,11 +1132,12 @@
                 <strong>Doctor Doom</strong>
               </div>
             </div>
-            <img src="assets/boss-crown.jpg" alt="" class="theater-hero-art" style="width:96px;height:96px;margin-bottom:8px;" />
-            <span class="room-tag" style="--room-color:var(--doom-green-dark);--room-tint:var(--doom-tint);">Doomsday Finale &bull; 100 Marks</span>
-            <h1 style="font-size:2.25rem;margin-bottom:8px;">Defeat <span class="serif">Doctor Doom's</span> 100-Mark Data Trap!</h1>
-            <p style="font-size:1rem;color:var(--ink-2);max-width:500px;margin:0 auto 22px;">
-              One mission at a time! 25 Hero Detective Quizzes (50 marks) + 10 Live HQ Grids (50 marks). Score <strong>80+</strong> to earn your Official Avenger Data Analyst Certificate!
+            <img src="assets/boss-crown.jpg" alt="" class="theater-hero-art" style="width:88px;height:88px;margin-bottom:8px;" />
+            <div class="comic-bubble" style="text-align:left;max-width:580px;margin:0 auto 16px;">
+              <strong>Doctor Doom:</strong> "You followed my emerald sparks, green cloak, Latverian magic, and iron mask all the way here — now face <strong>DOCTOR DOOM</strong> in the 100-Mark Final Exam!"
+            </div>
+            <p style="font-size:0.96rem;color:var(--ink-2);max-width:520px;margin:0 auto 18px;">
+              25 Hero Detective Quizzes (50 marks) + 10 Live HQ Grids (50 marks). Score <strong>80+</strong> to defeat Doctor Doom — and tap <strong>Need Nick Fury's Hint?</strong> anytime!
             </p>
             <div style="max-width:340px;margin:0 auto 22px;text-align:left;">
               <label style="display:block;font-size:0.82rem;font-weight:800;margin-bottom:6px;">Your Champion Name:</label>
@@ -1247,6 +1293,17 @@
       `;
     }
 
+    const activeHintHtml = isMcq
+      ? (() => {
+          const q = ExamData.MCQS[state.examIndex];
+          const meta = CHAPTER_META[q.unit] || CHAPTER_META[1];
+          return `Director Fury's Hint (Chapter ${q.unit} &mdash; ${meta.stone}): Think carefully about how <strong>${meta.name}</strong> prevents errors or automates reports &mdash; eliminate any option about manual colors or doing it by hand!`;
+        })()
+      : (() => {
+          const p = ExamData.PROBLEMS[state.examIndex - ExamData.MCQS.length];
+          return `Director Fury's Hint: Put your formula in cell <strong>${p.targetCell}</strong>, start with <code>=</code>, and make sure you use: <strong>${esc(p.mustContain.join(' and '))}</strong>!`;
+        })();
+
     return `
       <div class="stage-shell">
         <div class="stage-top">
@@ -1260,8 +1317,17 @@
 
         <article class="story-theater">
           ${body}
+          ${state.examShowHint ? `
+            <div class="exam-hint-box">
+              ${HeroCast.renderAvatar('fury', { size: 54, mood: 'think' })}
+              <p>${activeHintHtml}</p>
+            </div>
+          ` : ''}
           <div class="stage-footer">
-            <button class="btn btn-soft btn-sm" ${state.examIndex === 0 ? 'disabled' : ''} onclick="App.setExamIndex(${state.examIndex - 1})">&larr; Previous</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-soft btn-sm" ${state.examIndex === 0 ? 'disabled' : ''} onclick="App.setExamIndex(${state.examIndex - 1})">&larr; Previous</button>
+              <button class="btn btn-soft btn-sm" onclick="App.toggleExamHint()">${state.examShowHint ? 'Hide Hint' : "Need Nick Fury's Hint?"}</button>
+            </div>
             ${state.examIndex < totalQ - 1
               ? `<button class="btn btn-orange" onclick="App.setExamIndex(${state.examIndex + 1})">Next Round &rarr;</button>`
               : `<button class="btn btn-gold" onclick="App.submitExam()">Finish &amp; Claim Crown! &#10003;</button>`}
@@ -1394,6 +1460,7 @@
     startExam,
     exitExam,
     setExamIndex,
+    toggleExamHint,
     answerMcq,
     updateExamProb,
     submitExam,
