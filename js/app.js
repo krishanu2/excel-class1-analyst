@@ -43,6 +43,7 @@
     activeLessonId: 'u1-l1',
     step: 1,
     showMotion: false,
+    showStoryScript: false,
     audioCaption: null,
     puzzleBank: [],
     puzzleSnapped: [],
@@ -294,9 +295,8 @@
             <span class="island-stars" aria-label="${uDone} of 4 done">${u.lessons.map((l) => state.completedLessons[l.id] ? '&#9733;' : '&#9734;').join('')}</span>
           </div>
           <div class="island-hero-stage">
-            ${HeroCast.renderAvatar(lead.id, { size: 78, mood: cleared ? 'cheer' : 'idle' })}
-            <div class="island-relic-mini" title="${meta.stone}">
-              <img src="${QuestVisuals.getUnitArtPath(u.number)}" alt="" />
+            <div class="island-art-3d">
+              <img src="${QuestVisuals.getUnitArtPath(u.number)}" alt="${meta.name}" />
             </div>
           </div>
           <div class="island-hero-tag">${lead.name}</div>
@@ -414,50 +414,53 @@
 
     return `
       <div class="world-wrap">
-        <!-- ZONE A: Multiverse Incursion Comic Issue Cover Hero + Trophy Panel -->
-        <div class="incursion-alert-bar">
-          <span class="incursion-dot" aria-hidden="true"></span>
-          <span><strong>MULTIVERSE INCURSION ACTIVE:</strong> EARTH-828 &harr; EARTH-616 &harr; TVA NEXUS &harr; EARTH-10005</span>
-        </div>
-        <section class="comic-hero incursion-cover">
-          <div class="comic-hero-main">
-            <div class="hero-cover-head">
-              <div class="issue-corner-box" aria-hidden="true">
-                <div class="icb-top">ISSUE #01</div>
-                <div class="icb-mid">2 DAYS</div>
-                <div class="icb-bot">100 PTS</div>
+        <!-- ZONE A: Clean 3D Hero Launchpad (Zero Clutter — Instant What / Why / How!) -->
+        <section class="launchpad-3d">
+          <div class="lp-main">
+            <div class="lp-head">
+              <div class="lp-avatar-3d">
+                ${HeroCast.renderAvatar('sam', { size: 96, mood: doneCount > 0 ? 'cheer' : 'idle' })}
               </div>
-              <div>
-                <span class="comic-kicker">MULTIVERSE STORY-MODE &bull; ORCHESTRATED BY REED RICHARDS</span>
-                <h1 class="comic-hero-title" style="margin-top:6px;">Stop the Incursion with <span class="serif">Excel</span>!</h1>
+              <div class="lp-copy">
+                <span class="lp-pill-3d">2-DAY EXCEL ACADEMY &bull; REED RICHARDS &amp; AVENGERS</span>
+                <h1 class="lp-title">Master Excel in <span class="serif">3 Easy Steps</span></h1>
+                <p class="lp-sub">Stop the Multiverse Incursion across 5 realms — zero boring charts, 100% real analyst skills made super simple.</p>
               </div>
             </div>
-            <div class="beep-row">
-              <button class="beep-avatar-btn" onclick="App.pokeBeep()" title="Tap Reed Richards to talk!">
-                ${HeroCast.renderAvatar('reed', { size: 84, mood: doneCount > 0 ? 'cheer' : 'idle' })}
-                <span>Tap Reed!</span>
-              </button>
-              <div class="comic-bubble"><strong>Reed Richards:</strong> "${BEEP_QUOTES[state.beepQuoteIdx]}"</div>
+
+            <div class="how-3-strip" aria-label="How every lesson works">
+              <div class="how-3-card">
+                <span class="how-num">1</span>
+                <div><strong>Play a Toy</strong><span>Learn WHY it works (no typing!)</span></div>
+              </div>
+              <div class="how-3-card">
+                <span class="how-num">2</span>
+                <div><strong>Snap Blocks</strong><span>Build the formula like LEGO</span></div>
+              </div>
+              <div class="how-3-card">
+                <span class="how-num">3</span>
+                <div><strong>Run It Live</strong><span>Watch Excel solve it for real!</span></div>
+              </div>
             </div>
-            <div class="comic-cta-row">
-              <button class="btn btn-orange" onclick="App.playMission('${nextL.id}')">
-                ${doneCount > 0 ? `Continue: ${nextL.title.split(':')[0]}` : 'Launch Mission 1'} &rarr;
+
+            <div class="lp-cta-row">
+              <button class="btn btn-teal btn-3d-xl" onclick="App.playMission('${nextL.id}')">
+                ${doneCount > 0 ? `Continue Mission ${doneCount + 1}: ${nextL.title.split(':')[0]}` : `Start Mission 1: ${nextL.title.split(':')[0]}`} &rarr;
               </button>
-              <button class="btn btn-teal btn-sm" onclick="StoryMode.startTour()">Guided Controls Tour</button>
-              <button class="btn btn-soft btn-sm" onclick="StoryMode.openIntro()">Watch Story Intro</button>
+              <button class="btn btn-soft btn-sm" onclick="StoryMode.openIntro()">Watch Story</button>
+              <button class="btn btn-soft btn-sm" onclick="StoryMode.startTour()">Quick Tour</button>
             </div>
-            ${HeroCast.renderSquadStrip(selCh === 'boss' ? null : HeroCast.UNIT_HERO[selCh])}
           </div>
 
-          <aside class="trophy-panel">
+          <aside class="lp-vault-3d">
             <div class="trophy-head">
-              <h3>Infinity Data Stones</h3>
+              <h3>Your 5 Data Stones</h3>
               <span class="tabular trophy-pct">${doneCount}/${all.length}</span>
             </div>
             <div class="progress-rail" aria-label="Mission progress">
-              <div class="progress-fill" style="width:${Math.max(4, pctDone)}%;"></div>
+              <div class="progress-fill" style="width:${Math.max(5, pctDone)}%;"></div>
             </div>
-            <div class="trophy-sub">${doneCount === 0 ? 'Clear any HQ to secure its Infinity Data Stone!' : `${pctDone}% of your hero training complete`}</div>
+            <div class="trophy-sub">${doneCount === 0 ? 'Finish 4 missions in any realm to unlock its 3D Stone!' : `${pctDone}% complete — keep going!`}</div>
             <div class="sticker-grid-6">
               ${CurriculumData.UNITS.map((u) => {
                 const cleared = u.lessons.every((l) => state.completedLessons[l.id]);
@@ -468,46 +471,45 @@
                   </button>
                 `;
               }).join('')}
-              <button class="sticker-slot ${crownWon ? 'unlocked' : ''}" onclick="App.selectChapter('boss')" title="Endgame Boss (80+/100 Exam)">
+              <button class="sticker-slot ${crownWon ? 'unlocked' : ''}" onclick="App.selectChapter('boss')" title="Final Exam (100 Marks)">
                 <img src="assets/boss-crown.jpg" alt="" />
-                <span>CROWN</span>
+                <span>BOSS</span>
               </button>
             </div>
           </aside>
         </section>
 
-        <!-- ZONE B: Winding Comic Board-Game Adventure Map -->
-        <section class="adventure-board">
-          <div class="map-banner-art">
-            <img src="assets/map-bg.jpg" alt="Excel Heroes HQ Map" />
+        <!-- ZONE B: 2.5D Elevated Multiverse World Map -->
+        <section class="adventure-board board-3d">
+          <div class="map-banner-art map-3d-frame">
+            <img src="assets/map-bg.jpg" alt="Multiverse Realms Map" />
             <div class="map-banner-overlay">
-              <span class="comic-kicker" style="background:var(--hero-gold);">HERO HQ WORLD MAP &bull; COLLECT ALL 5 DATA STONES</span>
-              <strong>Tap any HQ island below to launch its 4 missions!</strong>
+              <span class="lp-pill-3d" style="background:#00D084;color:#0B1018;">PICK A REALM BELOW</span>
+              <strong>Tap any 3D realm card to see its 4 missions</strong>
             </div>
           </div>
 
-          <div class="day-divider"><span>DAY 1 &bull; HERO ORIGIN TRAINING</span></div>
+          <div class="day-divider"><span>DAY 1 &bull; CORE EXCEL SUPERPOWERS</span></div>
           <div class="map-trail-row">
             ${day1Units.map(renderIsland).join('')}
           </div>
 
-          <div class="day-divider" style="margin-top:24px;"><span>DAY 2 &bull; MASTER AVENGER &amp; ENDGAME</span></div>
+          <div class="day-divider" style="margin-top:22px;"><span>DAY 2 &bull; ANALYST MASTERY &amp; FINAL EXAM</span></div>
           <div class="map-trail-row">
             ${day2Units.map(renderIsland).join('')}
             <button class="map-island room-boss ${selCh === 'boss' ? 'selected' : ''} ${crownWon ? 'cleared' : ''}" onclick="App.selectChapter('boss')">
               <div class="island-top">
-                <span class="island-ch-pill">CLASSIFIED</span>
+                <span class="island-realm-pill">FINAL BOSS</span>
                 <span class="island-stars">${crownWon ? '&#9733;&#9733;&#9733;' : '100M'}</span>
               </div>
               <div class="island-hero-stage">
-                ${HeroCast.renderAvatar('shadow', { size: 78, mood: 'idle' })}
-                <div class="island-relic-mini" title="Final Exam Crown">
-                  <img src="assets/boss-crown.jpg" alt="" />
+                <div class="island-art-3d">
+                  <img src="assets/boss-crown.jpg" alt="Final Exam Crown" />
                 </div>
               </div>
-              <div class="island-hero-tag">???</div>
+              <div class="island-hero-tag">Secret Rival</div>
               <div class="island-name">??? Final Exam</div>
-              <div class="island-sub">${state.bestExamScore !== null ? `Best: ${state.bestExamScore}/100` : '100-Mark Boss Reveal'}</div>
+              <div class="island-sub">${state.bestExamScore !== null ? `Best: ${state.bestExamScore}/100` : 'Unmask at 100 Marks'}</div>
             </button>
           </div>
         </section>
@@ -664,6 +666,7 @@
   }
 
   function toggleHint() { state.lessonShowHint = !state.lessonShowHint; render(); }
+  function toggleStoryScript() { state.showStoryScript = !state.showStoryScript; render(); }
 
   function checkToyGrid() {
     const lesson = CurriculumData.getAllLessons().find((l) => l.id === state.activeLessonId);
@@ -745,34 +748,52 @@
     if (state.step === 1) {
       const cpaDone = global.CPAGames ? CPAGames.isCompleted(lesson.id) : true;
       const scriptLines = Array.isArray(lesson.audio) ? lesson.audio : [];
+      const whyShort = String(lesson.analogy || '').split(/(?<=[.!])\s+/).slice(0, 2).join(' ');
       body = `
         ${bannerHtml}
-        <div class="ctrl-guide"><strong>HOW TO PLAY:</strong> Read or hear the hero briefing below, then tap or slide the objects inside the gadget box &mdash; no typing needed!</div>
-        <div class="comic-script-card">
-          <div class="comic-script-head">
-            <span class="clue-tag">MISSION BRIEFING &bull; LIVE HERO COMMS</span>
-            <button class="btn btn-soft btn-sm" onclick="App.toggleVoice()">Hear Full Dialogue &rarr;</button>
+        <div class="clarity-3-grid">
+          <div class="clarity-box c-what">
+            <span class="clarity-tag">1. WHAT YOU LEARN</span>
+            <strong>${esc(lesson.title.split(':')[0])}</strong>
+            <code>${esc(String(lesson.formula || '').split(' ')[0])}</code>
           </div>
-          <div class="comic-script-lines">
-            ${scriptLines.map((ln) => {
-              const sp = HeroCast.HEROES && HeroCast.HEROES[ln.speaker] ? HeroCast.HEROES[ln.speaker] : hero;
-              const isReed = sp.id === 'reed';
-              return `
-                <div class="comic-line ${isReed ? 'is-reed' : 'is-hero'}">
-                  ${HeroCast.renderAvatar(sp.id, { size: 46, mood: cpaDone ? 'cheer' : 'idle' })}
-                  <div class="comic-line-bubble">
-                    <span class="comic-line-who" style="color:${sp.accent};">${esc(sp.name)}</span>
-                    <p>"${esc(ln.text)}"</p>
-                  </div>
-                </div>
-              `;
-            }).join('')}
+          <div class="clarity-box c-why">
+            <span class="clarity-tag">2. WHY IT MATTERS</span>
+            <p>${esc(whyShort)}</p>
           </div>
-          <div class="comic-analogy-bar">
-            <strong>Mission Tip:</strong> ${esc(cpaDone ? `${hero.name} says: Gadget mastered — now snap the Secret Hero Formula!` : lesson.analogy)}
+          <div class="clarity-box c-how">
+            <span class="clarity-tag">3. WHAT TO DO NOW</span>
+            <p>Play the interactive 3D toy below &mdash; just tap or slide, no typing needed!</p>
           </div>
         </div>
+
         ${global.CPAGames ? CPAGames.renderGame(lesson.id) : ''}
+
+        <div class="story-toggle-row">
+          <button class="btn btn-soft btn-sm" onclick="App.toggleStoryScript()">
+            ${state.showStoryScript ? 'Hide Marvel Story Dialogue' : `Read ${hero.name} & Reed's Story (${scriptLines.length} lines)`}
+          </button>
+          <button class="btn btn-soft btn-sm" onclick="App.toggleVoice()">Hear Dialogue Aloud &rarr;</button>
+        </div>
+        ${state.showStoryScript ? `
+          <div class="comic-script-card">
+            <div class="comic-script-lines">
+              ${scriptLines.map((ln) => {
+                const sp = HeroCast.HEROES && HeroCast.HEROES[ln.speaker] ? HeroCast.HEROES[ln.speaker] : hero;
+                const isReed = sp.id === 'reed';
+                return `
+                  <div class="comic-line ${isReed ? 'is-reed' : 'is-hero'}">
+                    ${HeroCast.renderAvatar(sp.id, { size: 46, mood: cpaDone ? 'cheer' : 'idle' })}
+                    <div class="comic-line-bubble">
+                      <span class="comic-line-who" style="color:${sp.accent};">${esc(sp.name)}</span>
+                      <p>"${esc(ln.text)}"</p>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
         <div class="stage-footer">
           <button class="btn btn-soft btn-sm" onclick="App.navigate('world')">&larr; Hero Map</button>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -791,9 +812,18 @@
         ${bannerHtml}
         <div class="ctrl-guide"><strong>HOW TO PLAY:</strong> Tap magnets below to snap them in order. Tap a snapped magnet to pop it back out!</div>
         <div class="recipe-banner">
-          <div class="recipe-label">SECRET HERO FORMULA</div>
+          <div class="recipe-label">HOW THE FORMULA WORKS (PIECE BY PIECE)</div>
           <code class="recipe-code">${esc(lesson.formula)}</code>
-          <div class="recipe-why">${lesson.analystWhy}</div>
+          ${Array.isArray(lesson.anatomy) && lesson.anatomy.length ? `
+            <div class="anatomy-3d-row">
+              ${lesson.anatomy.map((a) => `
+                <div class="anatomy-3d-chip">
+                  <code>${esc(a.token)}</code>
+                  <span>${esc(a.desc)}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
         </div>
 
         <div style="text-align:center;margin-bottom:10px;">
@@ -925,7 +955,7 @@
       `;
     }
 
-    const stepLabels = ['1. Hero Gadget', '2. Power Formula', '3. HQ Console'];
+    const stepLabels = ['1. Understand (Why)', '2. Build Blocks (How)', '3. Try It Live (Do)'];
     return `
       <div class="stage-shell">
         <div class="stage-top">
@@ -1505,6 +1535,7 @@
     updateFormula,
     pasteMagnets,
     toggleHint,
+    toggleStoryScript,
     checkToyGrid,
     setArcadeTab,
     selectFreeCell,

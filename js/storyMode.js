@@ -243,10 +243,10 @@
       text: 'Earn Gold Coins for every gadget, magnet puzzle, and Excel formula you solve! Tap Sound On/Off anytime to mute or unmute sound effects and hero voices.',
     },
     {
-      selector: '.trophy-panel',
+      selector: '.lp-vault-3d',
       step: 3,
-      title: 'Infinity Data Stone Vault',
-      text: 'Watch your progress bar grow to 20/20! Clearing all 4 missions in any chapter lights up its glowing 3D Stone medallion — tap any slot to jump right to that chapter.',
+      title: 'Your 5 Infinity Data Stones',
+      text: 'Watch your progress bar grow to 20/20! Clearing all 4 missions in any realm lights up its 3D Stone medallion — tap any slot to jump right to that chapter.',
     },
     {
       selector: '.adventure-board',
@@ -261,10 +261,10 @@
       text: 'We only show 4 big Mission Cards at once so it is easy and fun to read! Plus, tap "Watch Chapter Story" or "Hear Clue" right inside each chapter.',
     },
     {
-      selector: '.hw-dock',
+      selector: '.guide-dock-3d',
       step: 6,
-      title: 'Live Walking Patrol Deck!',
-      text: 'Click ANY spot on the deck floor to walk Reed Richards there! Tap any character to make them jump and talk out loud, press "Call Avenger!" to swap heroes, or tap "Intel Clue!" for a hint.',
+      title: 'Your 3D Floating Hero Guide!',
+      text: 'Tap the 3D hero orb in the bottom-right corner anytime to hear a helpful tip, grab a classified Multiverse clue, or minimize it out of the way!',
       isLast: true,
     },
   ];

@@ -1,337 +1,160 @@
 /* =========================================================
    js/heroWalker.js
-   Persistent Live Helicarrier Hero Patrol Deck (#hero-stage-root)
-   Orchestrator: Reed Richards + Fantastic Four, Avengers, X-Men & Thunderbolts
-   Doctor Doom stays hidden until the Final Exam scene!
+   Sleek 3D Floating Companion Dock (ZERO 2D stick figures!)
+   Gives one clear, friendly context tip + voice audio without
+   cluttering the screen.
    ========================================================= */
 
 (function (global) {
   'use strict';
 
-  const BACKUP_IDS = ['sam', 'sue', 'torch', 'thing', 'thor', 'loki', 'shuri', 'cyclops', 'magneto', 'yelena', 'bucky'];
-  const BURSTS = ['BAM!', 'POW!', 'ZAP!', 'BOOM!', 'YES!'];
-
-  const deck = {
-    collapsed: false,
-    scene: 'world',
-    backupIdx: 0,
+  const st = {
+    heroId: 'reed',
+    mood: 'idle',
+    context: 'world',
+    message: 'Click the big green Start button to begin Lesson 1!',
     clueIdx: 0,
-    actors: [
-      { id: 'reed', x: 16, targetX: 24, facing: 'right', walking: false, talking: false, cheering: false, mood: 'idle', bubble: '', burst: '', lineIdx: 0 },
-      { id: 'sam', x: 46, targetX: 46, facing: 'right', walking: false, talking: false, cheering: false, mood: 'idle', bubble: '', burst: '', lineIdx: 0 },
-      { id: 'torch', x: 78, targetX: 74, facing: 'left', walking: false, talking: false, cheering: false, mood: 'idle', bubble: '', burst: '', lineIdx: 0 },
-    ],
-    timerId: null,
+    collapsed: false,
+    timer: null,
   };
-
-  function getActor(id) {
-    return deck.actors.find((a) => a.id === id) || null;
-  }
-
-  function speak(heroId, text, onDone) {
-    const hero = (global.HeroCast && HeroCast.HEROES[heroId]) || null;
-    const muted = global.SoundFX ? SoundFX.isMuted() : false;
-    if (muted || typeof window === 'undefined' || !('speechSynthesis' in window) || !text) {
-      setTimeout(() => { if (onDone) onDone(); }, Math.min(3400, Math.max(1800, String(text || '').length * 42)));
-      return;
-    }
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      if (hero && hero.voice) {
-        u.pitch = hero.voice.pitch;
-        u.rate = hero.voice.rate;
-      }
-      u.onend = () => { if (onDone) onDone(); };
-      u.onerror = () => { if (onDone) onDone(); };
-      window.speechSynthesis.speak(u);
-      setTimeout(() => { if (onDone) onDone(); }, 5500);
-    } catch (_) {
-      setTimeout(() => { if (onDone) onDone(); }, 2200);
-    }
-  }
 
   function esc(s) {
     return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  function renderDeck() {
+  function speakLine(heroId, text) {
+    if (global.SoundFX && typeof SoundFX.isEnabled === 'function' && !SoundFX.isEnabled()) return;
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const h = global.HeroCast ? HeroCast.getHero(heroId) : null;
+      const u = new SpeechSynthesisUtterance(String(text || ''));
+      u.pitch = h && h.voice ? h.voice.pitch : 1.0;
+      u.rate = h && h.voice ? h.voice.rate : 1.02;
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  function render() {
     const root = typeof document !== 'undefined' ? document.getElementById('hero-stage-root') : null;
     if (!root || !global.HeroCast) return;
+    const h = HeroCast.getHero(st.heroId);
+    const isBoss = st.context === 'exam';
 
-    if (deck.collapsed) {
-      const lead = deck.actors[1] || deck.actors[0];
+    if (st.collapsed) {
       root.innerHTML = `
-        <div class="hw-dock hw-collapsed">
-          <button class="btn btn-teal btn-sm" onclick="HeroWalker.toggleDeck()">
-            Show Squad Patrol (${HeroCast.HEROES[lead.id].name} &amp; Reed)
-          </button>
-        </div>
+        <button class="guide-orb-min" onclick="HeroWalker.toggleDock()" title="Open Hero Guide">
+          ${HeroCast.renderAvatar(h.id, { size: 46, mood: st.mood })}
+          <span>Ask ${esc(h.short)}</span>
+        </button>
       `;
       return;
     }
 
     root.innerHTML = `
-      <div class="hw-dock">
-        <div class="hw-header">
-          <div class="hw-title">
-            <span class="hw-live-dot"></span>
-            <strong>HELICARRIER PATROL DECK</strong>
-            <span class="hw-hint">&bull; Tap any hero to talk &bull; Click deck to walk!</span>
+      <aside class="guide-dock-3d ${isBoss ? 'boss-dock' : ''}" aria-label="3D Hero Guide">
+        <button class="guide-dock-avatar" onclick="HeroWalker.poke()" title="Tap to hear ${esc(h.name)}!">
+          ${HeroCast.renderAvatar(h.id, { size: 54, mood: st.mood })}
+        </button>
+        <div class="guide-dock-body">
+          <div class="guide-dock-top">
+            <strong>${esc(h.name)}</strong>
+            <div class="guide-dock-btns">
+              <button class="gd-btn" onclick="HeroWalker.dropClue()">${isBoss ? 'Taunt Doom' : 'Clue'}</button>
+              <button class="gd-btn" onclick="HeroWalker.toggleDock()" title="Minimize">&times;</button>
+            </div>
           </div>
-          <div class="hw-controls">
-            <button class="hw-btn" onclick="HeroWalker.talkNow()">Talk!</button>
-            <button class="hw-btn hw-btn-blue" onclick="HeroWalker.summonBackup()">Call Avenger!</button>
-            ${deck.scene === 'exam'
-              ? `<button class="hw-btn hw-btn-doom" onclick="HeroWalker.tapHero('doom')">Taunt Doom!</button>`
-              : `<button class="hw-btn hw-btn-doom" onclick="HeroWalker.dropClue()">Intel Clue!</button>`}
-            <button class="hw-btn" onclick="HeroWalker.toggleDeck()" title="Minimize deck">&minus;</button>
-          </div>
+          <p class="guide-dock-msg">${esc(st.message)}</p>
         </div>
-        <div class="hw-runway" onclick="HeroWalker.onRunwayClick(event)">
-          ${deck.actors.map((a) => {
-            const h = HeroCast.HEROES[a.id] || HeroCast.HEROES.reed;
-            const cls = [
-              'hw-actor',
-              a.walking ? 'is-walking' : '',
-              a.talking ? 'is-talking' : '',
-              a.cheering ? 'is-cheering' : '',
-              a.id === 'doom' ? 'is-doom' : '',
-            ].filter(Boolean).join(' ');
-            return `
-              <div class="${cls}" style="left:${a.x}%;" onclick="event.stopPropagation(); HeroWalker.tapHero('${a.id}')" title="Tap ${esc(h.name)}!">
-                ${a.bubble ? `<div class="hw-bubble ${a.id === 'doom' ? 'doom-bubble' : ''}"><strong>${esc(h.short)}:</strong> ${esc(a.bubble)}</div>` : ''}
-                ${a.burst ? `<div class="hw-burst">${esc(a.burst)}</div>` : ''}
-                ${HeroCast.renderFullBody(a.id, { mood: a.mood, facing: a.facing })}
-                <span class="hw-name-tag">${esc(h.short)}</span>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      </div>
+      </aside>
     `;
   }
 
-  function startActorWalk(actor, targetX) {
-    const clamped = Math.max(8, Math.min(88, Math.round(targetX)));
-    if (Math.abs(clamped - actor.x) < 2) return;
-    actor.facing = clamped >= actor.x ? 'right' : 'left';
-    actor.targetX = clamped;
-    actor.x = clamped;
-    actor.walking = true;
-    renderDeck();
-    setTimeout(() => {
-      actor.walking = false;
-      renderDeck();
-    }, 1150);
+  function toggleDock() {
+    st.collapsed = !st.collapsed;
+    render();
   }
 
-  function tick() {
-    if (deck.collapsed) return;
-    const idx = Math.floor(Math.random() * deck.actors.length);
-    const a = deck.actors[idx];
-    if (!a || a.talking || a.cheering) return;
-    const ranges = [[8, 30], [34, 60], [66, 88]];
-    const [lo, hi] = ranges[idx] || [10, 86];
-    const nextX = lo + Math.random() * (hi - lo);
-    startActorWalk(a, nextX);
-  }
-
-  function talkActor(actor, customLine, mood = 'idle', burst = '', autoSpeak = true) {
-    if (!actor || !global.HeroCast) return;
-    const h = HeroCast.HEROES[actor.id] || HeroCast.HEROES.reed;
-    const line = customLine || h.lines[actor.lineIdx % h.lines.length];
-    actor.lineIdx = (actor.lineIdx + 1) % h.lines.length;
-    actor.talking = true;
-    actor.mood = mood;
-    actor.bubble = line;
-    actor.burst = burst;
-    actor.cheering = mood === 'cheer';
-    renderDeck();
-
-    const clearTalk = () => {
-      actor.talking = false;
-      actor.cheering = false;
-      actor.burst = '';
-      actor.mood = 'idle';
-      renderDeck();
-    };
-    const clearBubble = () => {
-      if (actor.bubble === line) {
-        actor.bubble = '';
-        renderDeck();
-      }
-    };
-
-    if (autoSpeak) {
-      let done = false;
-      speak(actor.id, line, () => {
-        if (done) return;
-        done = true;
-        clearTalk();
-      });
+  function setContext(view, heroId) {
+    st.context = view || 'world';
+    if (view === 'exam') {
+      st.heroId = 'doom';
+      st.mood = 'idle';
+      st.message = 'Doctor Doom: "Defeat my 100-Mark Final Exam — or tap Reed’s Hint if you need help!"';
+    } else if (view === 'stage') {
+      st.heroId = heroId || 'reed';
+      st.mood = 'idle';
+      st.message = 'Follow the 3 steps at the top: 1. Play the Toy → 2. Snap Blocks → 3. Run Formula!';
+    } else if (view === 'soon') {
+      st.heroId = 'shuri';
+      st.mood = 'idle';
+      st.message = 'Master Excel in 2 days first — SQL, Power BI & Tableau unlock next!';
     } else {
-      setTimeout(clearTalk, 1900);
+      st.heroId = heroId || 'sam';
+      st.mood = 'idle';
+      st.message = 'Tap the big Start button — or pick any of the 5 3D Realm Islands below!';
     }
-    setTimeout(clearBubble, 4800);
+    render();
   }
 
-  function tapHero(heroId) {
-    let actor = getActor(heroId);
-    if (!actor && heroId && global.HeroCast && HeroCast.HEROES[heroId]) {
-      actor = deck.actors[1];
-      actor.id = heroId;
-    }
-    if (!actor) actor = deck.actors[0];
-    if (global.SoundFX) {
-      if (actor.id === 'doom') SoundFX.doomZap();
-      else SoundFX.coin();
-    }
-    const burst = actor.id === 'doom' ? 'DOOM!' : BURSTS[Math.floor(Math.random() * BURSTS.length)];
-    talkActor(actor, null, actor.id === 'doom' ? 'idle' : 'cheer', burst, true);
+  function react(heroId, mood, text, speak) {
+    if (heroId && global.HeroCast && HeroCast.HEROES[heroId]) st.heroId = heroId;
+    st.mood = mood || 'cheer';
+    if (text) st.message = text;
+    if (speak && text) speakLine(st.heroId, text);
+    render();
+    if (st.timer) clearTimeout(st.timer);
+    st.timer = setTimeout(() => { st.mood = 'idle'; render(); }, 2200);
   }
 
-  function walkToClick(pct) {
-    const walker = deck.actors[0];
-    if (!walker) return;
-    if (global.SoundFX) SoundFX.step();
-    startActorWalk(walker, pct);
-    if (!walker.talking) {
-      talkActor(walker, 'On my way, recruit!', 'idle', '', false);
-    }
-  }
-
-  function onRunwayClick(e) {
-    if (!e || !e.currentTarget) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    if (!rect || !rect.width) return;
-    const pct = ((e.clientX - rect.left) / rect.width) * 100;
-    walkToClick(pct);
-  }
-
-  function summonBackup() {
-    deck.backupIdx = (deck.backupIdx + 1) % BACKUP_IDS.length;
-    const nextId = BACKUP_IDS[deck.backupIdx];
-    const slot = deck.actors[1];
-    slot.id = nextId;
-    slot.x = 6;
-    slot.facing = 'right';
-    renderDeck();
-    if (global.SoundFX) SoundFX.coin();
-    startActorWalk(slot, 46);
-    talkActor(slot, `${HeroCast.HEROES[nextId].name} reporting for duty!`, 'cheer', 'ASSEMBLE!', true);
-  }
-
-  function talkNow() {
-    const slot = deck.actors[1] || deck.actors[0];
-    tapHero(slot.id);
+  function poke() {
+    if (global.SoundFX) SoundFX.pop();
+    const h = global.HeroCast ? HeroCast.getHero(st.heroId) : null;
+    const lines = (h && h.lines && h.lines.length) ? h.lines : [st.message];
+    const line = lines[Math.floor(Math.random() * lines.length)];
+    react(st.heroId, 'cheer', line, true);
   }
 
   function dropClue() {
-    if (!global.HeroCast || !HeroCast.DOOM_CLUES || !HeroCast.DOOM_CLUES.length) return;
-    const clue = HeroCast.DOOM_CLUES[deck.clueIdx % HeroCast.DOOM_CLUES.length];
-    deck.clueIdx = (deck.clueIdx + 1) % HeroCast.DOOM_CLUES.length;
-    if (global.SoundFX) SoundFX.doomZap();
-    talkActor(deck.actors[0], `${clue.title}: ${clue.text}`, 'think', 'CLUE!', true);
-  }
-
-  function setScene(scene, heroId) {
-    const prevScene = deck.scene;
-    deck.scene = scene || 'world';
-    if (deck.scene === 'exam') {
-      deck.actors[2].id = 'doom';
-      deck.actors[2].facing = 'left';
-      if (prevScene !== 'exam') {
-        talkActor(deck.actors[2], 'AT LAST, RICHARDS! You followed every clue to the Final Exam — I AM DOCTOR DOOM!', 'idle', 'DOOM!', true);
-      }
-    } else {
-      if (deck.actors[2].id === 'doom') {
-        deck.actors[2].id = (heroId === 'torch' ? 'thor' : 'torch');
-        deck.actors[2].bubble = '';
-        deck.actors[2].burst = '';
-        deck.actors[2].mood = 'idle';
-      }
-      if (heroId && heroId !== 'doom' && heroId !== 'shadow' && global.HeroCast && HeroCast.HEROES[heroId]) {
-        const slot = deck.actors[1];
-        if (slot.id !== heroId) {
-          slot.id = heroId;
-          slot.facing = 'right';
-          slot.mood = 'idle';
-          slot.bubble = '';
-        }
-      }
+    if (st.context === 'exam') {
+      if (global.SoundFX) SoundFX.doomZap();
+      react('doom', 'cheer', 'DOOM: "My Battleworld Exam tests every Excel superpower you learned!"', true);
+      return;
     }
-    renderDeck();
+    if (!global.HeroCast || !HeroCast.DOOM_CLUES) return;
+    const clue = HeroCast.DOOM_CLUES[st.clueIdx % HeroCast.DOOM_CLUES.length];
+    st.clueIdx += 1;
+    if (global.SoundFX) SoundFX.coin();
+    react('reed', 'think', `${clue.title}: ${clue.text}`, true);
   }
 
-  function react(heroId, mood, line, autoSpeak = true) {
-    const targetId = heroId || deck.actors[1].id;
-    let actor = getActor(targetId);
-    if (!actor && global.HeroCast && HeroCast.HEROES[targetId]) {
-      actor = deck.actors[1];
-      actor.id = targetId;
-    }
-    if (!actor) actor = deck.actors[0];
-    const burst = mood === 'cheer' ? 'BOOM!' : '';
-    talkActor(actor, line, mood || 'idle', burst, autoSpeak);
-    if (mood === 'cheer' && actor.id !== 'doom') {
-      if (deck.scene === 'exam') {
-        const doom = getActor('doom');
-        if (doom) {
-          doom.bubble = 'NOOO! My Doom-Grid!';
-          doom.mood = 'think';
-          setTimeout(() => {
-            doom.bubble = '';
-            doom.mood = 'idle';
-            renderDeck();
-          }, 3800);
-        }
-      } else {
-        const reed = getActor('reed');
-        if (reed && reed !== actor) {
-          reed.bubble = 'Another clue toward the Final Exam Boss!';
-          reed.mood = 'idle';
-          setTimeout(() => {
-            reed.bubble = '';
-            renderDeck();
-          }, 3800);
-        }
-      }
-    }
-  }
-
-  function toggleDeck() {
-    deck.collapsed = !deck.collapsed;
-    renderDeck();
-  }
-
-  function speakLine(heroId, text) {
-    speak(heroId, text, null);
-  }
-
-  function getState() {
-    return deck;
+  function summonBackup() {
+    const order = (global.HeroCast && HeroCast.SQUAD_ORDER) || ['reed', 'sam', 'loki'];
+    const idx = (order.indexOf(st.heroId) + 1) % order.length;
+    const nextId = order[idx];
+    const h = global.HeroCast ? HeroCast.getHero(nextId) : null;
+    if (global.SoundFX) SoundFX.pop();
+    react(nextId, 'cheer', `${h ? h.name : nextId} reporting for duty! ${h ? h.quote : ''}`, true);
   }
 
   function init() {
-    renderDeck();
-    if (!deck.timerId && typeof window !== 'undefined') {
-      deck.timerId = setInterval(tick, 3200);
-    }
+    st.heroId = 'sam';
+    st.mood = 'idle';
+    st.message = 'Welcome! Tap the big green Start button to begin Lesson 1!';
+    render();
   }
 
   global.HeroWalker = {
     init,
-    setScene,
+    setContext,
+    setScene: setContext,
     react,
-    tapHero,
-    walkToClick,
-    onRunwayClick,
-    summonBackup,
-    talkNow,
+    poke,
     dropClue,
+    summonBackup,
+    toggleDock,
     speakLine,
-    toggleDeck,
-    getState,
+    walkToClick() {}, // no-op for backwards compatibility
+    getState: () => st,
   };
 })(typeof window !== 'undefined' ? window : globalThis);
