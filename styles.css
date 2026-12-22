@@ -3538,3 +3538,39 @@ code, pre, .excel-formula-input, .recipe-code {
   font-family: var(--font-sans);
   letter-spacing: 0;
 }
+
+/* ---------- 3D Hero Face Showcase Strip inside Cinema Stage ---------- */
+.cinema-squad-faces {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.csf-item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid #2A3C58;
+  background: #0B1018;
+  aspect-ratio: 1 / 1;
+  box-shadow: 0 4px 0 #05080D;
+}
+.csf-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.csf-item span {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  text-align: center;
+  background: rgba(11, 16, 24, 0.86);
+  color: #FFFFFF;
+  border-radius: 6px;
+  padding: 2px 4px;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}

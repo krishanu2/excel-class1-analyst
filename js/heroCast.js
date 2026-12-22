@@ -12,7 +12,7 @@
     reed: {
       id: 'reed', name: 'Reed Richards', short: 'REED', role: 'Mister Fantastic • Guide',
       unit: null, accent: '#2563EB', depth: '#1E3A8A', glow: '#60A5FA',
-      crest: '4', img: 'assets/unit-1-lock.jpg',
+      crest: '4', img: 'assets/hero-reed-3d.jpg',
       voice: { pitch: 0.96, rate: 1.02 },
       quote: 'Every Excel formula is just a 3-step gadget — let us solve it together!',
       lines: [
@@ -35,7 +35,7 @@
     torch: {
       id: 'torch', name: 'Human Torch', short: 'TORCH', role: 'Slicer Stone Lead • Rift',
       unit: 2, accent: '#EA580C', depth: '#9A3412', glow: '#FB923C',
-      crest: 'F', img: 'assets/unit-2-slice.jpg',
+      crest: 'F', img: 'assets/hero-torch-3d.jpg',
       voice: { pitch: 1.28, rate: 1.12 },
       quote: 'Flame on! Slice secret codes with RIGHT and weld keys with TEXTJOIN!',
       lines: [
@@ -90,7 +90,7 @@
     shuri: {
       id: 'shuri', name: 'Shuri', short: 'SHURI', role: 'Pivot Stone Lead • Wakanda',
       unit: 5, accent: '#7C3AED', depth: '#4C1D95', glow: '#A78BFA',
-      crest: 'W', img: 'assets/unit-5-pivot.jpg',
+      crest: 'W', img: 'assets/hero-shuri-3d.jpg',
       voice: { pitch: 1.28, rate: 1.08 },
       quote: 'XLOOKUP looks left or right cleanly, and Profit Margin = (Rev - Cost) / Rev!',
       lines: [
@@ -239,7 +239,7 @@
     const h = HEROES[id] || HEROES.reed;
     const size = opts.size || 68;
     const mood = opts.mood || 'idle';
-    const artSrc = h.img || 'assets/hero-sam-3d.jpg';
+    const artSrc = h.img || 'assets/hero-reed-3d.jpg';
     return `
       <div class="token-3d mood-${mood} hero-${h.id} has-3d-img"
            style="width:${size}px;height:${size}px;--tok-accent:${h.accent};--tok-depth:${h.depth};--tok-glow:${h.glow};"

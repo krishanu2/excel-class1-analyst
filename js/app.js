@@ -434,8 +434,13 @@
 
             <aside class="cinema-poster-card lp-vault-3d">
               <div class="cinema-hero-portrait">
-                <img src="assets/hero-sam-3d.jpg" alt="Sam Wilson 3D Hero Guide" />
-                <span class="cinema-portrait-tag">SAM WILSON &bull; MISSION LEAD</span>
+                <img src="assets/hero-reed-3d.jpg" alt="Reed Richards 3D Mission Orchestrator" />
+                <span class="cinema-portrait-tag">REED RICHARDS &bull; ORCHESTRATOR</span>
+              </div>
+              <div class="cinema-squad-faces" aria-label="3D Hero Squad">
+                <div class="csf-item"><img src="assets/hero-sam-3d.jpg" alt="Sam Wilson" /><span>SAM</span></div>
+                <div class="csf-item"><img src="assets/hero-torch-3d.jpg" alt="Human Torch" /><span>TORCH</span></div>
+                <div class="csf-item"><img src="assets/hero-shuri-3d.jpg" alt="Shuri" /><span>SHURI</span></div>
               </div>
               <div class="cinema-progress-box">
                 <div class="trophy-head">
